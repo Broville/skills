@@ -1,0 +1,7 @@
+# Example: PokéTide directional sprites
+
+This is an application-specific example based on the author's public [Make Your Own Game guide](https://github.com/Mnilax/poketide/blob/main/docs/MAKE-YOUR-OWN-GAME.md) and [repository](https://github.com/Mnilax/poketide). Inspect the target revision's actual sprite loader and metadata before implementation. Other applications may use completely different formats.
+
+The documented creature folder has seven PNG sequences: Idle, Walk, Attack, Shoot, Charge, Hurt, and Faint, plus a portrait. Each animation image stores frames across columns and eight direction rows ordered down, down-right, right, up-right, up, up-left, left, down-left. The species' metadata provides its cell dimensions, frame count, durations in sixtieths of a second and foot anchor. Convert milliseconds into the renderer's actual timing convention explicitly; do not copy generic manifest timing units blindly. Keep the original loader and gameplay untouched for a reskin-first prototype. Register metadata and species/region data, then verify the representative character in the actual game.
+
+The upstream code license, artwork license and IP rights differ. Preserve all required credit and notices as specified by the upstream license; independently confirm each art asset's permissions. No upstream source code or artwork is included in this skill. This example is informational and does not grant rights to use franchise imagery.
