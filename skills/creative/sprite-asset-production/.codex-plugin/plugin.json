@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-sprite-asset-production",
+  "version": "1.0.0",
+  "description": "Plan, create, adapt, pack, integrate, and verify reusable 2D sprite assets or animation sheets for games, interfaces, educational software, web experiences, and other visual applications. Use when making or importing sprites, directional pixel art, frame animations, sprite stacks, or texture atlases, or when resolving inconsistent sprite size, alignment, transparency, or playback.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "creative",
+    "Creative",
+    "sprite-asset-production",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Sprite Asset Production",
+    "shortDescription": "Creative · single skill",
+    "longDescription": "Creative: install only sprite-asset-production. Plan, create, adapt, pack, integrate, and verify reusable 2D sprite assets or animation sheets for games, interfaces, educational software, web experiences, and other visual applications. Use when making or importing sprites, directional pixel art, frame animations, sprite stacks, or texture atlases, or when resolving inconsistent sprite size, alignment, transparency, or playback. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Creative",
+    "capabilities": []
+  }
+}
