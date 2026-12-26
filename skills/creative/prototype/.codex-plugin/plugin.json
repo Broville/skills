@@ -11,6 +11,8 @@
   "keywords": [
     "creative",
     "Creative",
+    "design",
+    "Design & Creative",
     "prototype",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Prototype",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Creative: install only prototype. Build multiple genuinely different UI variants behind an isolated visual picker. Use only when explicitly asked to prototype or explore alternatives. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only prototype. Build multiple genuinely different UI variants behind an isolated visual picker. Use only when explicitly asked to prototype or explore alternatives. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Creative",
+    "category": "Design & Creative",
     "capabilities": []
   }
 }

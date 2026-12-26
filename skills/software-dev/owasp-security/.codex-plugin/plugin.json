@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "security",
+    "Security",
     "owasp-security",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Owasp Security",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only owasp-security. Implement secure coding practices following OWASP Top 10. Use when preventing security vulnerabilities, implementing... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Security: install only owasp-security. Implement secure coding practices following OWASP Top 10. Use when preventing security vulnerabilities, implementing... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Security",
     "capabilities": []
   }
 }

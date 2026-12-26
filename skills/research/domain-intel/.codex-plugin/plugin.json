@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Domain Intel",
     "shortDescription": "Research · single skill",
-    "longDescription": "Research: install only domain-intel. Passive domain reconnaissance using Python stdlib — subdomain discovery, SSL inspection, WHOIS lookup, DNS records, and availability checks with no API keys required Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Research: install only domain-intel. Passive domain reconnaissance using Python stdlib — subdomain discovery, SSL inspection, WHOIS lookup, DNS records, and availability checks with no API keys required Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Research",
     "capabilities": []

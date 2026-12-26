@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "broville-suite-writing",
+  "version": "1.0.0",
+  "description": "Document production, technical communication, diagrams and architecture records.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "Writing & Documents",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Writing & Documents",
+        "shortDescription": "3 skills · domain suite",
+        "longDescription": "Document production, technical communication, diagrams and architecture records. Installs 3 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "developerName": "Broville",
+        "category": "Writing & Documents",
+        "capabilities": []
+      }
+    }
+  }
+}

@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "planning-and-task-breakdown",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Planning And Task Breakdown",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only planning-and-task-breakdown. Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only planning-and-task-breakdown. Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

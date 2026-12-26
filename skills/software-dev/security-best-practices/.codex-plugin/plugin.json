@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "security",
+    "Security",
     "security-best-practices",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Security Best Practices",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only security-best-practices. Security best-practice reviews, vulnerability detection, and secure-by-default code with hardening defaults Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Security: install only security-best-practices. Security best-practice reviews, vulnerability detection, and secure-by-default code with hardening defaults Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Security",
     "capabilities": []
   }
 }

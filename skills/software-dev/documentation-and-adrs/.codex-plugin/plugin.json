@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "writing",
+    "Writing & Documents",
     "documentation-and-adrs",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Documentation And Adrs",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only documentation-and-adrs. Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Writing & Documents: install only documentation-and-adrs. Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Writing & Documents",
     "capabilities": []
   }
 }

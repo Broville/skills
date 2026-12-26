@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "uninterrupted-work-cycle-designer",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Uninterrupted Work Cycles",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only uninterrupted-work-cycle-designer. Design an uninterrupted work cycle with choice-based activities structured within a realistic time block. Use when planning Montessori-style independent work periods or extended choice time. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only uninterrupted-work-cycle-designer. Design an uninterrupted work cycle with choice-based activities structured within a realistic time block. Use when planning Montessori-style independent work periods or extended choice time. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

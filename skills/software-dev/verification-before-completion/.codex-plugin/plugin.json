@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "verification-before-completion",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Verification Before Completion",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only verification-before-completion. Mandatory verify-before-claiming-done gate — run verification commands and confirm output before making any success claims Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only verification-before-completion. Mandatory verify-before-claiming-done gate — run verification commands and confirm output before making any success claims Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

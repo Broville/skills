@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "cli-creator",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Cli Creator",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only cli-creator. Build composable command-line tools from API docs, OpenAPI specs, curl examples, SDKs, or existing scripts. Produces durable, installable CLIs in Python, TypeScript, or Rust. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only cli-creator. Build composable command-line tools from API docs, OpenAPI specs, curl examples, SDKs, or existing scripts. Produces durable, installable CLIs in Python, TypeScript, or Rust. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

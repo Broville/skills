@@ -11,6 +11,8 @@
   "keywords": [
     "devops",
     "DevOps",
+    "security",
+    "Security",
     "security-risk-assessment",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Security Risk Assessment",
     "shortDescription": "DevOps · single skill",
-    "longDescription": "DevOps: install only security-risk-assessment. Conduct a structured risk assessment combining scans, threat models, business impact, and compliance for execs. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Security: install only security-risk-assessment. Conduct a structured risk assessment combining scans, threat models, business impact, and compliance for execs. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "DevOps",
+    "category": "Security",
     "capabilities": []
   }
 }

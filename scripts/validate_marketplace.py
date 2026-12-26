@@ -5,10 +5,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 
 from validate_skills import NAME_PATTERN, SEMVER_PATTERN, Validation, parse_frontmatter
-from build_marketplace import CATEGORY_LABELS
+from build_marketplace import CATEGORY_LABELS, generated_files
+from domain_suites import SUITES, SUITE_ROOT, suite_entry, suite_files, member_suites, canonical_for_generated, approved_canonical_paths
 
 
 def contained_directory(root: Path, value: object) -> Path:
@@ -26,6 +28,7 @@ def contained_directory(root: Path, value: object) -> Path:
 
 
 def validate(repo_root: Path) -> tuple[int, int]:
+    approved_canonical_paths(repo_root)
     catalog = json.loads((repo_root / ".agents/plugins/marketplace.json").read_text())
     if not NAME_PATTERN.fullmatch(catalog["name"]):
         raise ValueError("marketplace name must be lowercase kebab-case")
@@ -35,6 +38,26 @@ def validate(repo_root: Path) -> tuple[int, int]:
     if not isinstance(entries, list) or not entries:
         raise ValueError("marketplace must contain plugin entries")
 
+    primary = [suite_entry(suite) for suite in SUITES]
+    if entries[:len(primary)] != primary:
+        raise ValueError("marketplace must begin with all domain suites in the declared order")
+    suite_root = repo_root / SUITE_ROOT
+    if suite_root.is_symlink() or any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in suite_root.rglob("*")):
+        raise ValueError("generated suite package contains symlinks or nonregular files")
+    domains = member_suites(repo_root)
+    generated = suite_files(repo_root, generated_files(repo_root))
+    actual_suite_files = {path for path in suite_root.rglob("*") if path.is_file()}
+    if actual_suite_files != set(generated):
+        raise ValueError("generated suite package file inventory is stale; regenerate and review")
+    members = {member.name: member for member in domains}
+    for path, data in generated.items():
+        if path.read_bytes() != data:
+            raise ValueError(f"stale generated suite asset: {path.relative_to(repo_root)}")
+        source = canonical_for_generated(repo_root, path, members)
+        if source and os.name != "nt" and bool(path.stat().st_mode & 0o111) != bool(source.stat().st_mode & 0o111):
+            raise ValueError(f"generated suite asset executable mode differs: {path.relative_to(repo_root)}")
+    suite_names = {suite.plugin_name for suite in SUITES if not suite.legacy_category}
+    suite_count = 0
     canonical = {path.resolve() for path in repo_root.glob("skills/*/*/SKILL.md")}
     bundles: dict[str, set[Path]] = {}
     individuals: set[Path] = set()
@@ -48,6 +71,14 @@ def validate(repo_root: Path) -> tuple[int, int]:
             raise ValueError(f"{name}: skill plugins must use local sources")
         root = contained_directory(repo_root, entry["source"]["path"])
         relative = root.relative_to(repo_root).parts
+        if relative[0] == str(SUITE_ROOT):
+            if name not in suite_names or len(relative) != 2:
+                raise ValueError(f"{name}: unexpected suite source")
+            # Exact manifests, contained paths, assets, skill bytes and no root MCP
+            # or hooks/apps were checked above against deterministic suite_files.
+            suite_count += 1
+            print(f"{name}: {len(list((root / 'skills').glob('*/SKILL.md')))} skills (domain suite)")
+            continue
         if len(relative) not in (2, 3) or relative[0] != "skills" or relative[1] not in CATEGORY_LABELS:
             raise ValueError(f"{name}: source must be a canonical category or skill directory")
         category = relative[1]
@@ -71,8 +102,9 @@ def validate(repo_root: Path) -> tuple[int, int]:
                 raise ValueError(f"{name}: interface.{field} exceeds 30 characters")
         if interface["category"] != entry["category"]:
             raise ValueError(f"{name}: catalog and listing categories differ")
-        if entry["category"] != CATEGORY_LABELS[category]:
-            raise ValueError(f"{name}: category label does not match its canonical category")
+        expected_label = CATEGORY_LABELS[category] if is_bundle else domains[root].label
+        if entry["category"] != expected_label:
+            raise ValueError(f"{name}: category label does not match its domain (or legacy category)")
         if category not in manifest.get("keywords", []):
             raise ValueError(f"{name}: category must be searchable through keywords")
         if not isinstance(interface["capabilities"], list):
@@ -133,7 +165,7 @@ def validate(repo_root: Path) -> tuple[int, int]:
             if path.is_symlink():
                 raise ValueError(f"{name}: symlinks must not be packaged: {path}")
         print(f"{name}: {len(skills)} skills, version {manifest['version']}")
-    if set(bundles) != set(CATEGORY_LABELS) or individuals != canonical:
+    if suite_count != len(suite_names) or set(bundles) != set(CATEGORY_LABELS) or individuals != canonical:
         missing = sorted(str(path.relative_to(repo_root)) for path in canonical - individuals)
         raise ValueError(f"marketplace needs every category bundle and individual skill; missing individuals: {missing}")
     return len(entries), len(individuals)
@@ -147,7 +179,7 @@ def main() -> int:
         plugins, skills = validate(args.repo_root.resolve())
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"Marketplace validation failed: {exc}\n")
-    print(f"Validated {plugins} plugins: {len(CATEGORY_LABELS)} category bundles and {skills} individual skills.")
+    print(f"Validated {plugins} plugins: {len(SUITES)} primary domains (including two legacy matches), {len(CATEGORY_LABELS)} legacy category bundles total, and {skills} individual skills.")
     return 0
 
 

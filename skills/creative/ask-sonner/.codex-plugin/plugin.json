@@ -11,6 +11,8 @@
   "keywords": [
     "creative",
     "Creative",
+    "design",
+    "Design & Creative",
     "ask-sonner",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Ask Sonner",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Creative: install only ask-sonner. Configure, style, and troubleshoot the Sonner React toast library, including mounting, toast calls, theming, positioning, and dismissal. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only ask-sonner. Configure, style, and troubleshoot the Sonner React toast library, including mounting, toast calls, theming, positioning, and dismissal. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Creative",
+    "category": "Design & Creative",
     "capabilities": []
   }
 }

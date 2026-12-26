@@ -12,6 +12,8 @@
   "keywords": [
     "monitoring",
     "Monitoring",
+    "hardware-monitoring",
+    "Hardware & Monitoring",
     "bambu-p2s",
     "individual-skill"
   ],
@@ -20,9 +22,9 @@
       "interface": {
         "displayName": "Bambu P2S",
         "shortDescription": "Monitoring · local MCP",
-        "longDescription": "Monitoring: install only bambu-p2s. Prepare and inspect Bambu Lab P2S jobs, validate explicit printer enrollment, report capabilities, and preview operator-approved actions with a local MCP server; use when a user asks about P2S monitoring, printing, or secure printer integration. Live controls are blocked in this draft. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+        "longDescription": "Hardware & Monitoring: install only bambu-p2s. Prepare and inspect Bambu Lab P2S jobs, validate explicit printer enrollment, report capabilities, and preview operator-approved actions with a local MCP server; use when a user asks about P2S monitoring, printing, or secure printer integration. Live controls are blocked in this draft. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
         "developerName": "Broville",
-        "category": "Monitoring",
+        "category": "Hardware & Monitoring",
         "capabilities": [
           "Read"
         ]

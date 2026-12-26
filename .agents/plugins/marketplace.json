@@ -5,6 +5,210 @@
   },
   "plugins": [
     {
+      "name": "broville-suite-security",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/security"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Security"
+    },
+    {
+      "name": "broville-suite-game-development",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/game-development"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
+    },
+    {
+      "name": "broville-suite-software-engineering",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/software-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-suite-devops",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/devops"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "DevOps"
+    },
+    {
+      "name": "broville-suite-design",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design & Creative"
+    },
+    {
+      "name": "broville-suite-desktop-mobile",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/desktop-mobile"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Desktop & Mobile"
+    },
+    {
+      "name": "broville-suite-writing",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/writing"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Writing & Documents"
+    },
+    {
+      "name": "broville-suite-audio-media",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/audio-media"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Audio & Media"
+    },
+    {
+      "name": "broville-suite-education",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/education"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Education & Homeschool"
+    },
+    {
+      "name": "broville-suite-bible-study",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/bible-study"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Bible Study"
+    },
+    {
+      "name": "broville-suite-data-analytics",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/data-analytics"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Data & Analytics"
+    },
+    {
+      "name": "broville-suite-ai-ml",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/ai-ml"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "AI & Machine Learning"
+    },
+    {
+      "name": "broville-suite-research",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/research"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Research"
+    },
+    {
+      "name": "broville-suite-productivity",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/productivity"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "broville-suite-hardware-monitoring",
+      "source": {
+        "source": "local",
+        "path": "./marketplace-suites/hardware-monitoring"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Hardware & Monitoring"
+    },
+    {
+      "name": "broville-finance",
+      "source": {
+        "source": "local",
+        "path": "./skills/finance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    },
+    {
+      "name": "broville-health",
+      "source": {
+        "source": "local",
+        "path": "./skills/health"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Health"
+    },
+    {
       "name": "broville-creative",
       "source": {
         "source": "local",
@@ -26,7 +230,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-animate-expo",
@@ -38,7 +242,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-animation-performance",
@@ -50,7 +254,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-animation-vocabulary",
@@ -62,7 +266,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-apple-design",
@@ -74,7 +278,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-ask-sonner",
@@ -86,7 +290,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-awesome-design",
@@ -98,7 +302,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-break-ui",
@@ -110,7 +314,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-choreograph",
@@ -122,7 +326,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-design-taste-frontend",
@@ -134,7 +338,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-emil-design-eng",
@@ -146,7 +350,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-find-animation-opportunities",
@@ -158,7 +362,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-gestures",
@@ -170,7 +374,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-impeccable",
@@ -182,7 +386,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-improve-animations",
@@ -194,7 +398,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-kaleb-one",
@@ -206,7 +410,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-meme-generation",
@@ -218,7 +422,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-mobile-native",
@@ -230,7 +434,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-pick-ui-library",
@@ -242,7 +446,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-prototype",
@@ -254,7 +458,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-remove-animations",
@@ -266,7 +470,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-review-animations",
@@ -278,7 +482,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Creative"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-data",
@@ -302,7 +506,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Data"
+      "category": "Data & Analytics"
     },
     {
       "name": "broville-data-science",
@@ -326,7 +530,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Data Science"
+      "category": "Data & Analytics"
     },
     {
       "name": "broville-devops",
@@ -350,7 +554,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-cloudflare-deploy",
@@ -374,7 +578,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-deployment-procedures",
@@ -410,7 +614,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-pinggy-tunnel",
@@ -434,7 +638,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-sca-scan",
@@ -446,7 +650,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-secret-scan",
@@ -458,7 +662,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-security-incident-audit",
@@ -470,7 +674,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-security-risk-assessment",
@@ -482,7 +686,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-vulnerability-triage",
@@ -494,7 +698,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "DevOps"
+      "category": "Security"
     },
     {
       "name": "broville-skill-watchers",
@@ -507,18 +711,6 @@
         "authentication": "ON_INSTALL"
       },
       "category": "DevOps"
-    },
-    {
-      "name": "broville-finance",
-      "source": {
-        "source": "local",
-        "path": "./skills/finance"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Finance"
     },
     {
       "name": "broville-skill-3-statement-model",
@@ -557,18 +749,6 @@
       "category": "Finance"
     },
     {
-      "name": "broville-health",
-      "source": {
-        "source": "local",
-        "path": "./skills/health"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Health"
-    },
-    {
       "name": "broville-skill-fitness-nutrition",
       "source": {
         "source": "local",
@@ -602,7 +782,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "ML Ops"
+      "category": "AI & Machine Learning"
     },
     {
       "name": "broville-skill-stable-diffusion-image-generation",
@@ -614,7 +794,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "ML Ops"
+      "category": "AI & Machine Learning"
     },
     {
       "name": "broville-skill-whisper",
@@ -626,7 +806,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "ML Ops"
+      "category": "Audio & Media"
     },
     {
       "name": "broville-monitoring",
@@ -650,7 +830,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Monitoring"
+      "category": "Hardware & Monitoring"
     },
     {
       "name": "broville-skill-screenshot",
@@ -662,7 +842,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Monitoring"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-sentry",
@@ -674,7 +854,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Monitoring"
+      "category": "DevOps"
     },
     {
       "name": "broville-productivity",
@@ -698,7 +878,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-backwards-design-unit-planner",
@@ -710,7 +890,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-bible-study-app-development",
@@ -722,7 +902,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Bible Study"
     },
     {
       "name": "broville-skill-bible-study-facilitation",
@@ -734,7 +914,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Bible Study"
     },
     {
       "name": "broville-skill-coverage-audit",
@@ -746,7 +926,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-criterion-referenced-rubric-generator",
@@ -758,7 +938,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-curriculum-crosswalk",
@@ -770,7 +950,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-differentiation-adapter",
@@ -782,7 +962,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-disciplinary-writing-scaffold",
@@ -794,7 +974,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-error-analysis-protocol",
@@ -806,7 +986,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-gap-analysis-from-student-work",
@@ -818,7 +998,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-goal-setting-protocol-designer",
@@ -830,7 +1010,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-helloao-bible-api",
@@ -842,7 +1022,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Bible Study"
     },
     {
       "name": "broville-skill-homeschool-lesson-log",
@@ -854,7 +1034,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-homeschool-reading-log",
@@ -866,7 +1046,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-homeschool-records-query",
@@ -878,7 +1058,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-homeschool-time-log",
@@ -890,7 +1070,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-homeschool-weekly-review",
@@ -902,7 +1082,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-idea-refine",
@@ -938,7 +1118,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-k12-lesson-prep",
@@ -950,7 +1130,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-memento-flashcards",
@@ -962,7 +1142,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-mixed-age-learning-task-designer",
@@ -974,7 +1154,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-outdoor-learning-sequence-designer",
@@ -986,7 +1166,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-pdf",
@@ -998,7 +1178,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Writing & Documents"
     },
     {
       "name": "broville-skill-prepared-environment-designer",
@@ -1010,7 +1190,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-progressive-hint-ladder",
@@ -1022,7 +1202,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-quiz-generator",
@@ -1034,7 +1214,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-reading-comprehension-strategy-selector",
@@ -1046,7 +1226,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-retrieval-practice-generator",
@@ -1058,7 +1238,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-scope-and-sequence-designer",
@@ -1070,7 +1250,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-scripture-study-method",
@@ -1082,7 +1262,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Bible Study"
     },
     {
       "name": "broville-skill-source-credibility-evaluation-protocol",
@@ -1094,7 +1274,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-spaced-practice-scheduler",
@@ -1106,7 +1286,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-strata-api",
@@ -1130,7 +1310,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-three-part-lesson-designer",
@@ -1142,7 +1322,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-udl-options-designer",
@@ -1154,7 +1334,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-uninterrupted-work-cycle-designer",
@@ -1166,7 +1346,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-worked-example-fading-designer",
@@ -1178,7 +1358,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Education & Homeschool"
     },
     {
       "name": "broville-skill-youtube-transcript",
@@ -1190,7 +1370,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Productivity"
+      "category": "Audio & Media"
     },
     {
       "name": "broville-research",
@@ -1274,7 +1454,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-agent-skill-quality-audit",
@@ -1286,7 +1466,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "AI & Machine Learning"
     },
     {
       "name": "broville-skill-angular-developer",
@@ -1322,7 +1502,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Security"
     },
     {
       "name": "broville-skill-cli-creator",
@@ -1382,7 +1562,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "AI & Machine Learning"
     },
     {
       "name": "broville-skill-deprecation-and-migration",
@@ -1406,7 +1586,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-desktop-filesystem-safety",
@@ -1418,7 +1598,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Security"
     },
     {
       "name": "broville-skill-desktop-media-pipeline",
@@ -1430,7 +1610,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Audio & Media"
     },
     {
       "name": "broville-skill-documentation-and-adrs",
@@ -1442,7 +1622,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Writing & Documents"
     },
     {
       "name": "broville-skill-doubt-driven-development",
@@ -1478,7 +1658,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-frontend-ui-engineering",
@@ -1490,7 +1670,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-gh-address-comments",
@@ -1514,7 +1694,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "DevOps"
     },
     {
       "name": "broville-skill-git-advanced-workflows",
@@ -1526,7 +1706,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "DevOps"
     },
     {
       "name": "broville-skill-godot-voxel",
@@ -1538,7 +1718,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-image-to-code",
@@ -1550,7 +1730,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-incremental-implementation",
@@ -1574,7 +1754,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-macos-desktop-distribution",
@@ -1586,7 +1766,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-material-maker",
@@ -1598,7 +1778,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-mcp-builder",
@@ -1634,7 +1814,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Writing & Documents"
     },
     {
       "name": "broville-skill-meshoptimizer",
@@ -1646,7 +1826,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-mobile-responsiveness",
@@ -1658,7 +1838,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-native-desktop-accessibility",
@@ -1670,7 +1850,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-one-three-one-rule",
@@ -1694,7 +1874,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Security"
     },
     {
       "name": "broville-skill-ozz-animation",
@@ -1706,7 +1886,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-performance-optimization",
@@ -1766,7 +1946,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-pyside6-desktop-engineering",
@@ -1778,7 +1958,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-react-best-practices",
@@ -1814,7 +1994,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-rest-graphql-debug",
@@ -1838,7 +2018,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-security-best-practices",
@@ -1850,7 +2030,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Security"
     },
     {
       "name": "broville-skill-security-ownership-map",
@@ -1862,7 +2042,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Security"
     },
     {
       "name": "broville-skill-security-threat-model",
@@ -1874,7 +2054,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Security"
     },
     {
       "name": "broville-skill-shipping-and-launch",
@@ -1934,7 +2114,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-test-driven-development",
@@ -1958,7 +2138,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-verification-before-completion",
@@ -1982,7 +2162,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-web-design-guidelines",
@@ -1994,7 +2174,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-windows-desktop-ui-testing",
@@ -2006,7 +2186,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-write-swift",
@@ -2018,7 +2198,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "Desktop & Mobile"
     },
     {
       "name": "broville-skill-yeet",
@@ -2030,7 +2210,7 @@
         "installation": "AVAILABLE",
         "authentication": "ON_INSTALL"
       },
-      "category": "Software Development"
+      "category": "DevOps"
     }
   ]
 }

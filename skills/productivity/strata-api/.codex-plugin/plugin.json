@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Strata Api",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only strata-api. Operate Strata through its live API contract. Use for API discovery, integration, testing, administration, or content operations. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Productivity: install only strata-api. Operate Strata through its live API contract. Use for API discovery, integration, testing, administration, or content operations. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Productivity",
     "capabilities": []

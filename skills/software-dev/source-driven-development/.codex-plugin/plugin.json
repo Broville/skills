@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "source-driven-development",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Source Driven Development",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only source-driven-development. Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code f... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only source-driven-development. Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code f... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

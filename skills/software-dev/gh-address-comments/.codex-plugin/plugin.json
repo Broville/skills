@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "gh-address-comments",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Gh Address Comments",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only gh-address-comments. Fetch and address review comments on the open PR for the current branch; present a numbered summary, apply selected fixes, and push. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only gh-address-comments. Fetch and address review comments on the open PR for the current branch; present a numbered summary, apply selected fixes, and push. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

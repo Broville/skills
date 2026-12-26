@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-progressive-hint-ladder",
+  "version": "1.0.0",
+  "description": "Provide graduated assistance from abstract conceptual nudge to concrete procedural step, with reflection required before each escalation. Teaches help-seeking as a skill and prevents direct-answer shortcuts.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "CC-BY-SA-4.0",
+  "keywords": [
+    "productivity",
+    "Productivity",
+    "education",
+    "Education & Homeschool",
+    "progressive-hint-ladder",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Progressive Hint Ladder",
+    "shortDescription": "Productivity · single skill",
+    "longDescription": "Education & Homeschool: install only progressive-hint-ladder. Provide graduated assistance from abstract conceptual nudge to concrete procedural step, with reflection required before each escalation. Teaches help-seeking as a skill and prevents direct-answer shortcuts. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Education & Homeschool",
+    "capabilities": []
+  }
+}

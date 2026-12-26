@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "broville-suite-design",
+  "version": "1.0.0",
+  "description": "UI and design systems, visual design, animation, accessibility and interface quality.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "Apache-2.0 AND MIT",
+  "keywords": [
+    "design",
+    "Design & Creative",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Design & Creative",
+        "shortDescription": "28 skills · domain suite",
+        "longDescription": "UI and design systems, visual design, animation, accessibility and interface quality. Installs 28 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "developerName": "Broville",
+        "category": "Design & Creative",
+        "capabilities": []
+      }
+    }
+  }
+}

@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "material-maker",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Material Maker",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only material-maker. Author and export reproducible procedural PBR textures or paint an existing UV-mapped 3D asset with Material Maker. Use for tileable materials, surface variation, channel packing, texture baking, and engine-specific material import; not mesh generation or runtime terrain simulation. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only material-maker. Author and export reproducible procedural PBR textures or paint an existing UV-mapped 3D asset with Material Maker. Use for tileable materials, surface variation, channel packing, texture baking, and engine-specific material import; not mesh generation or runtime terrain simulation. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

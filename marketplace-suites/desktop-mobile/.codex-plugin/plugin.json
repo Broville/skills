@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-desktop-mobile",
+  "version": "1.0.0",
+  "description": "Native app engineering, responsiveness, packaging, release and desktop testing.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "desktop-mobile",
+    "Desktop & Mobile",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Desktop & Mobile",
+    "shortDescription": "8 skills · domain suite",
+    "longDescription": "Native app engineering, responsiveness, packaging, release and desktop testing. Installs 8 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Desktop & Mobile",
+    "capabilities": []
+  }
+}

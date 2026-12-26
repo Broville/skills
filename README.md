@@ -16,6 +16,7 @@ Broville/skills/
 ├── scripts/                → Cross-agent validation and installation
 ├── .agents/plugins/
 │   └── marketplace.json    → ChatGPT desktop / Codex marketplace catalog
+├── marketplace-suites/      → Generated, self-contained domain plugin snapshots
 ├── skills/
 │   └── category/
 │       ├── .codex-plugin/plugin.json → Installable category plugin
@@ -117,23 +118,53 @@ See [SKILL-SPEC.md](./SKILL-SPEC.md) for the full specification.
 
 ## Add as a ChatGPT / Codex Marketplace
 
-The generated catalog contains category bundles and one listing for each skill. The exact
-counts are derived from the source tree and checked by the marketplace validator, so
-this overview does not repeat a number that can go stale. Bundles retain their existing
-IDs (`broville-<category>`) and source paths (`./skills/<category>`). Individual
-plugins use `broville-skill-<skill-name>` and point directly to
-`./skills/<category>/<skill-name>`. Both use the native Codex compatibility
-manifest `.codex-plugin/plugin.json` with `skills: "./"`. Native recursive
-discovery includes the root `SKILL.md` of an individual plugin and all skill
-directories in a bundle. Each skill and its supporting files have one canonical
-source in this repository.
+**Broville Skills** is one marketplace with domain suites first, followed by
+the existing category bundles and individually installable skill plugins.
+Choose a domain to install related workflows together, or search for a single
+skill and install just that one.
 
-Every listing carries its category label and searchable category keywords. In
-the current desktop client, a local marketplace is a flat searchable list;
-search for `creative`, `data science`, or `software-dev` to navigate by category.
-Views that group plugins by listing category can use those labels. Custom
-category metadata does not create nested folders or guarantee category tabs.
-Search `category-bundle` or `individual-skill` to narrow the install choices.
+| Domain suite | What's included |
+|---|---|
+| Security | OWASP, API security, threat modeling, scans, vulnerabilities and incident review |
+| Game Development | Voxel engines, assets, physics, rendering, animation and navigation |
+| Software Development | Architecture, APIs, code, debugging, review and testing |
+| DevOps | Deployment, CI, infrastructure, Git workflows and monitoring |
+| Design & Creative | UX, animation, interface quality, design systems, accessibility |
+| Desktop & Mobile | Native app engineering, responsiveness, packaging, releases and testing |
+| Writing & Documents | PDF, technical documents, architecture records and diagrams |
+| Audio & Media | Speech transcription, video transcripts, media conversion (no DAW runtime) |
+| Education & Homeschool | Curriculum, planning, teaching, assessment and records |
+| Bible Study | Scripture study, facilitation and data/app workflows |
+| Data & Analytics | Databases and computational notebooks |
+| AI & Machine Learning | Embeddings, image generation and agent skill quality |
+| Research | Public-source research, investigations and evidence |
+| Productivity | Idea refinement, discovery and personal workflows |
+| Hardware & Monitoring | Printer preparation and monitoring |
+| Finance | Financial models and stock research |
+| Health | Fitness and nutrition |
+
+New domain plugins use `broville-suite-<domain>`; Finance and Health reuse
+their exact-match category bundles. Existing legacy category and individual
+IDs remain unchanged (`broville-<category>` and
+`broville-skill-<skill-name>`), so refreshing the existing `broville-skills`
+marketplace preserves the prior install selectors and source paths.
+
+The Desktop marketplace schema provides a flat list with category labels,
+search and ordering, not nested categories. Domain suites appear first by
+catalog order; use a category chip when the client exposes it, or search
+`domain-suite`, `individual-skill`, or the exact name. Individual listings use
+their primary domain as the category label; original category names and
+keywords remain searchable. Legacy broader bundles retain original labels.
+All entry types stay visible and installable for compatibility.
+
+The original skill and supporting files are canonical under
+`skills/<category>/<skill-name>/`. The generated `marketplace-suites/`
+packages contain checked copies of complete member directories for contained
+plugin roots, with native and portable manifests, license notices and inventories;
+do not edit these snapshots. No external dependencies, device integrations or
+MCP services are activated by a suite. All primary domains together account
+for every canonical skill exactly once, independently of older category bundles
+and optional individual installs.
 
 After these files are published to the selected Git ref, open **Plugins → Add
 Marketplace** in a supported desktop client and enter
@@ -158,19 +189,20 @@ codex -c 'marketplaces.broville-local-review.source_type="local"' \
 Registration adds a source; installing a plugin is a separate action. Restart
 the desktop app if the source does not appear, then use the plugin directory to
 install a plugin and start a new chat. For example, the CLI can install the
-software development category with
-`codex plugin add broville-software-dev@broville-skills`, or one skill with
-`codex plugin add broville-skill-frontend-ui-engineering@broville-skills`.
+Security suite with
+`codex plugin add broville-suite-security@broville-skills`, Game Development with
+`codex plugin add broville-suite-game-development@broville-skills`, or one skill with
+`codex plugin add broville-skill-owasp-security@broville-skills`. Existing legacy
+selectors such as `broville-software-dev@broville-skills` still work.
 Use these install commands only when ready to change the host's installed plugins.
 
 ### Bundle and individual overlap
 
-Choose a bundle or individual plugins for the same skills. Installing both
+Choose a domain suite, legacy category bundle, or individual plugins for the same skills. Installing both
 creates separate plugin identities and can create separate installed copies of
 the same skill. Do not depend on automatic deduplication: current Codex skill
 merging removes duplicate physical paths, which does not guarantee deduplication
-across separate plugin caches. You can combine a bundle in one category with
-individual skills from other categories. Related skill references remain skill
+across separate plugin caches. You can combine independent domain suites or an individual skill outside those suites. Related skill references remain skill
 names; they do not install another plugin automatically.
 
 The nested individual manifests are packaging metadata inside a bundle; they
@@ -186,19 +218,32 @@ Workspace import has its own access and installation policies.
 
 - Keep the marketplace and every referenced skill directory in a
   Git checkout; a sparse checkout containing only `.agents/plugins` is incomplete.
-- Bump a category plugin's `version` when releasing changes to its skills or
-  supporting files. Continue versioning individual skills as specified in the SOP;
-  each individual plugin's version follows its skill's `metadata.version`.
-  Run `python scripts/build_marketplace.py` after adding, changing, or removing
-  skills to regenerate individual manifests and catalog entries. Bundle manifests
-  remain maintained separately; the generator preserves their IDs and sources.
+- Bump the affected legacy category manifest and domain suite version in
+  `scripts/domain_suites.py` when releasing skills or supporting-file changes.
+  Continue individual skill versioning per SOP (the individual manifest version
+  follows `metadata.version`). Domain membership defaults by canonical category;
+  use explicit overrides for a cross-category fit. Future UX-first and Field
+  Guide skills belong to Design & Creative; game tools, voxel engines and sprite
+  production belong to Game Development. Only existing canonical packages are
+  listed. Work in the Git checkout, review and explicitly stage new
+  canonical skill files and templates first. The builder rejects untracked
+  (including ignored) inputs and sensitive filenames before reading them,
+  copies only indexed canonical files plus deterministic generated metadata,
+  and never treats staging alone as a secret-safety guarantee. Keep credential,
+  environment and private state files outside the skills tree. Run
+  `python scripts/build_marketplace.py` to regenerate metadata and suite
+  snapshots, then review/stage any new generated individual manifests and run
+  `--check` to reject drift. For removed/moved content,
+  review and use `--prune-suites` only to remove stale generated copies, not the
+  canonical skills. Commit generated artifacts so remote clients need no builder.
 - Run `codex plugin marketplace upgrade broville-skills` to refresh a registered
   Git source after publication, then use the client's update/reinstall flow.
   Plugins are loaded from installed copies; changes to the checkout do not prove
   an installed copy was refreshed.
-- These are skills-only plugins. Installing them does not provide Python/Node
+- Suites and legacy bundles expose skills only. Installing them does not provide Python/Node
   dependencies, CLIs, credentials, external services, MCP connections, or OS
-  capabilities required by a skill. Read each skill's Prerequisites.
+  capabilities required by a skill. The Bambu P2S local MCP remains available only through
+  its individually installed plugin and explicit setup. Read each skill's Prerequisites.
 - Related skills can live in another category. Install those skills or bundles when a
   workflow needs them; `metadata.related-skills` does not install dependencies.
 - Avoid installing the same skills through both marketplace plugins and the raw
@@ -257,7 +302,7 @@ runtime behavior require a separate host smoke test.
 1. Read [SOP.md](./SOP.md) and [SKILL-SPEC.md](./SKILL-SPEC.md).
 2. Create a kebab-case directory under the appropriate `skills/` category.
 3. Add `SKILL.md` and any supporting references, templates, scripts, or assets.
-4. Regenerate marketplace metadata with `python scripts/build_marketplace.py`; update the affected category bundle version as required.
+4. Review and stage new canonical inputs before regenerating marketplace metadata with `python scripts/build_marketplace.py`; update affected suite/category versions, review and stage generated outputs, then run the check.
 5. Run the validation commands above and open a PR against `main`.
 
 ## Removing a Skill
@@ -265,7 +310,7 @@ runtime behavior require a separate host smoke test.
 1. Open a `[Skill Removal]` issue listing the skill and reason
 2. Delete the skill directory
 3. Update any `metadata.related-skills` references in other skills
-4. Regenerate the marketplace, bump the affected bundle version, and validate
+4. Stage intended canonical additions/deletions, regenerate the marketplace, bump affected suite/category versions, review and stage generated outputs, and validate
 5. Merge the PR
 
 ## Documentation Priority

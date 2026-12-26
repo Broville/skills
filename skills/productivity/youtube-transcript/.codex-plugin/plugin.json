@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "audio-media",
+    "Audio & Media",
     "youtube-transcript",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Youtube Transcript",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only youtube-transcript. Extract a YouTube video's transcript from a URL or video ID. Returns timestamped and plain-text formats. Model-agnostic. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Audio & Media: install only youtube-transcript. Extract a YouTube video's transcript from a URL or video ID. Returns timestamped and plain-text formats. Model-agnostic. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Audio & Media",
     "capabilities": []
   }
 }

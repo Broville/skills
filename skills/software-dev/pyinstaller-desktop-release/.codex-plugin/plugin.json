@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "desktop-mobile",
+    "Desktop & Mobile",
     "pyinstaller-desktop-release",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Pyinstaller Desktop Release",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only pyinstaller-desktop-release. Build, inspect, and verify reproducible cross-platform desktop release artifacts with PyInstaller. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Desktop & Mobile: install only pyinstaller-desktop-release. Build, inspect, and verify reproducible cross-platform desktop release artifacts with PyInstaller. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Desktop & Mobile",
     "capabilities": []
   }
 }

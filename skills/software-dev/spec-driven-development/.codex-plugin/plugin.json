@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "spec-driven-development",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Spec Driven Development",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only spec-driven-development. Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exi... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only spec-driven-development. Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exi... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

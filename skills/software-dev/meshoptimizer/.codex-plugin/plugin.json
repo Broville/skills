@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "meshoptimizer",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "meshoptimizer",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only meshoptimizer. Optimize existing indexed triangle meshes or glTF/GLB assets using meshoptimizer and gltfpack. Use for cache/fetch locality, mesh simplification and LODs, storage compression, or validating geometric and rendering fidelity before adopting optimized assets. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only meshoptimizer. Optimize existing indexed triangle meshes or glTF/GLB assets using meshoptimizer and gltfpack. Use for cache/fetch locality, mesh simplification and LODs, storage compression, or validating geometric and rendering fidelity before adopting optimized assets. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

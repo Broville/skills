@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-chroma",
+  "version": "2.0.0",
+  "description": "Self-hosted open-source embedding database for semantic search, RAG, and document retrieval — store embeddings and metadata, perform vector and full-text search, filter by metadata",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "mlops",
+    "ML Ops",
+    "ai-ml",
+    "AI & Machine Learning",
+    "chroma",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Chroma",
+    "shortDescription": "ML Ops · single skill",
+    "longDescription": "AI & Machine Learning: install only chroma. Self-hosted open-source embedding database for semantic search, RAG, and document retrieval — store embeddings and metadata, perform vector and full-text search, filter by metadata Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "AI & Machine Learning",
+    "capabilities": []
+  }
+}

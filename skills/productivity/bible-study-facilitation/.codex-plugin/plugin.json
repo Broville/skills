@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "bible-study",
+    "Bible Study",
     "bible-study-facilitation",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Bible Study Facilitation",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only bible-study-facilitation. Build flexible, discussion-first group Bible studies. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Bible Study: install only bible-study-facilitation. Build flexible, discussion-first group Bible studies. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Bible Study",
     "capabilities": []
   }
 }

@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "recast-navigation",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Recast Navigation",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only recast-navigation. Generate and query navigation meshes using Recast, Detour, DetourCrowd, or DetourTileCache, and diagnose walkability, pathfinding, crowd avoidance and streamed navmesh failures. Use for chosen native integration or a game's built-in navmesh system; not for physics collision, a general purpose AI brain, or an engine replacement. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only recast-navigation. Generate and query navigation meshes using Recast, Detour, DetourCrowd, or DetourTileCache, and diagnose walkability, pathfinding, crowd avoidance and streamed navmesh failures. Use for chosen native integration or a game's built-in navmesh system; not for physics collision, a general purpose AI brain, or an engine replacement. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

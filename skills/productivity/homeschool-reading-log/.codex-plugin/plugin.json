@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "homeschool-reading-log",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Homeschool Reading Log",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only homeschool-reading-log. Maintain a private homeschool reading log from supplied book information and reading events. Use when a parent asks to record completed reading or books read aloud. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only homeschool-reading-log. Maintain a private homeschool reading log from supplied book information and reading events. Use when a parent asks to record completed reading or books read aloud. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

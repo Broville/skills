@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "broville-suite-education",
+  "version": "1.0.0",
+  "description": "Curriculum, lesson planning, teaching, assessment and homeschool records.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "Apache-2.0 AND CC-BY-SA-4.0 AND MIT",
+  "keywords": [
+    "education",
+    "Education & Homeschool",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Education & Homeschool",
+        "shortDescription": "33 skills · domain suite",
+        "longDescription": "Curriculum, lesson planning, teaching, assessment and homeschool records. Installs 33 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "developerName": "Broville",
+        "category": "Education & Homeschool",
+        "capabilities": []
+      }
+    }
+  }
+}

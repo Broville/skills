@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "devops",
+    "DevOps",
     "gh-fix-ci",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Gh Fix Ci",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only gh-fix-ci. Inspect failing GitHub Actions PR checks, summarize failure context, draft a fix plan, and implement after approval. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "DevOps: install only gh-fix-ci. Inspect failing GitHub Actions PR checks, summarize failure context, draft a fix plan, and implement after approval. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "DevOps",
     "capabilities": []
   }
 }

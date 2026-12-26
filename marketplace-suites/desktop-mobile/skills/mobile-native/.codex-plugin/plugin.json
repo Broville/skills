@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-mobile-native",
+  "version": "1.0.0",
+  "description": "Make a web app feel native on phones through correct viewport, touch, safe-area, scroll, input, and browser-platform behavior.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "creative",
+    "Creative",
+    "desktop-mobile",
+    "Desktop & Mobile",
+    "mobile-native",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Mobile Native",
+    "shortDescription": "Creative · single skill",
+    "longDescription": "Desktop & Mobile: install only mobile-native. Make a web app feel native on phones through correct viewport, touch, safe-area, scroll, input, and browser-platform behavior. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Desktop & Mobile",
+    "capabilities": []
+  }
+}

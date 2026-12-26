@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-software-engineering",
+  "version": "1.0.0",
+  "description": "Architecture, APIs, implementation, testing, debugging, review and delivery.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "Apache-2.0 AND MIT",
+  "keywords": [
+    "software-engineering",
+    "Software Development",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Software Development",
+    "shortDescription": "27 skills · domain suite",
+    "longDescription": "Architecture, APIs, implementation, testing, debugging, review and delivery. Installs 27 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

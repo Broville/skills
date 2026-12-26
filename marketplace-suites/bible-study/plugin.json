@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "broville-suite-bible-study",
+  "version": "1.0.0",
+  "description": "Scripture study, facilitation, Bible data and Bible-study applications.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "bible-study",
+    "Bible Study",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Bible Study",
+        "shortDescription": "4 skills · domain suite",
+        "longDescription": "Scripture study, facilitation, Bible data and Bible-study applications. Installs 4 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "developerName": "Broville",
+        "category": "Bible Study",
+        "capabilities": []
+      }
+    }
+  }
+}

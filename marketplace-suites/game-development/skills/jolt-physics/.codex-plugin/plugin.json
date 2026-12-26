@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-jolt-physics",
+  "version": "1.0.0",
+  "description": "Integrate, configure, or diagnose Jolt Physics for a game's rigid bodies, collision detection, contact handling, and physics performance. Use for an existing Jolt backend, Godot's built-in 3D Jolt backend, or an explicitly chosen native C++ integration; do not switch a working engine or treat Jolt as a full game engine.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "game-development",
+    "Game Development",
+    "jolt-physics",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Jolt Physics",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Game Development: install only jolt-physics. Integrate, configure, or diagnose Jolt Physics for a game's rigid bodies, collision detection, contact handling, and physics performance. Use for an existing Jolt backend, Godot's built-in 3D Jolt backend, or an explicitly chosen native C++ integration; do not switch a working engine or treat Jolt as a full game engine. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Game Development",
+    "capabilities": []
+  }
+}

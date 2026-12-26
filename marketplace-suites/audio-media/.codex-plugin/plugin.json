@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-audio-media",
+  "version": "1.0.0",
+  "description": "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "audio-media",
+    "Audio & Media",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Audio & Media",
+    "shortDescription": "3 skills · domain suite",
+    "longDescription": "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included. Installs 3 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Audio & Media",
+    "capabilities": []
+  }
+}

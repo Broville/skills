@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-ci-security-pipeline",
+  "version": "2.0.0",
+  "description": "Design and emit CI/CD security pipeline stages (pre-commit, PR, deploy gates) chaining SAST, SCA, secret, IaC, and DAST.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "devops",
+    "DevOps",
+    "security",
+    "Security",
+    "ci-security-pipeline",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Ci Security Pipeline",
+    "shortDescription": "DevOps · single skill",
+    "longDescription": "Security: install only ci-security-pipeline. Design and emit CI/CD security pipeline stages (pre-commit, PR, deploy gates) chaining SAST, SCA, secret, IaC, and DAST. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Security",
+    "capabilities": []
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-research",
+  "version": "1.0.0",
+  "description": "Evidence-based investigations, public-source research, domain intelligence and retrieval.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "Research",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Research",
+    "shortDescription": "4 skills · domain suite",
+    "longDescription": "Evidence-based investigations, public-source research, domain intelligence and retrieval. Installs 4 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Research",
+    "capabilities": []
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "broville-suite-hardware-monitoring",
+  "version": "1.0.0",
+  "description": "Printer preparation and monitoring workflows. Local device tools require separate individual plugin setup.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "hardware-monitoring",
+    "Hardware & Monitoring",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Hardware & Monitoring",
+        "shortDescription": "1 skills · domain suite",
+        "longDescription": "Printer preparation and monitoring workflows. Local device tools require separate individual plugin setup. Installs 1 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "developerName": "Broville",
+        "category": "Hardware & Monitoring",
+        "capabilities": []
+      }
+    }
+  }
+}

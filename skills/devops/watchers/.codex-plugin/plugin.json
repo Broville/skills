@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Watchers",
     "shortDescription": "DevOps · single skill",
-    "longDescription": "DevOps: install only watchers. Poll RSS, JSON APIs, and GitHub with watermark dedup. Run watchers on a cron schedule or ad-hoc and react only to new items. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "DevOps: install only watchers. Poll RSS, JSON APIs, and GitHub with watermark dedup. Run watchers on a cron schedule or ad-hoc and react only to new items. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "DevOps",
     "capabilities": []

@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-scripture-study-method",
+  "version": "2.0.0",
+  "description": "Study Scripture with context, sources, and user ownership.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "Productivity",
+    "bible-study",
+    "Bible Study",
+    "scripture-study-method",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Scripture Study Method",
+    "shortDescription": "Productivity · single skill",
+    "longDescription": "Bible Study: install only scripture-study-method. Study Scripture with context, sources, and user ownership. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Bible Study",
+    "capabilities": []
+  }
+}

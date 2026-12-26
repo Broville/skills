@@ -11,6 +11,8 @@
   "keywords": [
     "mlops",
     "ML Ops",
+    "audio-media",
+    "Audio & Media",
     "whisper",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Whisper",
     "shortDescription": "ML Ops · single skill",
-    "longDescription": "ML Ops: install only whisper. Local speech-to-text transcription using Whisper models — supports 99 languages, translation to English, CLI and Python API, GPU acceleration, and faster-whisper alternative Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Audio & Media: install only whisper. Local speech-to-text transcription using Whisper models — supports 99 languages, translation to English, CLI and Python API, GPU acceleration, and faster-whisper alternative Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "ML Ops",
+    "category": "Audio & Media",
     "capabilities": []
   }
 }
