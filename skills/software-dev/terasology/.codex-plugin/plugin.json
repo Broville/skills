@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-terasology",
+  "version": "1.0.0",
+  "description": "Develop and test Java block-voxel games within the Terasology engine and its module ecosystem. Use for new gameplay modules, blocks, seeded chunk generation, entity systems, or isolated multiplayer development; do not substitute it for an existing engine without an explicit engine decision.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "terasology",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Terasology",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only terasology. Develop and test Java block-voxel games within the Terasology engine and its module ecosystem. Use for new gameplay modules, blocks, seeded chunk generation, entity systems, or isolated multiplayer development; do not substitute it for an existing engine without an explicit engine decision. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

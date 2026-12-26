@@ -1577,6 +1577,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-luanti",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/luanti"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-macos-desktop-distribution",
       "source": {
         "source": "local",
@@ -1925,6 +1937,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-terasology",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/terasology"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-terrain3d",
       "source": {
         "source": "local",
@@ -1965,6 +1989,18 @@
       "source": {
         "source": "local",
         "path": "./skills/software-dev/verification-before-completion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-voxelibre",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/voxelibre"
       },
       "policy": {
         "installation": "AVAILABLE",

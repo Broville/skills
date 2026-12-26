@@ -56,6 +56,9 @@ Choose the smallest relevant skill in the `software-dev` category. These are ind
 | Rigid-body physics and collision | [Jolt Physics](skills/software-dev/jolt-physics/SKILL.md) |
 | Outdoor heightfield terrain | [Terrain3D](skills/software-dev/terrain3d/SKILL.md) |
 | Volumetric terrain, caves and edits | [Godot Voxel Tools](skills/software-dev/godot-voxel/SKILL.md) |
+| Voxel games, Lua mods, world generation and private servers | [Luanti](skills/software-dev/luanti/SKILL.md) |
+| Custom survival gameplay built on a playable foundation | [VoxeLibre](skills/software-dev/voxelibre/SKILL.md) |
+| Java voxel worlds and modular gameplay | [Terasology](skills/software-dev/terasology/SKILL.md) |
 | Navigation meshes and NPC crowds | [Recast Navigation](skills/software-dev/recast-navigation/SKILL.md) |
 | Headless solid modeling, game props and printable CAD geometry | [Sculta](skills/software-dev/sculta-3d-modeling/SKILL.md) |
 | Procedural PBR textures | [Material Maker](skills/software-dev/material-maker/SKILL.md) |
