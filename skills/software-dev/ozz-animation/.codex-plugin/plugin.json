@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-ozz-animation",
+  "version": "1.0.0",
+  "description": "Integrate ozz-animation's C++ skeletal animation runtime and offline conversion tools, including clip playback, blending, hierarchy transforms, root motion and animation optimization. Use for explicitly chosen ozz pipelines or troubleshooting an existing integration; do not replace a working engine animation system or use it as an asset generator or renderer.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "ozz-animation",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "ozz-animation",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only ozz-animation. Integrate ozz-animation's C++ skeletal animation runtime and offline conversion tools, including clip playback, blending, hierarchy transforms, root motion and animation optimization. Use for explicitly chosen ozz pipelines or troubleshooting an existing integration; do not replace a working engine animation system or use it as an asset generator or renderer. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

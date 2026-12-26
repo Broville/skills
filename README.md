@@ -47,6 +47,25 @@ Broville/skills/
 | `productivity`| Productivity, docs, automation                       |
 | `monitoring`  | Observability, alerting, health checks               |
 
+## 3D game-development toolchain
+
+Choose the smallest relevant skill in the `software-dev` category. These are independent original guidance packages, not a bundled engine, SDK installation, or a requirement to combine all ten libraries. Use a project's native capabilities first when they meet the need.
+
+| Task | Skill |
+|---|---|
+| Rigid-body physics and collision | [Jolt Physics](skills/software-dev/jolt-physics/SKILL.md) |
+| Outdoor heightfield terrain | [Terrain3D](skills/software-dev/terrain3d/SKILL.md) |
+| Volumetric terrain, caves and edits | [Godot Voxel Tools](skills/software-dev/godot-voxel/SKILL.md) |
+| Navigation meshes and NPC crowds | [Recast Navigation](skills/software-dev/recast-navigation/SKILL.md) |
+| Procedural PBR textures | [Material Maker](skills/software-dev/material-maker/SKILL.md) |
+| Skeletal animation runtime | [ozz-animation](skills/software-dev/ozz-animation/SKILL.md) |
+| Mesh/GLTF optimization and LODs | [meshoptimizer](skills/software-dev/meshoptimizer/SKILL.md) |
+| Noise graphs and procedural generation | [FastNoise2](skills/software-dev/fastnoise2/SKILL.md) |
+| Custom native renderer framework | [The Forge](skills/software-dev/the-forge/SKILL.md) |
+| Typed asynchronous application workflows | [Effect-TS](skills/software-dev/effect-ts/SKILL.md) |
+
+Effect-TS is TypeScript application infrastructure, not a particle or visual-effects library. For VFX, use the selected engine's appropriate rendering tools. Each linked skill names its upstream source, supported version, prerequisites, and acceptance tests; no upstream engines, native libraries, SDKs, assets or binaries are included.
+
 ## Skill Lifecycle
 
 Follow [SOP.md](./SOP.md) for the current issue, branch, review, and release process. In brief: propose a change, update the package and any catalog metadata, validate it, then open a PR against `main`. The repository instructions require an approval before merge. Merging publishes the change to this Git repository; users still need to refresh or reinstall their host copy.
