@@ -1829,6 +1829,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-sculta-3d-modeling",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/sculta-3d-modeling"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-security-best-practices",
       "source": {
         "source": "local",

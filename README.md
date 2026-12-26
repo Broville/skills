@@ -49,7 +49,7 @@ Broville/skills/
 
 ## 3D game-development toolchain
 
-Choose the smallest relevant skill in the `software-dev` category. These are independent original guidance packages, not a bundled engine, SDK installation, or a requirement to combine all ten libraries. Use a project's native capabilities first when they meet the need.
+Choose the smallest relevant skill in the `software-dev` category. These are independent original guidance packages, not a bundled engine, SDK installation, or a requirement to combine the tools. Use a project's native capabilities first when they meet the need.
 
 | Task | Skill |
 |---|---|
@@ -57,6 +57,7 @@ Choose the smallest relevant skill in the `software-dev` category. These are ind
 | Outdoor heightfield terrain | [Terrain3D](skills/software-dev/terrain3d/SKILL.md) |
 | Volumetric terrain, caves and edits | [Godot Voxel Tools](skills/software-dev/godot-voxel/SKILL.md) |
 | Navigation meshes and NPC crowds | [Recast Navigation](skills/software-dev/recast-navigation/SKILL.md) |
+| Headless solid modeling, game props and printable CAD geometry | [Sculta](skills/software-dev/sculta-3d-modeling/SKILL.md) |
 | Procedural PBR textures | [Material Maker](skills/software-dev/material-maker/SKILL.md) |
 | Skeletal animation runtime | [ozz-animation](skills/software-dev/ozz-animation/SKILL.md) |
 | Mesh/GLTF optimization and LODs | [meshoptimizer](skills/software-dev/meshoptimizer/SKILL.md) |
