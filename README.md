@@ -59,6 +59,7 @@ Choose the smallest relevant skill in the `software-dev` category. These are ind
 | Navigation meshes and NPC crowds | [Recast Navigation](skills/software-dev/recast-navigation/SKILL.md) |
 | Headless solid modeling, game props and printable CAD geometry | [Sculta](skills/software-dev/sculta-3d-modeling/SKILL.md) |
 | Procedural PBR textures | [Material Maker](skills/software-dev/material-maker/SKILL.md) |
+| Existing-game visual polish, instancing, lighting and finishing effects | [Game Visual Polish](skills/software-dev/game-visual-polish/SKILL.md) |
 | Skeletal animation runtime | [ozz-animation](skills/software-dev/ozz-animation/SKILL.md) |
 | Mesh/GLTF optimization and LODs | [meshoptimizer](skills/software-dev/meshoptimizer/SKILL.md) |
 | Noise graphs and procedural generation | [FastNoise2](skills/software-dev/fastnoise2/SKILL.md) |

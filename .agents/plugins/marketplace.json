@@ -1493,6 +1493,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-game-visual-polish",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-visual-polish"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-gh-address-comments",
       "source": {
         "source": "local",
