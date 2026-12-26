@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-fastnoise2",
+  "version": "1.0.0",
+  "description": "Integrate and validate FastNoise2's SIMD C++ noise graphs for deterministic procedural terrain, textures, density fields and seamless chunk generation. Use when choosing a native noise engine, designing coherent sampled grids or benchmarking noise throughput; keep existing engine-native noise where it meets the need.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "fastnoise2",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "FastNoise2",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only fastnoise2. Integrate and validate FastNoise2's SIMD C++ noise graphs for deterministic procedural terrain, textures, density fields and seamless chunk generation. Use when choosing a native noise engine, designing coherent sampled grids or benchmarking noise throughput; keep existing engine-native noise where it meets the need. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

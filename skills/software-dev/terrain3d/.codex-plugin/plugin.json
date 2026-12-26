@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-terrain3d",
+  "version": "1.0.0",
+  "description": "Adopt and validate the Terrain3D Godot add-on for large editable heightfield worlds, terrain materials, collision, and navigation. Use when implementing outdoor Godot terrain, importing heightmaps, diagnosing region seams, or evaluating terrain rendering performance; route volumetric caves or digging to godot-voxel instead.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "terrain3d",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Terrain3D",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only terrain3d. Adopt and validate the Terrain3D Godot add-on for large editable heightfield worlds, terrain materials, collision, and navigation. Use when implementing outdoor Godot terrain, importing heightmaps, diagnosing region seams, or evaluating terrain rendering performance; route volumetric caves or digging to godot-voxel instead. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}
