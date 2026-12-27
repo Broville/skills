@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-criterion-referenced-rubric-generator",
-  "version": "1.0.0",
-  "description": "Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For Manning programmes where Competent = success, use coherent-rubric-logic-builder instead.",
+  "version": "1.0.1",
+  "description": "Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For programmes with a defined competency threshold, use the supplied programme standard to anchor the successful performance level; do not assume a four-level scoring scheme.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Criterion Rubrics",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Education & Homeschool: install only criterion-referenced-rubric-generator. Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For Manning programmes where Competent = success, use coherent-rubric-logic-builder instead. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only criterion-referenced-rubric-generator. Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For programmes with a defined competency threshold, use the supplied programme standard to anchor the successful performance level; do not assume a four-level scoring scheme. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Education & Homeschool",
     "capabilities": []

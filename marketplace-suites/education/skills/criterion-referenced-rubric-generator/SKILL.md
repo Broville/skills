@@ -1,17 +1,17 @@
 ---
 name: criterion-referenced-rubric-generator
-description: Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For Manning programmes where Competent = success, use coherent-rubric-logic-builder instead.
+description: Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For programmes with a defined competency threshold, use the supplied programme standard to anchor the successful performance level; do not assume a four-level scoring scheme.
 license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
-  triggers: '["Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For Manning programmes where Competent = success, use coherent-rubric-logic-builder instead."]'
+  triggers: '["Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For programmes with a defined competency threshold, use the supplied programme standard to anchor the successful performance level; do not assume a four-level scoring scheme."]'
   inputs: '[{"name": "learning_objective", "description": "The learning objective the rubric assesses", "required": true}, {"name": "task_description", "description": "The specific task students will complete", "required": true}, {"name": "student_level", "description": "Age/year group", "required": true}, {"name": "criteria_count", "description": "Number of criteria (default: 4)", "required": false}, {"name": "performance_levels", "description": "Number of performance levels (default: 4)", "required": false}, {"name": "subject_area", "description": "The curriculum subject", "required": false}, {"name": "existing_criteria", "description": "Any criteria the teacher wants included — the rubric will build around these", "required": false}]'
   outputs: '[{"name": "rubric", "description": "Complete rubric with criteria, performance level descriptors, and scoring guidance"}, {"name": "design_rationale", "description": "Why these criteria were chosen and how descriptors were differentiated"}, {"name": "student_friendly_version", "description": "A simplified version students can use for self and peer assessment"}, {"name": "calibration_notes", "description": "Notes to help multiple markers apply the rubric consistently"}]'
   tags: '["homeschool", "education", "rubric", "assessment", "criteria", "descriptive-language", "formative-assessment"]'
-  related-skills: '["backwards-design-unit-planner", "gap-analysis-from-student-work"]'
+  related-skills: '["backwards-design-unit-planner", "gap-analysis-from-student-work", "student-feedback-writer"]'
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/curriculum-assessment/criterion-referenced-rubric-generator/SKILL.md
   display-name: Criterion Rubrics
@@ -21,7 +21,7 @@ metadata:
 
 ## Description
 
-Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For Manning programmes where Competent = success, use coherent-rubric-logic-builder instead.
+Generate a criterion-referenced rubric with descriptive performance levels for a task or objective. Use for marking guides and general curriculum contexts. For programmes with a defined competency threshold, use the supplied programme standard to anchor the successful performance level; do not assume a four-level scoring scheme.
 
 This package supports an educator's judgement. For homeschool use, scale class activities
 to the actual household, learner ages, time and access needs. Do not assume a jurisdiction,
@@ -247,7 +247,7 @@ Return your output in this exact format:
 
 ## Known Limitations
 
-1. **Rubrics describe performance but do not explain how to improve.** A student who reads the rubric and sees they are at Level 2 for Rhetorical Devices knows WHAT to do differently (integrate devices with purpose) but may not know HOW. The rubric should be paired with teaching and feedback that shows students how to move from one level to the next. Chain with Feedback Quality Analyser for targeted improvement advice.
+1. **Rubrics describe performance but do not explain how to improve.** A student who reads the rubric and sees they are at Level 2 for Rhetorical Devices knows WHAT to do differently (integrate devices with purpose) but may not know HOW. The rubric should be paired with teaching and feedback that shows students how to move from one level to the next. Use the available student-feedback-writer and gap-analysis-from-student-work workflows where useful; otherwise give one specific evidence-based improvement step directly.
 
 2. **Four levels is a practical compromise.** Some tasks would benefit from more levels (to distinguish fine gradations) or fewer (to simplify assessment). Four levels balance reliability (enough levels to be informative) with usability (few enough to be practical). If the rubric is being used for high-stakes grading, additional level descriptors may be needed.
 

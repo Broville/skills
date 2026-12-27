@@ -138,6 +138,6 @@ git bisect run <test-command>
 
 ## Cross-References
 
-- [`verification-before-completion`](../../verification-before-completion/) — verifying work before finishing a task
-- [`git-advanced-workflows`](../../git-advanced-workflows/) — using git bisect and clean branches during investigation
-- [`code-review-checklist`](../../code-review-checklist/) — reviewing the fix with the same rigor as new code
+- [`verification-before-completion`](../verification-before-completion/SKILL.md) — verifying work before finishing a task
+- [`git-advanced-workflows`](../git-advanced-workflows/SKILL.md) — using git bisect and clean branches during investigation
+- [`code-review-checklist`](../code-review-checklist/SKILL.md) — reviewing the fix with the same rigor as new code

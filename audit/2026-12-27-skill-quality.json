@@ -1,18 +1,18 @@
 {
   "audit_date": "2026-12-27",
   "baseline_commit": "b24c96e5720eef7c1ba6e4802041c4c7dd1b1d1c",
-  "canonical_candidate_tree_before_audit_report": "c04eeaa31bb0d501b547195080450fc553677cba",
+  "canonical_candidate_tree_before_audit_report": "c9e7f96a0ff55e7e19c0a59b8623e8448925b021",
   "skill_count": 166,
   "baseline_file_count": 934,
   "candidate_file_count": 940,
   "baseline_bytes": 8134086,
-  "candidate_bytes": 8162249,
+  "candidate_bytes": 8165991,
   "baseline_dispositions": {
-    "PASS": 111,
-    "REVIEW": 41,
+    "PASS": 109,
+    "REVIEW": 43,
     "INCOMPLETE": 14
   },
-  "changed_skills": 96,
+  "changed_skills": 101,
   "method": "Every tracked canonical blob inventoried by hash, UTF-8 lexical review and applicable syntax parser; entrypoint, trigger, support reachability and contextual risk assessment. Findings are baseline assessment, not a blanket safety certification; changes and selected runtime evidence are separate. No skill instructions executed during static review. Large vendor/reference libraries not exhaustively semantically reviewed; no live remote service, physical hardware, credentials or user account used. Source/license retained.",
   "skills": [
     {
@@ -2862,10 +2862,13 @@
       "category": "creative",
       "canonical_path": "skills/creative/design-taste-frontend",
       "baseline_disposition": "PASS",
-      "decision_and_action": "Preserve brief-led visual direction; SKILL.md:25,82 subordinates vendored heuristics and stack defaults. Explicitly gate optional install commands in taste-playbook.md:991–1025, never copy credentials/placeholders; related ux-first-design.",
+      "decision_and_action": "Retain upstream aesthetic heuristics; explicitly gate optional install examples/credentials and link UX-first design.",
       "baseline_version": "2.0.0",
-      "candidate_version": "2.0.0",
-      "changed_paths": [],
+      "candidate_version": "2.0.1",
+      "changed_paths": [
+        "skills/creative/design-taste-frontend/.codex-plugin/plugin.json",
+        "skills/creative/design-taste-frontend/SKILL.md"
+      ],
       "evidence": [
         {
           "path": "skills/creative/design-taste-frontend/SKILL.md",
@@ -2953,9 +2956,9 @@
         {
           "path": "skills/creative/design-taste-frontend/.codex-plugin/plugin.json",
           "mode": "100644",
-          "git_blob": "5e6610336b0c1f7a29af12041ea7f29c02a78030",
+          "git_blob": "dbc59e6d47566bf1dc5a6c28eca5818e64dd92df",
           "bytes": 1052,
-          "sha256": "cc5d91a105f3163cd20a71f302b1e590fbf3bbd73788bf62b7771ca51d0ae7c9",
+          "sha256": "4274e463fee9a231d4f13af98158fcf788f95f3298d077a19b8d70d0b087adc1",
           "encoding": "UTF-8",
           "lines": 28,
           "static_pattern_line_count": 2,
@@ -2964,9 +2967,9 @@
         {
           "path": "skills/creative/design-taste-frontend/SKILL.md",
           "mode": "100644",
-          "git_blob": "621120665cd1e1a358cf1ce7804eee72a614f89b",
-          "bytes": 7138,
-          "sha256": "bc2957f99f199fc667e4e704b0a3b4ede50652aa845b3965d1edbd33f82a1b9e",
+          "git_blob": "15b59f0643f1c2aa9539efe3c3bf124287d2331a",
+          "bytes": 7384,
+          "sha256": "2b419e075d0b153cd9915a35fe944814925c5f697c3438701c8599d146a30dc0",
           "encoding": "UTF-8",
           "lines": 106,
           "static_pattern_line_count": 6,
@@ -3006,7 +3009,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Retained without change"
+      "candidate_disposition": "Retained substantive workflow; scoped metadata/clarity changes"
     },
     {
       "skill": "emil-design-eng",
@@ -4965,7 +4968,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Residual review: static source playbooks only; optional upstream engine not installed or verified. Independently inspect exact engine and trusted digest before use."
+      "candidate_disposition": "Residual optional engine review: reference-only; exact trusted runtime review before any use."
     },
     {
       "skill": "improve-animations",
@@ -5285,7 +5288,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "meme-generation",
@@ -5366,7 +5369,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "mobile-native",
@@ -5770,7 +5773,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "remove-animations",
@@ -6462,7 +6465,7 @@
           "parse": "JSON valid"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "postgresql",
@@ -6533,7 +6536,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "ci-security-pipeline",
@@ -6716,7 +6719,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "cloudflare-deploy",
@@ -6787,7 +6790,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "dast-scan",
@@ -6858,7 +6861,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "deployment-procedures",
@@ -6929,7 +6932,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "github-actions-templates",
@@ -7115,7 +7118,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "iac-security-scan",
@@ -7254,7 +7257,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "sast-scan",
@@ -7461,7 +7464,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "security-incident-audit",
@@ -7956,7 +7959,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "3-statement-model",
@@ -8027,7 +8030,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "dcf-model",
@@ -8098,7 +8101,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "stocks",
@@ -8169,7 +8172,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "fitness-nutrition",
@@ -8240,7 +8243,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "chroma",
@@ -8311,7 +8314,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "stable-diffusion-image-generation",
@@ -8382,7 +8385,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "whisper",
@@ -8453,7 +8456,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "bambu-p2s",
@@ -8935,7 +8938,7 @@
           "parse": "Python AST valid"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "sentry",
@@ -9006,7 +9009,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "arts-crafts",
@@ -9757,11 +9760,14 @@
       "skill": "criterion-referenced-rubric-generator",
       "category": "productivity",
       "canonical_path": "skills/productivity/criterion-referenced-rubric-generator",
-      "baseline_disposition": "PASS",
-      "decision_and_action": "Remove or label optional unavailable coherent-rubric-logic-builder and Feedback Quality Analyser references (not canonical in this checkout); link student-feedback-writer and gap-analysis-from-student-work. Preserve general performance-level rubric not high-stakes determinations.",
+      "baseline_disposition": "REVIEW",
+      "decision_and_action": "Replace absent competency rubric builder and Feedback Quality Analyser with supplied programme criteria, gap-analysis and student-feedback-writer. Preserve attribution/source metadata.",
       "baseline_version": "1.0.0",
-      "candidate_version": "1.0.0",
-      "changed_paths": [],
+      "candidate_version": "1.0.1",
+      "changed_paths": [
+        "skills/productivity/criterion-referenced-rubric-generator/.codex-plugin/plugin.json",
+        "skills/productivity/criterion-referenced-rubric-generator/SKILL.md"
+      ],
       "evidence": [
         {
           "path": "skills/productivity/criterion-referenced-rubric-generator/SKILL.md",
@@ -9842,9 +9848,9 @@
         {
           "path": "skills/productivity/criterion-referenced-rubric-generator/.codex-plugin/plugin.json",
           "mode": "100644",
-          "git_blob": "fd8a879f94ed6573587b144312177209c5e93307",
-          "bytes": 1419,
-          "sha256": "b2dcc89ab032f26b601e959189034cfe65e58bd73fa8e6b80b5250efb06d0913",
+          "git_blob": "cd606ce54f489e7326a9ff67e8680795d80d595e",
+          "bytes": 1583,
+          "sha256": "cb772f358da20d1055853f5390f975ad9884df4b219322148a6b1a2d74fb9ad0",
           "encoding": "UTF-8",
           "lines": 28,
           "static_pattern_line_count": 2,
@@ -9853,9 +9859,9 @@
         {
           "path": "skills/productivity/criterion-referenced-rubric-generator/SKILL.md",
           "mode": "100644",
-          "git_blob": "8d5cc528075c8e685c2e66594b73b29db400bf4c",
-          "bytes": 24679,
-          "sha256": "e843a5da7d973633ac748ef52154110d716914ca0656b8b4fc7f515a288a3350",
+          "git_blob": "90590d530f2759b1bf176ad83186c149c8851961",
+          "bytes": 25055,
+          "sha256": "4b48f0bc9d273b4d17e3d8bf58e2835a888c977d76c15e9b03821517d3f4b9bc",
           "encoding": "UTF-8",
           "lines": 254,
           "static_pattern_line_count": 1,
@@ -9895,7 +9901,7 @@
           "parse": "JSON valid"
         }
       ],
-      "candidate_disposition": "Retained without change"
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "curriculum-crosswalk",
@@ -11742,7 +11748,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "interview-me",
@@ -12175,7 +12181,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "k12-lesson-prep",
@@ -12461,7 +12467,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "mixed-age-learning-task-designer",
@@ -12882,7 +12888,7 @@
           "parse": "Python AST valid"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "prepared-environment-designer",
@@ -15140,7 +15146,7 @@
           "parse": "Python AST valid"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "domain-intel",
@@ -15211,7 +15217,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "drug-discovery",
@@ -15282,7 +15288,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "osint-investigation",
@@ -15353,7 +15359,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "scrapling",
@@ -15424,7 +15430,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "adversarial-ux-test",
@@ -15495,7 +15501,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "agent-skill-quality-audit",
@@ -16561,7 +16567,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "api-and-interface-design",
@@ -16796,7 +16802,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "code-review-checklist",
@@ -16867,7 +16873,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "code-simplification",
@@ -17390,10 +17396,13 @@
       "category": "software-dev",
       "canonical_path": "skills/software-dev/development-field-guide",
       "baseline_disposition": "PASS",
-      "decision_and_action": "Retain 1.3.9; 50 offline catalog/guide cases, renderer suite and actual native Chromium fixture checks.",
+      "decision_and_action": "Retain renderer and immutable provenance; clarify globally unique cross-channel visual option IDs; rerun unchanged renderer fixtures.",
       "baseline_version": "1.3.9",
-      "candidate_version": "1.3.9",
-      "changed_paths": [],
+      "candidate_version": "1.3.10",
+      "changed_paths": [
+        "skills/software-dev/development-field-guide/.codex-plugin/plugin.json",
+        "skills/software-dev/development-field-guide/SKILL.md"
+      ],
       "evidence": [
         {
           "path": "skills/software-dev/development-field-guide/SKILL.md",
@@ -17783,9 +17792,9 @@
         {
           "path": "skills/software-dev/development-field-guide/.codex-plugin/plugin.json",
           "mode": "100644",
-          "git_blob": "cf9b117a55078dff13f65dc8098e76bdadec9eda",
-          "bytes": 1702,
-          "sha256": "baf4ebe5366acb16512fceffe6e07352e3711682668c39b8ad858a2d16204a8a",
+          "git_blob": "0712717fa819401a00582383e33ceabf1a3a1791",
+          "bytes": 1703,
+          "sha256": "f2bdf930c94f349ae5a05393826533776f8fa5bcf065b45e303c8c42d55939a4",
           "encoding": "UTF-8",
           "lines": 28,
           "static_pattern_line_count": 2,
@@ -17794,9 +17803,9 @@
         {
           "path": "skills/software-dev/development-field-guide/SKILL.md",
           "mode": "100644",
-          "git_blob": "dfc8024e3e8d2eb8ac3cc131e348a68f3a340382",
-          "bytes": 29065,
-          "sha256": "240d354ecfc0707414cf7bebe759e8c5762c3d8d8860d45b390cb945ab07d6f0",
+          "git_blob": "014631e6eb90190ced5a91efa441a8b7e517ac72",
+          "bytes": 29340,
+          "sha256": "51118634d85d0e6a26cf21f605729e9183b61c9aef40700f55ac597cf970d3ac",
           "encoding": "UTF-8",
           "lines": 128,
           "static_pattern_line_count": 1,
@@ -18155,7 +18164,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Retained without change"
+      "candidate_disposition": "Retained substantive workflow; scoped metadata/clarity changes"
     },
     {
       "skill": "documentation-and-adrs",
@@ -18297,7 +18306,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "effect-ts",
@@ -18854,7 +18863,7 @@
           "parse": "Python AST valid"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "gh-fix-ci",
@@ -18982,7 +18991,7 @@
           "parse": "Python AST valid"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "git-advanced-workflows",
@@ -19075,7 +19084,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "godot-voxel",
@@ -19302,7 +19311,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "incremental-implementation",
@@ -19373,7 +19382,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "jolt-physics",
@@ -19787,7 +19796,7 @@
       "category": "software-dev",
       "canonical_path": "skills/software-dev/mcp-builder",
       "baseline_disposition": "REVIEW",
-      "decision_and_action": "Clarify tool schema/source authority and side-effect boundary; local diagnostic workflow.",
+      "decision_and_action": "Clarify tool schema/source authority, replace nine missing companion files with official version-aware docs and gate Inspector startup; local diagnostic workflow.",
       "baseline_version": "2.0.0",
       "candidate_version": "2.0.1",
       "changed_paths": [
@@ -19842,16 +19851,16 @@
         {
           "path": "skills/software-dev/mcp-builder/SKILL.md",
           "mode": "100644",
-          "git_blob": "ce298525c1e5bda797babb23218fed0e5184b5e0",
-          "bytes": 11122,
-          "sha256": "54cadfed44a37fdfa189bd528795b392f6180a3b726897813ef5cfeafd9f9214",
+          "git_blob": "c343ddf8827dbf76e83ea0f9c036ee14c75d7fc7",
+          "bytes": 11657,
+          "sha256": "3cb9ddff457f97914bfcbc238807fb889c62e5257303af1eb87ab7c77596079f",
           "encoding": "UTF-8",
           "lines": 274,
-          "static_pattern_line_count": 8,
+          "static_pattern_line_count": 17,
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "mcporter",
@@ -19922,7 +19931,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "mermaid-diagrams",
@@ -20389,7 +20398,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "ozz-animation",
@@ -20528,7 +20537,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "planning-and-task-breakdown",
@@ -20599,7 +20608,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "playwright-cli",
@@ -20934,7 +20943,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "playwright",
@@ -21049,7 +21058,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "pyinstaller-desktop-release",
@@ -23314,7 +23323,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "sculta-3d-modeling",
@@ -23519,7 +23528,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "security-ownership-map",
@@ -23612,7 +23621,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "security-threat-model",
@@ -23795,17 +23804,21 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "showcase-handoff",
       "category": "software-dev",
       "canonical_path": "skills/software-dev/showcase-handoff",
       "baseline_disposition": "PASS",
-      "decision_and_action": "Retain separate version/access/verified delivery/PM acceptance checks and scenario fixture.",
+      "decision_and_action": "Retain exact verified delivery; add scope-bound actual gate payload, local diff receipt and distinct visual-option scenario.",
       "baseline_version": "0.1.1",
-      "candidate_version": "0.1.1",
-      "changed_paths": [],
+      "candidate_version": "0.1.2",
+      "changed_paths": [
+        "skills/software-dev/showcase-handoff/.codex-plugin/plugin.json",
+        "skills/software-dev/showcase-handoff/SKILL.md",
+        "skills/software-dev/showcase-handoff/references/test-fixtures.md"
+      ],
       "evidence": [
         {
           "path": "skills/software-dev/showcase-handoff/SKILL.md",
@@ -23865,9 +23878,9 @@
         {
           "path": "skills/software-dev/showcase-handoff/.codex-plugin/plugin.json",
           "mode": "100644",
-          "git_blob": "680e39288f4e616701b72b77085a4b8552aba2c9",
+          "git_blob": "39efc9922b20b9f277cd3abed3aa8850309bbf70",
           "bytes": 1323,
-          "sha256": "4775921ac4a5adb3f979f2abf174a0eeb3c45ced798c0d76d37161fe5b929ca6",
+          "sha256": "6af9e6643e50c335e8121dc926ff4cb0f8feb0f8ed2b8719eb3e7211c86c1eed",
           "encoding": "UTF-8",
           "lines": 27,
           "static_pattern_line_count": 2,
@@ -23876,9 +23889,9 @@
         {
           "path": "skills/software-dev/showcase-handoff/SKILL.md",
           "mode": "100644",
-          "git_blob": "307428e0c768bfaf7cd0c73fba972675daa154e5",
-          "bytes": 7606,
-          "sha256": "fe31e34acbfaf94336baf4498688347f9eff3789167d57c11b515cab4ab82977",
+          "git_blob": "9158a4910e68f247bbddc1da780574c6808dc87d",
+          "bytes": 8112,
+          "sha256": "898a2a4c9771048c65e0e0fdc4f38865c53f94ad02f518e67bfc89531ae93a82",
           "encoding": "UTF-8",
           "lines": 49,
           "static_pattern_line_count": 0,
@@ -23887,11 +23900,11 @@
         {
           "path": "skills/software-dev/showcase-handoff/references/test-fixtures.md",
           "mode": "100644",
-          "git_blob": "2f6910bbf941b8ea8eeadbcea3f0a8d89ab88273",
-          "bytes": 4472,
-          "sha256": "9d75c99b102c4208516a31cffcb9cb7e17f22efc711c482fe99d63e53ac57ae7",
+          "git_blob": "b30feb2084c57773aa5eccef9fadad38e1c91eb7",
+          "bytes": 5159,
+          "sha256": "1909032b2ae469fbc15eba86607fc75cc39a412f71a8322955d68494744c51be",
           "encoding": "UTF-8",
-          "lines": 55,
+          "lines": 60,
           "static_pattern_line_count": 2,
           "parse": "not applicable"
         },
@@ -23907,7 +23920,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Retained without change"
+      "candidate_disposition": "Retained substantive workflow; scoped metadata/clarity changes"
     },
     {
       "skill": "source-driven-development",
@@ -24055,8 +24068,8 @@
       "skill": "systematic-debugging",
       "category": "software-dev",
       "canonical_path": "skills/software-dev/systematic-debugging",
-      "baseline_disposition": "PASS",
-      "decision_and_action": "Retain reproduce/measure/root cause isolation; no fix claim without verification.",
+      "baseline_disposition": "REVIEW",
+      "decision_and_action": "Retain reproduce/measure/root cause isolation; correct three broken sibling cross-reference links.",
       "baseline_version": "2.0.0",
       "candidate_version": "2.0.1",
       "changed_paths": [
@@ -24155,9 +24168,9 @@
         {
           "path": "skills/software-dev/systematic-debugging/SKILL.md",
           "mode": "100644",
-          "git_blob": "219da1386ebae6690f9063d74d048826f1eb4820",
-          "bytes": 7274,
-          "sha256": "84a7938c9c4fbcca039bca79ffaffaae9eed31e87810f6db2553cad759443295",
+          "git_blob": "50e5cd439b7e6da4fff4db6167f64edafd2a05dc",
+          "bytes": 7289,
+          "sha256": "5ef7c2d9bb815aca066d6b93e78891c3df283f97aa111dbe706ba84beb0f93bc",
           "encoding": "UTF-8",
           "lines": 143,
           "static_pattern_line_count": 1,
@@ -24208,7 +24221,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Retained substantive workflow; scoped metadata/clarity changes"
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     },
     {
       "skill": "terasology",
@@ -24437,7 +24450,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data still required as specified, not runtime-certified."
+      "candidate_disposition": "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified."
     },
     {
       "skill": "the-forge",
@@ -24512,10 +24525,14 @@
       "category": "software-dev",
       "canonical_path": "skills/software-dev/ux-first-design",
       "baseline_disposition": "PASS",
-      "decision_and_action": "Retain user-approved 0.1.6 UI hierarchy, Title Case, nonredundant controls and actual capture gates.",
+      "decision_and_action": "Retain UX principles; add actual PM testing payload, exact revision/feedback and unique accessible visual-option IDs.",
       "baseline_version": "0.1.6",
-      "candidate_version": "0.1.6",
-      "changed_paths": [],
+      "candidate_version": "0.1.7",
+      "changed_paths": [
+        "skills/software-dev/ux-first-design/.codex-plugin/plugin.json",
+        "skills/software-dev/ux-first-design/SKILL.md",
+        "skills/software-dev/ux-first-design/references/workflow-review.md"
+      ],
       "evidence": [
         {
           "path": "skills/software-dev/ux-first-design/SKILL.md",
@@ -24586,9 +24603,9 @@
         {
           "path": "skills/software-dev/ux-first-design/.codex-plugin/plugin.json",
           "mode": "100644",
-          "git_blob": "e5bb516feacdfe21a7d18a79195c44c806f2164e",
+          "git_blob": "bb08e4526af1c7c7d9a6b1cecfbc1a569d9485dd",
           "bytes": 1374,
-          "sha256": "3a2b240aeb9dae92dfeece1f26c117dae508fc221ea027c0e7891e093d181adc",
+          "sha256": "903e0cac9aa6484776e325f6da1b597f0591cfe750145f69adc8acc86573acd2",
           "encoding": "UTF-8",
           "lines": 28,
           "static_pattern_line_count": 2,
@@ -24597,9 +24614,9 @@
         {
           "path": "skills/software-dev/ux-first-design/SKILL.md",
           "mode": "100644",
-          "git_blob": "d09dc243c56ab34eda5c996eb6c7bf2d4a252b94",
+          "git_blob": "a1e3baf80457eb2b2efbb00dd0cf0b831a2c9c42",
           "bytes": 11402,
-          "sha256": "4d22f1b9b97ea2e43cd16762516b34619f0cfef551cb82116429169d18315a2a",
+          "sha256": "ed43527e514017c1735211af615495b15ee02d59cd6bac62249d3c3ba0960c39",
           "encoding": "UTF-8",
           "lines": 57,
           "static_pattern_line_count": 1,
@@ -24630,16 +24647,16 @@
         {
           "path": "skills/software-dev/ux-first-design/references/workflow-review.md",
           "mode": "100644",
-          "git_blob": "1c501b4d6620dd308fec7dfd15902116e6698b73",
-          "bytes": 3885,
-          "sha256": "b14090fb7127a96a89f5e804a54db2eaa1ce572b494ea6807729cc028a5f019b",
+          "git_blob": "628619b1246a0dfa4b747205157172076972c348",
+          "bytes": 4822,
+          "sha256": "a5321ca06f186635115bc0e15b721fe3e2c44149f50cc75bc157ae7fe98f6275",
           "encoding": "UTF-8",
-          "lines": 9,
+          "lines": 11,
           "static_pattern_line_count": 0,
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Retained without change"
+      "candidate_disposition": "Retained substantive workflow; scoped metadata/clarity changes"
     },
     {
       "skill": "verification-before-completion",
@@ -25325,7 +25342,7 @@
           "parse": "not applicable"
         }
       ],
-      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, actual target/runtime prerequisites remain."
+      "candidate_disposition": "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain."
     }
   ],
   "baseline_non_bundle_files": [
@@ -25751,13 +25768,13 @@
     }
   ],
   "candidate_dispositions": {
-    "Retained substantive workflow; scoped metadata/clarity changes": 42,
-    "Retained without change": 69,
-    "Identified source/workflow finding remediated": 40,
-    "Unsupported dependency/reference claim remediated": 14,
-    "Residual optional engine review": 1
+    "Retained without change": 64,
+    "Retained substantive workflow; scoped metadata/clarity changes": 45,
+    "Residual optional engine review: reference-only; exact trusted runtime review before any use.": 1,
+    "Identified source/workflow finding remediated; selected fixtures verified where available, target/runtime prerequisites remain.": 42,
+    "Unsupported dependency/reference claim remediated in source; actual external tools/data may be required, not runtime-certified.": 14
   },
-  "cli_discovery": {
+  "cli_discovery_prior_candidate": {
     "kind": "Actual Codex CLI local marketplace, separate disposable CODEX_HOME; same local source checked out from baseline to exact candidate. Local source is read directly; marketplace upgrade only supports Git sources. Not a remote Git refresh.",
     "baseline_ids": 192,
     "candidate_ids": 192,
@@ -25805,5 +25822,13 @@
         "exact_file_count": 55
       }
     ]
-  }
+  },
+  "git_marketplace_prior_candidate": {
+    "exact_head": "234ef1ac9fd61637b7ae6329668f452c288b2866",
+    "actual_git_refresh": true,
+    "identical_ids": 192,
+    "security_suite_file_parity": 55,
+    "note": "Prior audited candidate before follow-up documentation fixes. Final release evidence separate."
+  },
+  "entrypoint_local_markdown_links_unresolved": 0
 }
