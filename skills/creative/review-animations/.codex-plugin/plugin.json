@@ -11,6 +11,8 @@
   "keywords": [
     "creative",
     "Creative",
+    "design",
+    "Design & Creative",
     "review-animations",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Review Animations",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Creative: install only review-animations. Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only review-animations. Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Creative",
+    "category": "Design & Creative",
     "capabilities": []
   }
 }

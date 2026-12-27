@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-material-maker",
+  "version": "1.0.0",
+  "description": "Author and export reproducible procedural PBR textures or paint an existing UV-mapped 3D asset with Material Maker. Use for tileable materials, surface variation, channel packing, texture baking, and engine-specific material import; not mesh generation or runtime terrain simulation.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "game-development",
+    "Game Development",
+    "material-maker",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Material Maker",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Game Development: install only material-maker. Author and export reproducible procedural PBR textures or paint an existing UV-mapped 3D asset with Material Maker. Use for tileable materials, surface variation, channel packing, texture baking, and engine-specific material import; not mesh generation or runtime terrain simulation. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Game Development",
+    "capabilities": []
+  }
+}

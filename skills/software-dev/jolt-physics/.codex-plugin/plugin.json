@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "jolt-physics",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Jolt Physics",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only jolt-physics. Integrate, configure, or diagnose Jolt Physics for a game's rigid bodies, collision detection, contact handling, and physics performance. Use for an existing Jolt backend, Godot's built-in 3D Jolt backend, or an explicitly chosen native C++ integration; do not switch a working engine or treat Jolt as a full game engine. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only jolt-physics. Integrate, configure, or diagnose Jolt Physics for a game's rigid bodies, collision detection, contact handling, and physics performance. Use for an existing Jolt backend, Godot's built-in 3D Jolt backend, or an explicitly chosen native C++ integration; do not switch a working engine or treat Jolt as a full game engine. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

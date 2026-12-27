@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Pinggy Tunnel",
     "shortDescription": "DevOps · single skill",
-    "longDescription": "DevOps: install only pinggy-tunnel. Expose local services to the public internet via Pinggy SSH tunnels. Zero-install — uses the system SSH client for HTTP/HTTPS/TCP tunnels with optional auth gates and CORS. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "DevOps: install only pinggy-tunnel. Expose local services to the public internet via Pinggy SSH tunnels. Zero-install — uses the system SSH client for HTTP/HTTPS/TCP tunnels with optional auth gates and CORS. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "DevOps",
     "capabilities": []

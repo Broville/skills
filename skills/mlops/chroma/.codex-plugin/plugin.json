@@ -11,6 +11,8 @@
   "keywords": [
     "mlops",
     "ML Ops",
+    "ai-ml",
+    "AI & Machine Learning",
     "chroma",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Chroma",
     "shortDescription": "ML Ops · single skill",
-    "longDescription": "ML Ops: install only chroma. Self-hosted open-source embedding database for semantic search, RAG, and document retrieval — store embeddings and metadata, perform vector and full-text search, filter by metadata Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "AI & Machine Learning: install only chroma. Self-hosted open-source embedding database for semantic search, RAG, and document retrieval — store embeddings and metadata, perform vector and full-text search, filter by metadata Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "ML Ops",
+    "category": "AI & Machine Learning",
     "capabilities": []
   }
 }

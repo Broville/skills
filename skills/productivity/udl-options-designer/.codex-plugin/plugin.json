@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "udl-options-designer",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "UDL Learning Options",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only udl-options-designer. Generates multiple means of engagement, representation, and action/expression for a given learning goal. Produces specific, practical alternatives — not generic options — and recommends the highest-impact single change. Use when the educator requests this workflow. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only udl-options-designer. Generates multiple means of engagement, representation, and action/expression for a given learning goal. Produces specific, practical alternatives — not generic options — and recommends the highest-impact single change. Use when the educator requests this workflow. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

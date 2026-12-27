@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "devops",
+    "DevOps",
     "yeet",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Yeet",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only yeet. Stage, commit, push, and open or update a GitHub pull request in one flow. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "DevOps: install only yeet. Stage, commit, push, and open or update a GitHub pull request in one flow. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "DevOps",
     "capabilities": []
   }
 }

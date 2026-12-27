@@ -11,6 +11,8 @@
   "keywords": [
     "creative",
     "Creative",
+    "design",
+    "Design & Creative",
     "impeccable",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Impeccable",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Creative: install only impeccable. Design, critique, audit and polish frontend layouts, typography, color and interactions using Impeccable. Use for website and product UI design quality work. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only impeccable. Design, critique, audit and polish frontend layouts, typography, color and interactions using Impeccable. Use for website and product UI design quality work. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Creative",
+    "category": "Design & Creative",
     "capabilities": []
   }
 }

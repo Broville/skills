@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "bible-study",
+    "Bible Study",
     "helloao-bible-api",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Helloao Bible Api",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only helloao-bible-api. Retrieve licensed Bible resources from the Free Use Bible API. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Bible Study: install only helloao-bible-api. Retrieve licensed Bible resources from the Free Use Bible API. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Bible Study",
     "capabilities": []
   }
 }

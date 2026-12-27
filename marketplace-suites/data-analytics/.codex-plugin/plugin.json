@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-data-analytics",
+  "version": "1.0.0",
+  "description": "Databases and computational notebooks.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "data-analytics",
+    "Data & Analytics",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Data & Analytics",
+    "shortDescription": "2 skills · domain suite",
+    "longDescription": "Databases and computational notebooks. Installs 2 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Data & Analytics",
+    "capabilities": []
+  }
+}

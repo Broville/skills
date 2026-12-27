@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "scope-and-sequence-designer",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Scope and Sequence",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only scope-and-sequence-designer. Design a scope and sequence showing vertical and horizontal curriculum coherence across a programme or year. Use when building new programmes, restructuring subjects, or ensuring progression. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only scope-and-sequence-designer. Design a scope and sequence showing vertical and horizontal curriculum coherence across a programme or year. Use when building new programmes, restructuring subjects, or ensuring progression. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

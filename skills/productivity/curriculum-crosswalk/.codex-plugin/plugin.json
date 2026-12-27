@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "curriculum-crosswalk",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Curriculum Crosswalk",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only curriculum-crosswalk. Compares two or more band-tagged frameworks and produces a framework-neutral topic matrix showing coverage and gaps across all inputs, plus an optional reference-centric PLC crosswalk document when a reference framework is supplied. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only curriculum-crosswalk. Compares two or more band-tagged frameworks and produces a framework-neutral topic matrix showing coverage and gaps across all inputs, plus an optional reference-centric PLC crosswalk document when a reference framework is supplied. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

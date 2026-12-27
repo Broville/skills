@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-macos-desktop-distribution",
+  "version": "1.0.0",
+  "description": "Sign, notarize, staple, and verify macOS desktop application artifacts distributed outside the Mac App Store.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "desktop-mobile",
+    "Desktop & Mobile",
+    "macos-desktop-distribution",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Macos Desktop Distribution",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Desktop & Mobile: install only macos-desktop-distribution. Sign, notarize, staple, and verify macOS desktop application artifacts distributed outside the Mac App Store. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Desktop & Mobile",
+    "capabilities": []
+  }
+}

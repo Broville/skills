@@ -11,6 +11,8 @@
   "keywords": [
     "creative",
     "Creative",
+    "desktop-mobile",
+    "Desktop & Mobile",
     "mobile-native",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Mobile Native",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Creative: install only mobile-native. Make a web app feel native on phones through correct viewport, touch, safe-area, scroll, input, and browser-platform behavior. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Desktop & Mobile: install only mobile-native. Make a web app feel native on phones through correct viewport, touch, safe-area, scroll, input, and browser-platform behavior. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Creative",
+    "category": "Desktop & Mobile",
     "capabilities": []
   }
 }

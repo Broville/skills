@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "backwards-design-unit-planner",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Backwards Design Units",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only backwards-design-unit-planner. Plan a unit using backwards design from desired outcomes through assessment evidence to learning activities. Use when starting a new unit or redesigning an existing one from standards. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only backwards-design-unit-planner. Plan a unit using backwards design from desired outcomes through assessment evidence to learning activities. Use when starting a new unit or redesigning an existing one from standards. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

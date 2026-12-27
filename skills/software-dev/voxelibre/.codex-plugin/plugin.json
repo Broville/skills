@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "voxelibre",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "VoxeLibre Survival Game",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only voxelibre. Extend the existing VoxeLibre (formerly MineClone2) survival sandbox with compatible Lua gameplay mods, nodes, recipes, progression, and original content on Luanti. Use when VoxeLibre is the chosen game foundation; not a new engine or a generic Godot voxel tool. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only voxelibre. Extend the existing VoxeLibre (formerly MineClone2) survival sandbox with compatible Lua gameplay mods, nodes, recipes, progression, and original content on Luanti. Use when VoxeLibre is the chosen game foundation; not a new engine or a generic Godot voxel tool. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

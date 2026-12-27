@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "broville-suite-security",
+  "version": "1.0.0",
+  "description": "OWASP, API and application security, threat modeling, security scanning, dependency and incident review.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "security",
+    "Security",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Security",
+        "shortDescription": "15 skills · domain suite",
+        "longDescription": "OWASP, API and application security, threat modeling, security scanning, dependency and incident review. Installs 15 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "developerName": "Broville",
+        "category": "Security",
+        "capabilities": []
+      }
+    }
+  }
+}

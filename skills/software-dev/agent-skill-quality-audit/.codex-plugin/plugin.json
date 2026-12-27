@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "ai-ml",
+    "AI & Machine Learning",
     "agent-skill-quality-audit",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Agent Skill Quality Audit",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only agent-skill-quality-audit. Audit public or local agent skills for validity, safety, provenance, portability, trigger quality, and demonstrated usefulness before adoption. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "AI & Machine Learning: install only agent-skill-quality-audit. Audit public or local agent skills for validity, safety, provenance, portability, trigger quality, and demonstrated usefulness before adoption. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "AI & Machine Learning",
     "capabilities": []
   }
 }

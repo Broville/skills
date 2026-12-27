@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-documentation-and-adrs",
+  "version": "2.0.0",
+  "description": "Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features...",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "writing",
+    "Writing & Documents",
+    "documentation-and-adrs",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Documentation And Adrs",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Writing & Documents: install only documentation-and-adrs. Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Writing & Documents",
+    "capabilities": []
+  }
+}

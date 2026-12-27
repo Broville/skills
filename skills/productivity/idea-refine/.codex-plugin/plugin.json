@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Idea Refine",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only idea-refine. Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Productivity: install only idea-refine. Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Productivity",
     "capabilities": []

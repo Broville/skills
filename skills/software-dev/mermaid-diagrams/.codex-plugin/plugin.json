@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "writing",
+    "Writing & Documents",
     "mermaid-diagrams",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Mermaid Diagrams",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only mermaid-diagrams. Create diagrams and visualizations using Mermaid syntax. Use when generating flowcharts, sequence diagrams, class... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Writing & Documents: install only mermaid-diagrams. Create diagrams and visualizations using Mermaid syntax. Use when generating flowcharts, sequence diagrams, class... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Writing & Documents",
     "capabilities": []
   }
 }

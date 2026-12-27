@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "security",
+    "Security",
     "desktop-filesystem-safety",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Desktop Filesystem Safety",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only desktop-filesystem-safety. Design and verify safe cross-platform desktop file workflows across local, removable, network, and cloud-backed storage. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Security: install only desktop-filesystem-safety. Design and verify safe cross-platform desktop file workflows across local, removable, network, and cloud-backed storage. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Security",
     "capabilities": []
   }
 }

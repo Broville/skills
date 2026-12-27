@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "luanti",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Luanti Voxel Engine",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only luanti. Build or extend voxel games using the Luanti (formerly Minetest) engine and server-side Lua mod API. Use for custom standalone games, node and item registration, world generation, inventories, crafting, game saves, and isolated server/client acceptance; not an existing survival game's game-specific API. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only luanti. Build or extend voxel games using the Luanti (formerly Minetest) engine and server-side Lua mod API. Use for custom standalone games, node and item registration, world generation, inventories, crafting, game saves, and isolated server/client acceptance; not an existing survival game's game-specific API. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

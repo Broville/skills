@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "performance-optimization",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Performance Optimization",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only performance-optimization. Optimizes application performance across frontend, backend, queries, and databases. Use when performance... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only performance-optimization. Optimizes application performance across frontend, backend, queries, and databases. Use when performance... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

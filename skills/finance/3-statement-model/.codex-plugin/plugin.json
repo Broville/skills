@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "3 Statement Model",
     "shortDescription": "Finance · single skill",
-    "longDescription": "Finance: install only 3-statement-model. Build fully-integrated 3-statement financial models (IS, BS, CF) in Excel with working capital schedules, D&A roll-forwards, and debt schedules using openpyxl Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Finance: install only 3-statement-model. Build fully-integrated 3-statement financial models (IS, BS, CF) in Excel with working capital schedules, D&A roll-forwards, and debt schedules using openpyxl Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Finance",
     "capabilities": []

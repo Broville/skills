@@ -1,0 +1,27 @@
+{
+  "name": "broville-skill-concise-planning",
+  "version": "2.0.0",
+  "description": "Generate a clear, actionable, atomic plan for coding tasks — write to .agent-artifacts/plans/, no execution until plan is confirmed",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "software-engineering",
+    "concise-planning",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Concise Planning",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only concise-planning. Generate a clear, actionable, atomic plan for coding tasks — write to .agent-artifacts/plans/, no execution until plan is confirmed Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

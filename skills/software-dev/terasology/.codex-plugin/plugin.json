@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "terasology",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Terasology",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only terasology. Develop and test Java block-voxel games within the Terasology engine and its module ecosystem. Use for new gameplay modules, blocks, seeded chunk generation, entity systems, or isolated multiplayer development; do not substitute it for an existing engine without an explicit engine decision. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only terasology. Develop and test Java block-voxel games within the Terasology engine and its module ecosystem. Use for new gameplay modules, blocks, seeded chunk generation, entity systems, or isolated multiplayer development; do not substitute it for an existing engine without an explicit engine decision. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

@@ -11,6 +11,8 @@
   "keywords": [
     "productivity",
     "Productivity",
+    "education",
+    "Education & Homeschool",
     "quiz-generator",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Quiz Generator",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only quiz-generator. Create quizzes with a stated cognitive-level distribution, misconception-based distractors and reasoned answer keys. Use when an educator asks to draft or revise a quiz or assessment. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only quiz-generator. Create quizzes with a stated cognitive-level distribution, misconception-based distractors and reasoned answer keys. Use when an educator asks to draft or revise a quiz or assessment. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Productivity",
+    "category": "Education & Homeschool",
     "capabilities": []
   }
 }

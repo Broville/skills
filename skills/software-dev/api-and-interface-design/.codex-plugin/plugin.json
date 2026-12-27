@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "api-and-interface-design",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Api And Interface Design",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only api-and-interface-design. Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when... Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only api-and-interface-design. Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

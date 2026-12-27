@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Fitness Nutrition",
     "shortDescription": "Health · single skill",
-    "longDescription": "Health: install only fitness-nutrition. Gym workout planner and nutrition tracker using wger exercise database and USDA FoodData Central, plus offline calculators for BMI, TDEE, 1RM, macros, and body fat Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Health: install only fitness-nutrition. Gym workout planner and nutrition tracker using wger exercise database and USDA FoodData Central, plus offline calculators for BMI, TDEE, 1RM, macros, and body fat Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Health",
     "capabilities": []

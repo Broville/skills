@@ -28,6 +28,17 @@ This repo is the **single source of truth** for agent skill packages. A package 
 
 **Key principle**: If a skill isn't in this repo, it doesn't exist for agent purposes. Local-only skills are development drafts; they must be published here before they are considered authoritative.
 
+**Marketplace packaging:** for every add, edit, deprecation, or removal, maintain canonical
+`skills/<category>/<name>/` only; update domain assignment and affected suite/category
+versions as appropriate, regenerate the catalog and `marketplace-suites/` artifacts, and
+validate both the canonical skills and generated packages. Preserve stable plugin IDs
+and explicit opt-in installation; never use a generated package as an editable source.
+Review and explicitly stage new canonical source inputs (or intended deletions) in
+the Git worktree before regeneration. Untracked/ignored canonical inputs and
+sensitive filenames are rejected; do not stage local environment or credential
+files. Review/stage any new generated manifests before running the drift check.
+Use `--prune-suites` only for verified stale generated files after reviewing scope.
+
 ### PM Approval Gate
 
 - Work on one selected active issue at a time, using a branch and PR against `main`; never commit directly to `main`.
@@ -138,6 +149,7 @@ The categories are:
 6. **Validate locally**:
    - Install dependencies and run `python scripts/validate_skills.py`
    - Run `python scripts/test_install_skills.py`
+   - Review the primary domain in `scripts/domain_suites.py`, bump the affected existing domain and legacy category bundle versions, regenerate with `python scripts/build_marketplace.py`, then run its `--check`, `python scripts/validate_marketplace.py` and `python scripts/test_marketplace.py`. Generated `marketplace-suites/` snapshots are packaging artifacts, never a canonical authoring location.
    - Read through `SKILL.md` — can an agent follow these steps without asking clarifying questions?
    - Check that `metadata.related-skills` entries point to skills that **actually exist** in this repo
    - Verify all file references in `SKILL.md` point to files that exist in the skill directory

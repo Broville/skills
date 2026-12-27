@@ -11,6 +11,8 @@
   "keywords": [
     "creative",
     "Creative",
+    "game-development",
+    "Game Development",
     "sprite-asset-production",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Sprite Asset Production",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Creative: install only sprite-asset-production. Plan, create, adapt, pack, integrate, and verify reusable 2D sprite assets or animation sheets for games, interfaces, educational software, web experiences, and other visual applications. Use when making or importing sprites, directional pixel art, frame animations, sprite stacks, or texture atlases, or when resolving inconsistent sprite size, alignment, transparency, or playback. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only sprite-asset-production. Plan, create, adapt, pack, integrate, and verify reusable 2D sprite assets or animation sheets for games, interfaces, educational software, web experiences, and other visual applications. Use when making or importing sprites, directional pixel art, frame animations, sprite stacks, or texture atlases, or when resolving inconsistent sprite size, alignment, transparency, or playback. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Creative",
+    "category": "Game Development",
     "capabilities": []
   }
 }

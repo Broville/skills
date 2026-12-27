@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-productivity",
+  "version": "1.0.0",
+  "description": "Idea refinement, discovery conversations and personal workflow integration.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "Productivity",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Productivity",
+    "shortDescription": "3 skills · domain suite",
+    "longDescription": "Idea refinement, discovery conversations and personal workflow integration. Installs 3 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Productivity",
+    "capabilities": []
+  }
+}

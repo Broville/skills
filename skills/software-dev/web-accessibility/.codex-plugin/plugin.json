@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "design",
+    "Design & Creative",
     "web-accessibility",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Web Accessibility",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only web-accessibility. Build and audit web interfaces against WCAG 2.2 with native semantics, manual checks, and assistive-technology evidence. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only web-accessibility. Build and audit web interfaces against WCAG 2.2 with native semantics, manual checks, and assistive-technology evidence. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Design & Creative",
     "capabilities": []
   }
 }

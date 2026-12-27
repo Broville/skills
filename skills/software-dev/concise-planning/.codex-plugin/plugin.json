@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "concise-planning",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "Concise Planning",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only concise-planning. Generate a clear, actionable, atomic plan for coding tasks — write to .agent-artifacts/plans/, no execution until plan is confirmed Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only concise-planning. Generate a clear, actionable, atomic plan for coding tasks — write to .agent-artifacts/plans/, no execution until plan is confirmed Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

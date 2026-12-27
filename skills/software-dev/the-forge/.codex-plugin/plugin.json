@@ -11,6 +11,8 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "game-development",
+    "Game Development",
     "the-forge",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "The Forge",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only the-forge. Evaluate or integrate The Forge's cross-platform native graphics framework in a custom renderer, port, or low-level rendering component. Use for its renderer abstraction, GPU resource lifecycle, FSL shaders and platform bring-up; not a replacement for an established high-level engine or a complete game engine. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Game Development: install only the-forge. Evaluate or integrate The Forge's cross-platform native graphics framework in a custom renderer, port, or low-level rendering component. Use for its renderer abstraction, GPU resource lifecycle, FSL shaders and platform bring-up; not a replacement for an established high-level engine or a complete game engine. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Software Development",
+    "category": "Game Development",
     "capabilities": []
   }
 }

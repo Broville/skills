@@ -11,6 +11,7 @@
   "keywords": [
     "software-dev",
     "Software Development",
+    "software-engineering",
     "one-three-one-rule",
     "individual-skill"
   ],
@@ -18,7 +19,7 @@
   "interface": {
     "displayName": "One Three One Rule",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only one-three-one-rule. Structured decision-making framework for technical proposals and trade-off analysis — one problem statement, three options with pros/cons, and one recommendation with definition of done and implementation plan. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Software Development: install only one-three-one-rule. Structured decision-making framework for technical proposals and trade-off analysis — one problem statement, three options with pros/cons, and one recommendation with definition of done and implementation plan. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

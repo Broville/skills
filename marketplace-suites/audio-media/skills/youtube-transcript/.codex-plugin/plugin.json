@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-youtube-transcript",
+  "version": "2.0.0",
+  "description": "Extract a YouTube video's transcript from a URL or video ID. Returns timestamped and plain-text formats. Model-agnostic.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "productivity",
+    "Productivity",
+    "audio-media",
+    "Audio & Media",
+    "youtube-transcript",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Youtube Transcript",
+    "shortDescription": "Productivity · single skill",
+    "longDescription": "Audio & Media: install only youtube-transcript. Extract a YouTube video's transcript from a URL or video ID. Returns timestamped and plain-text formats. Model-agnostic. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Audio & Media",
+    "capabilities": []
+  }
+}

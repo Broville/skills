@@ -11,6 +11,8 @@
   "keywords": [
     "data-science",
     "Data Science",
+    "data-analytics",
+    "Data & Analytics",
     "jupyter-notebook",
     "individual-skill"
   ],
@@ -18,9 +20,9 @@
   "interface": {
     "displayName": "Jupyter Notebook",
     "shortDescription": "Data Science · single skill",
-    "longDescription": "Data Science: install only jupyter-notebook. Create, scaffold, and edit Jupyter notebooks (.ipynb) for experiments, explorations, or tutorials using standardized templates and structure patterns. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "longDescription": "Data & Analytics: install only jupyter-notebook. Create, scaffold, and edit Jupyter notebooks (.ipynb) for experiments, explorations, or tutorials using standardized templates and structure patterns. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
-    "category": "Data Science",
+    "category": "Data & Analytics",
     "capabilities": []
   }
 }

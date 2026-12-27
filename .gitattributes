@@ -1,0 +1,9 @@
+# Canonical skill bytes and their generated marketplace copies must compare
+# identically on Windows/macOS/Linux; disable automatic line-end rewriting.
+skills/** -text
+# Generated snapshots preserve canonical whitespace verbatim; build --check
+# and byte parity tests enforce their content instead of whitespace normalization.
+marketplace-suites/** -text -whitespace
+.agents/plugins/marketplace.json -text
+LICENSE -text
+THIRD-PARTY-NOTICES.md -text
