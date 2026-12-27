@@ -1,6 +1,6 @@
 {
   "name": "broville-suite-design",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "UI and design systems, visual design, animation, accessibility and interface quality.",
   "author": {
     "name": "Broville",
@@ -17,8 +17,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Design & Creative",
-    "shortDescription": "28 skills · domain suite",
-    "longDescription": "UI and design systems, visual design, animation, accessibility and interface quality. Installs 28 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "shortDescription": "30 skills · domain suite",
+    "longDescription": "UI and design systems, visual design, animation, accessibility and interface quality. Installs 30 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
     "developerName": "Broville",
     "category": "Design & Creative",
     "capabilities": []

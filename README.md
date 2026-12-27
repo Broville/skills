@@ -72,6 +72,12 @@ Choose the smallest relevant skill in the `software-dev` category. These are ind
 
 Effect-TS is TypeScript application infrastructure, not a particle or visual-effects library. For VFX, use the selected engine's appropriate rendering tools. Each linked skill names its upstream source, supported version, prerequisites, and acceptance tests; no upstream engines, native libraries, SDKs, assets or binaries are included.
 
+## User-Visible Design And Review
+
+- [UX-first Design](skills/software-dev/ux-first-design/SKILL.md) — task hierarchy, accessible interaction and evidence-driven workflow checks.
+- [Development Field Guide](skills/software-dev/development-field-guide/SKILL.md) — versioned actual captures, semantic references, viewport profiles and review feedback.
+- [Showcase Handoff](skills/software-dev/showcase-handoff/SKILL.md) — exact deliverable links, concise changes and testing steps, verified delivery and independent review/release gates.
+
 ## Skill Lifecycle
 
 Follow [SOP.md](./SOP.md) for the current issue, branch, review, and release process. In brief: propose a change, update the package and any catalog metadata, validate it, then open a PR against `main`. The responsible human PM must explicitly approve the exact candidate before merge, with applicable CI and repository protections satisfied. See the [PM approval gate](./SOP.md#pm-approval-gate). Merging publishes the change to this Git repository; users still need to refresh or reinstall their host copy.

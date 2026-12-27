@@ -1625,6 +1625,18 @@
       "category": "Audio & Media"
     },
     {
+      "name": "broville-skill-development-field-guide",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/development-field-guide"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design & Creative"
+    },
+    {
       "name": "broville-skill-documentation-and-adrs",
       "source": {
         "source": "local",
@@ -2105,6 +2117,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-showcase-handoff",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/showcase-handoff"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-source-driven-development",
       "source": {
         "source": "local",
@@ -2187,6 +2211,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Game Development"
+    },
+    {
+      "name": "broville-skill-ux-first-design",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/ux-first-design"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Design & Creative"
     },
     {
       "name": "broville-skill-verification-before-completion",

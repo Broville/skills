@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-development-field-guide",
+  "version": "1.3.9",
+  "description": "Create, update, and verify a versioned Development Field Guide for any named app or game using actual interface captures, searchable semantic references, precise non-obstructing leader lines, and copyable feedback tied to the visible release. Use for project onboarding, visual or functional release feedback, UI vocabulary, screenshot guides, or maintaining current Production and Canary references across platforms.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "design",
+    "Design & Creative",
+    "development-field-guide",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Development Field Guide",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Design & Creative: install only development-field-guide. Create, update, and verify a versioned Development Field Guide for any named app or game using actual interface captures, searchable semantic references, precise non-obstructing leader lines, and copyable feedback tied to the visible release. Use for project onboarding, visual or functional release feedback, UI vocabulary, screenshot guides, or maintaining current Production and Canary references across platforms. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Design & Creative",
+    "capabilities": []
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 1,
+  "categories": {
+    "HM": {
+      "name": "Home",
+      "next": 13
+    }
+  },
+  "chapters": [
+    {
+      "id": "home",
+      "name": "Home",
+      "subtitle": "Illustrative workspace",
+      "screens": [
+        "HM000",
+        "HM007"
+      ]
+    }
+  ],
+  "screens": {
+    "HM000": {
+      "id": "HM000",
+      "category": "HM",
+      "chapter": "home",
+      "name": "Command Deck",
+      "variant": "Desktop",
+      "indexLabel": "Desktop",
+      "legacyKey": "HOME-DECK",
+      "references": [
+        "HM001",
+        "HM002",
+        "HM003",
+        "HM004",
+        "HM005",
+        "HM006"
+      ]
+    },
+    "HM007": {
+      "id": "HM007",
+      "category": "HM",
+      "chapter": "home",
+      "name": "Command Deck",
+      "variant": "Mobile Landscape",
+      "indexLabel": "Mobile",
+      "legacyKey": "MOBILE-DECK",
+      "references": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM011",
+        "HM012"
+      ]
+    }
+  },
+  "references": {
+    "HM000": {
+      "id": "HM000",
+      "screen": "HM000",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "HM001": {
+      "id": "HM001",
+      "screen": "HM000",
+      "kind": "element",
+      "title": "Application title",
+      "desc": "Example title in synthetic layout.",
+      "aliases": [
+        "HOME-TITLE"
+      ]
+    },
+    "HM002": {
+      "id": "HM002",
+      "screen": "HM000",
+      "kind": "element",
+      "title": "Play Panel",
+      "desc": "Entire green grouping for primary actions.",
+      "aliases": [
+        "HOME-PLAY-PANEL"
+      ]
+    },
+    "HM003": {
+      "id": "HM003",
+      "screen": "HM000",
+      "kind": "element",
+      "title": "Play Panel heading",
+      "desc": "Visible grouping title.",
+      "aliases": [
+        "HOME-PLAY-HEADING"
+      ]
+    },
+    "HM004": {
+      "id": "HM004",
+      "screen": "HM000",
+      "kind": "element",
+      "title": "Play action",
+      "desc": "Illustrative primary action.",
+      "aliases": [
+        "HOME-PLAY"
+      ]
+    },
+    "HM005": {
+      "id": "HM005",
+      "screen": "HM000",
+      "kind": "element",
+      "title": "Profile Panel",
+      "desc": "Illustrative profile display.",
+      "aliases": [
+        "HOME-PROFILE"
+      ]
+    },
+    "HM006": {
+      "id": "HM006",
+      "screen": "HM000",
+      "kind": "element",
+      "title": "Practice action",
+      "desc": "Illustrative secondary action.",
+      "aliases": []
+    },
+    "HM007": {
+      "id": "HM007",
+      "screen": "HM007",
+      "kind": "screen",
+      "title": "Whole screen",
+      "desc": "",
+      "aliases": []
+    },
+    "HM008": {
+      "id": "HM008",
+      "screen": "HM007",
+      "kind": "element",
+      "title": "Application title",
+      "desc": "Illustrative fixture, not actual product evidence.",
+      "aliases": []
+    },
+    "HM009": {
+      "id": "HM009",
+      "screen": "HM007",
+      "kind": "element",
+      "title": "Actions Panel",
+      "desc": "Illustrative fixture, not actual product evidence.",
+      "aliases": []
+    },
+    "HM010": {
+      "id": "HM010",
+      "screen": "HM007",
+      "kind": "element",
+      "title": "Actions Panel heading",
+      "desc": "Illustrative fixture, not actual product evidence.",
+      "aliases": []
+    },
+    "HM011": {
+      "id": "HM011",
+      "screen": "HM007",
+      "kind": "element",
+      "title": "Open record action",
+      "desc": "Illustrative fixture, not actual product evidence.",
+      "aliases": []
+    },
+    "HM012": {
+      "id": "HM012",
+      "screen": "HM007",
+      "kind": "element",
+      "title": "More actions",
+      "desc": "",
+      "aliases": []
+    }
+  }
+}
