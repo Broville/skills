@@ -20,6 +20,12 @@ Every tracked canonical blob inventoried by hash, UTF-8 lexical review and appli
 - Field Guide: 50 catalog/guide cases, renderer suite, actual Chromium profile, geometry, native keyboard/clipboard and release-note checks on illustrative fixtures. No physical devices, GPU or remote service use.
 - Historical native engine evidence retained, not represented as rerun. Hosted checks and local CLI verification are separate release evidence.
 
+## Candidate Disposition And Remaining Limits
+
+All 14 incomplete workflow/reference claims and 40 of 41 review findings were remediated in source; one retained reference-only skill, Impeccable, explicitly requires separate review and trusted exact runtime provenance before optional engine execution. Its launcher was not run. Of 111 baseline retain/PASS cases, 42 received scoped metadata/clarity changes and 69 are unchanged. These outcomes are source dispositions, not automatic runtime certification. Real account/service authorization, installed dependencies, licensed models, platform/device compatibility, scanner databases, actual target evidence and recipient approval remain task-specific prerequisites. No unavailable dependency was silently substituted or installed.
+
+Actual Codex CLI local marketplace discovery on the baseline then candidate retained all 192 exact IDs, including all 169 historical IDs. Eight representative package installs in a disposable CLI home matched all source files byte-for-byte (security, education, design and game-development suites; Yeet, GitHub comments, PDF and YouTube transcript). Codex's upgrade command is for Git marketplace sources only; a local source is read directly. Remote Git refresh is separate post-publication evidence. No skills were executed or installed in the user's environment.
+
 ## Primary Source References
 
 - [Git documentation](https://git-scm.com/docs), [GitHub CLI PR checks](https://cli.github.com/manual/gh_pr_checks), [GitHub Actions security](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions)
