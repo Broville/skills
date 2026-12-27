@@ -7,6 +7,10 @@ Use when the project explicitly ties its PM testing/acceptance gate to normal PR
 3. If unchanged and authorized, submit a normal merge against the exact expected head through the project's supported merge path. For GitHub's REST merge operation, the optional `sha` argument provides the expected-head guard; if the provider or project requires a merge queue, use its prescribed guarded workflow. Do not bypass or loosen protections, fabricate reviews, force-push or bypass required checks. Respect mandatory confirmation even though no redundant conversational approval is needed for the same exact action. If a check, ref or authorization differs, stop the merge and report what changed.
 4. Read back the actual merge result, merged commit/target branch and issue or PR state. Record approval and merge as distinct evidence. An accepted gate is not itself proof the merge happened; any post-merge verification, promotion/release or deployment remains under its own scope. If the merge fails or response is uncertain, read current state before retrying and avoid a duplicate action.
 
+## Two-Gate Boundary
+
+Issue Draft Approval precedes actual issue creation; PM Testing Approval starts with the usable verified Showcase. Already authorized private preparation is internal. Treat superseded legacy Canary gates as historical with no ping, no pending PM decision, and no merge authority. Keep their recorded evidence unchanged. A response to a choice or free-text question is not approval; only the exact authenticated Gate 2 acceptance grants the documented merge scope. Consequential Production remains separate, and any mandatory action-time requirement remains in force.
+
 ## Acceptance Cases
 
 - Project policy explicitly says PM Testing acceptance authorizes PR A at head H1 into main after CI. PM accepts H1, checks and baseline match, no mandatory native review remains: normally merge H1 without another identical chat question; verify actual merge result. Production remains unchanged.

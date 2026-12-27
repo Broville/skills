@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Actionable Response Requests — Synthetic Example</title>
+<style>
+:root {color-scheme: dark; font: 16px/1.45 system-ui,sans-serif; background:#101820; color:#eff4f9}
+body {margin:0; padding:24px}
+main {max-width:720px; margin:auto}
+h1 {font-size:1.45rem; margin:0 0 20px}
+article {background:#202d3a; border:1px solid #52687a; border-radius:12px; padding:20px; margin:0 0 16px}
+h2 {font-size:1.15rem; margin:0 0 12px}
+fieldset {border:0; padding:0; margin:0}
+legend {font-weight:650; padding:0; margin-bottom:8px}
+label.option {display:flex; align-items:center; gap:12px; min-height:48px; padding:8px 12px; margin:8px 0; border:1px solid #63798d; border-radius:8px}
+label.option:has(input:checked) {border-color:#80d8ec; background:#263f50}
+input[type=radio] {inline-size:20px; block-size:20px; accent-color:#80d8ec}
+small {display:block; color:#bed2e2}
+textarea {box-sizing:border-box; display:block; width:100%; min-height:100px; margin:8px 0; font:inherit; color:inherit; background:#15222d; border:1px solid #7891a3; border-radius:8px; padding:10px}
+button {font:inherit; min-height:44px; padding:8px 18px; color:#14202a; background:#8ed9ea; border:0; border-radius:7px; font-weight:650; margin-top:10px}
+button:disabled {background:#4d5c66;color:#e0e5e8}
+:focus-visible {outline:3px solid #f6ba57;outline-offset:3px}
+details {margin-top:12px;color:#d9e4eb}
+summary {cursor:pointer; min-height:44px; display:flex; align-items:center}
+summary::before {content:"▸";margin-right:8px}
+details[open] summary::before {content:"▾"}
+output {display:block;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:480px){body{padding:12px}article{padding:16px}}
+</style>
+<main>
+  <h1>Synthetic Response Examples</h1>
+  <article id="choice">
+    <form data-id="response-demo-choice-1">
+      <fieldset>
+        <legend>Which Inventory Layout Do You Prefer?</legend>
+        <label class="option"><input type="radio" name="answer" value="layout-compact" required><span>Compact List<small>Recommended</small></span></label>
+        <label class="option"><input type="radio" name="answer" value="layout-grid" required><span>Card Grid</span></label>
+      </fieldset>
+      <button type="submit" disabled>Send Response</button>
+      <details><summary>Details</summary><p>Both synthetic layouts show the same items. The compact list needs less scrolling.</p></details>
+      <output role="status" aria-live="polite"></output>
+    </form>
+  </article>
+  <article id="text">
+    <form data-id="response-demo-text-1">
+      <h2>What Information Would Help You Choose?</h2>
+      <label for="free">Response</label>
+      <textarea id="free" name="answer" required></textarea>
+      <button type="submit" disabled>Send Response</button>
+      <details><summary>Details</summary><p>Describe what is still unclear.</p></details>
+      <output role="status" aria-live="polite"></output>
+    </form>
+  </article>
+  <article id="legacy">
+    <form data-id="response-demo-legacy-1">
+      <h2>What should be clearer on this screen?</h2>
+      <label for="legacy-input">Free-Text Response</label>
+      <textarea id="legacy-input" name="answer" required></textarea>
+      <button type="submit" disabled>Send Response</button>
+      <details><summary>Details</summary><p>Original unstructured synthetic request; no answer choices supplied.</p></details>
+      <output role="status" aria-live="polite"></output>
+    </form>
+  </article>
+</main>
+<script>
+"use strict";
+// Local synthetic data only. No authenticated service or approval actions exist here.
+const originals = Object.freeze({
+  "response-demo-choice-1": Object.freeze({kind:"choice",question:"Which Inventory Layout Do You Prefer?",evidence:"Both synthetic layouts show the same items. The compact list needs less scrolling.",options:Object.freeze({"layout-compact":"Compact List","layout-grid":"Card Grid"}),recommendation:"layout-compact"}),
+  "response-demo-text-1": Object.freeze({kind:"text",question:"What Information Would Help You Choose?",evidence:"Describe what is still unclear."}),
+  "response-demo-legacy-1": Object.freeze({kind:"legacy",question:"What should be clearer on this screen?",evidence:"Original unstructured synthetic request; no answer choices supplied."})
+});
+const responses = new Map();
+const controls = Array.from(document.querySelectorAll("form")).map(form => {
+  const id = form.dataset.id, original = originals[id], button = form.querySelector("button"), output = form.querySelector("output");
+  const answer = () => new FormData(form).get("answer");
+  const valid = value => typeof value === "string" && (original.kind === "choice" ? Object.hasOwn(original.options,value) : value.trim().length > 0);
+  let pending = false, superseded = false, rejectOnce = false;
+  function refresh(){button.disabled = pending || superseded || responses.has(id) || !valid(answer());}
+  form.addEventListener("input", refresh);
+  form.addEventListener("change", refresh);
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const value=answer();
+    if(pending || superseded || form.dataset.id!==id || responses.has(id) || !valid(value))return;
+    pending=true;refresh();
+    // Fixture acknowledgement: a real service must perform authoritative validation and durable commit.
+    if(rejectOnce){rejectOnce=false;pending=false;output.textContent="Response Not Sent. Try Again.";refresh();return;}
+    const receipt=Object.freeze({type:"response",requestId:id,original,answer:original.kind === "choice" ? Object.freeze({optionId:value,label:original.options[value]}) : Object.freeze({text:value})});
+    responses.set(id,receipt);pending=false;
+    for(const el of form.querySelectorAll("input,textarea"))el.disabled=true;
+    output.textContent="Response Recorded.";refresh();
+  });
+  refresh();
+  return {id,failNext:()=>{rejectOnce=true;},supersede:()=>{superseded=true;output.textContent="This Response Request Has Been Replaced.";refresh();}};
+});
+// Exposed only for the synthetic browser acceptance fixture, not an application API.
+Object.defineProperty(window,"responseFixture",{value:Object.freeze({originals,receipts:()=>Array.from(responses.values()),failNext:id=>controls.find(c=>c.id===id).failNext(),supersede:id=>controls.find(c=>c.id===id).supersede()})});
+</script>
+</html>
