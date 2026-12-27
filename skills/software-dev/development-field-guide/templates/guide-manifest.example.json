@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "project": "Example Workspace (illustrative)",
+  "audience": "local",
+  "audience_authorized": false,
+  "default_set_id": "prod-1-2-0",
+  "current_set_ids": [
+    "prod-1-2-0",
+    "canary-1-2-0"
+  ],
+  "sets": [
+    {
+      "id": "prod-1-2-0",
+      "environment": "Production",
+      "environment_role": "production",
+      "version": "1.2.0",
+      "released_at": "2026-01-01T10:00:00Z",
+      "status": "example",
+      "build_id": "example-prod-1-2-0",
+      "source_revision": null,
+      "artifact_digest": null,
+      "identity_note": "Hypothetical illustration, no real build.",
+      "observed_at": "2026-01-01T10:00:00Z",
+      "feature_gates": {
+        "private-fireteam": false
+      },
+      "verification_note": "Example only. Not a real running application or release.",
+      "coverage_gaps": [
+        "All real product captures and runtime checks are absent; validate only the contract."
+      ],
+      "captures": [
+        {
+          "id": "deck-desktop",
+          "screen_id": "HOME-DECK",
+          "screen_name": "Command Deck",
+          "category_id": "home",
+          "category_name": "Home",
+          "captured_at": "2026-01-01T10:00:00Z",
+          "capture_kind": "example",
+          "provenance": "Locally authored illustrative SVG; not a screenshot or deployed state.",
+          "asset": "example-screen.svg",
+          "sha256": "486186a051ee3840fc365d84f34c44f39a035c0c75f2d9e46c3b3389bcbd8671",
+          "privacy_review": "passed",
+          "viewport": {
+            "width": 1280,
+            "height": 800,
+            "input": "keyboard example"
+          },
+          "elements": [
+            {
+              "id": "HOME-TITLE",
+              "name": "Application title",
+              "description": "Example title in synthetic layout.",
+              "bounds": [
+                5,
+                17,
+                90,
+                12
+              ]
+            },
+            {
+              "id": "HOME-PLAY-PANEL",
+              "name": "Play Panel",
+              "description": "Entire green grouping for primary actions.",
+              "bounds": [
+                53.125,
+                35.25,
+                42.1875,
+                53.75
+              ]
+            },
+            {
+              "id": "HOME-PLAY-HEADING",
+              "name": "Play Panel heading",
+              "description": "Visible grouping title.",
+              "bounds": [
+                55.47,
+                37.5,
+                35,
+                6
+              ]
+            },
+            {
+              "id": "HOME-PLAY",
+              "name": "Play action",
+              "description": "Illustrative primary action.",
+              "bounds": [
+                55.47,
+                45.625,
+                37.19,
+                12.25
+              ]
+            },
+            {
+              "id": "HOME-PROFILE",
+              "name": "Profile Panel",
+              "description": "Illustrative profile display.",
+              "bounds": [
+                4.6875,
+                35.25,
+                44.53,
+                53.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "canary-1-2-0",
+      "environment": "Canary",
+      "environment_role": "canary",
+      "version": "1.2.0",
+      "released_at": "2026-01-01T10:00:00Z",
+      "status": "example",
+      "build_id": "example-canary-1-2-0",
+      "source_revision": null,
+      "artifact_digest": null,
+      "identity_note": "Hypothetical illustration, no real build.",
+      "observed_at": "2026-01-01T10:00:00Z",
+      "feature_gates": {
+        "private-fireteam": true
+      },
+      "verification_note": "Example only. Not a real running application or release.",
+      "coverage_gaps": [
+        "All real product captures and runtime checks are absent; validate only the contract."
+      ],
+      "captures": [
+        {
+          "id": "deck-desktop",
+          "screen_id": "HOME-DECK",
+          "screen_name": "Command Deck",
+          "category_id": "home",
+          "category_name": "Home",
+          "captured_at": "2026-01-01T10:00:00Z",
+          "capture_kind": "example",
+          "provenance": "Locally authored illustrative SVG; not a screenshot or deployed state.",
+          "asset": "example-screen.svg",
+          "sha256": "486186a051ee3840fc365d84f34c44f39a035c0c75f2d9e46c3b3389bcbd8671",
+          "privacy_review": "passed",
+          "viewport": {
+            "width": 1280,
+            "height": 800,
+            "input": "keyboard example"
+          },
+          "elements": [
+            {
+              "id": "HOME-TITLE",
+              "name": "Application title",
+              "description": "Example title in synthetic layout.",
+              "bounds": [
+                5,
+                17,
+                90,
+                12
+              ]
+            },
+            {
+              "id": "HOME-PLAY-PANEL",
+              "name": "Play Panel",
+              "description": "Entire green grouping for primary actions.",
+              "bounds": [
+                53.125,
+                35.25,
+                42.1875,
+                53.75
+              ]
+            },
+            {
+              "id": "HOME-PLAY-HEADING",
+              "name": "Play Panel heading",
+              "description": "Visible grouping title.",
+              "bounds": [
+                55.47,
+                37.5,
+                35,
+                6
+              ]
+            },
+            {
+              "id": "HOME-PLAY",
+              "name": "Play action",
+              "description": "Illustrative primary action.",
+              "bounds": [
+                55.47,
+                45.625,
+                37.19,
+                12.25
+              ]
+            },
+            {
+              "id": "HOME-PROFILE",
+              "name": "Profile Panel",
+              "description": "Illustrative profile display.",
+              "bounds": [
+                4.6875,
+                35.25,
+                44.53,
+                53.75
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy-1-1-0",
+      "environment": "Production",
+      "environment_role": "production",
+      "version": "1.1.0",
+      "released_at": "2026-01-01T10:00:00Z",
+      "status": "example",
+      "build_id": "example-legacy-1-1-0",
+      "source_revision": null,
+      "artifact_digest": null,
+      "identity_note": "Hypothetical illustration, no real build.",
+      "observed_at": "2026-01-01T10:00:00Z",
+      "feature_gates": {
+        "private-fireteam": false
+      },
+      "verification_note": "Example only. Not a real running application or release.",
+      "coverage_gaps": [
+        "All real product captures and runtime checks are absent; validate only the contract."
+      ],
+      "captures": [
+        {
+          "id": "deck-desktop",
+          "screen_id": "HOME-DECK",
+          "screen_name": "Command Deck",
+          "category_id": "home",
+          "category_name": "Home",
+          "captured_at": "2026-01-01T10:00:00Z",
+          "capture_kind": "example",
+          "provenance": "Locally authored illustrative SVG; not a screenshot or deployed state.",
+          "asset": "example-screen.svg",
+          "sha256": "486186a051ee3840fc365d84f34c44f39a035c0c75f2d9e46c3b3389bcbd8671",
+          "privacy_review": "passed",
+          "viewport": {
+            "width": 1280,
+            "height": 800,
+            "input": "keyboard example"
+          },
+          "elements": [
+            {
+              "id": "HOME-TITLE",
+              "name": "Application title",
+              "description": "Example title in synthetic layout.",
+              "bounds": [
+                5,
+                17,
+                90,
+                12
+              ]
+            },
+            {
+              "id": "HOME-PLAY-PANEL",
+              "name": "Play Panel",
+              "description": "Entire green grouping for primary actions.",
+              "bounds": [
+                53.125,
+                35.25,
+                42.1875,
+                53.75
+              ]
+            },
+            {
+              "id": "HOME-PLAY-HEADING",
+              "name": "Play Panel heading",
+              "description": "Visible grouping title.",
+              "bounds": [
+                55.47,
+                37.5,
+                35,
+                6
+              ]
+            },
+            {
+              "id": "HOME-PLAY",
+              "name": "Play action",
+              "description": "Illustrative primary action.",
+              "bounds": [
+                55.47,
+                45.625,
+                37.19,
+                12.25
+              ]
+            },
+            {
+              "id": "HOME-PROFILE",
+              "name": "Profile Panel",
+              "description": "Illustrative profile display.",
+              "bounds": [
+                4.6875,
+                35.25,
+                44.53,
+                53.75
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

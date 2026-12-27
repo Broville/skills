@@ -1,0 +1,1150 @@
+{
+  "schemaVersion": 2,
+  "project": "Example Workspace (illustrative)",
+  "audience": "local",
+  "audienceAuthorized": false,
+  "defaultSet": "prod-1-2-0",
+  "currentSets": [
+    "prod-1-2-0",
+    "canary-1-2-0"
+  ],
+  "sets": [
+    {
+      "id": "prod-1-2-0",
+      "environment": "Production",
+      "version": "1.2.0",
+      "label": "Production · 1.2.0 · EXAMPLE",
+      "detail": "Hypothetical illustrative release; no actual source commit or time.",
+      "note": "ILLUSTRATIVE EXAMPLE ONLY — the authored fixture is not a real project capture.",
+      "status": "example",
+      "sections": [
+        "home"
+      ],
+      "captures": {
+        "HM000": "CAP-827580ebe9d98d2799cc8a2f",
+        "HM007": "CAP-9ee04849fe1d257f5251ead6"
+      },
+      "captureViews": {},
+      "fullViews": {
+        "HM000": [
+          {
+            "id": "CAP-827580ebe9d98d2799cc8a2f",
+            "label": "Page 1"
+          },
+          {
+            "id": "CAP-64f0bf6c93c65c490725135b",
+            "label": "Page 2"
+          }
+        ],
+        "HM007": [
+          {
+            "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+            "label": "Complete native-profile example"
+          }
+        ]
+      },
+      "listCoverage": {
+        "HM000": {
+          "observedCount": 2,
+          "references": [
+            "HM005",
+            "HM006"
+          ],
+          "pages": [
+            {
+              "capture": "CAP-827580ebe9d98d2799cc8a2f",
+              "references": [
+                "HM005"
+              ]
+            },
+            {
+              "capture": "CAP-64f0bf6c93c65c490725135b",
+              "references": [
+                "HM006"
+              ]
+            }
+          ],
+          "scope": "Two illustrative visible fixture entries; not actual application evidence."
+        }
+      },
+      "profileViews": {
+        "Tablet": {
+          "HM007": {
+            "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+            "label": "Tablet Landscape"
+          }
+        },
+        "Mobile": {
+          "HM007": {
+            "id": "CAP-49b1081cee2b531059825c72",
+            "label": "Mobile Landscape"
+          }
+        }
+      },
+      "profilePairs": {
+        "HM000": "HM007"
+      },
+      "profileOrientationViews": {
+        "Tablet": {
+          "landscape": {
+            "HM007": {
+              "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+              "label": "Tablet Landscape",
+              "pages": [
+                {
+                  "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+                  "label": "Tablet Landscape"
+                },
+                {
+                  "id": "CAP-065c62ef3aafea1a51ac6daa",
+                  "label": "Tablet Landscape · Scrolled lower"
+                }
+              ]
+            }
+          },
+          "portrait": {
+            "HM007": {
+              "id": "CAP-8fb76bcb4618e80ed24d242e",
+              "label": "Tablet Portrait"
+            }
+          }
+        },
+        "Mobile": {
+          "landscape": {
+            "HM007": {
+              "id": "CAP-49b1081cee2b531059825c72",
+              "label": "Mobile Landscape"
+            }
+          },
+          "portrait": {
+            "HM007": {
+              "id": "CAP-9a52c5d380ce41ee8280cde2",
+              "label": "Mobile Portrait",
+              "pages": [
+                {
+                  "id": "CAP-9a52c5d380ce41ee8280cde2",
+                  "label": "Mobile Portrait"
+                },
+                {
+                  "id": "CAP-f32b6c1287a210b5e6bf750b",
+                  "label": "Mobile Portrait · Scrolled lower"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "canary-1-2-0",
+      "environment": "Canary",
+      "version": "1.2.0",
+      "label": "Canary · 1.2.0 · EXAMPLE",
+      "detail": "Hypothetical illustrative release; no actual source commit or time.",
+      "note": "ILLUSTRATIVE EXAMPLE ONLY — the authored fixture is not a real project capture.",
+      "status": "example",
+      "sections": [
+        "home"
+      ],
+      "captures": {
+        "HM000": "CAP-827580ebe9d98d2799cc8a2f",
+        "HM007": "CAP-9ee04849fe1d257f5251ead6"
+      },
+      "captureViews": {},
+      "fullViews": {
+        "HM000": [
+          {
+            "id": "CAP-827580ebe9d98d2799cc8a2f",
+            "label": "Page 1"
+          },
+          {
+            "id": "CAP-64f0bf6c93c65c490725135b",
+            "label": "Page 2"
+          }
+        ],
+        "HM007": [
+          {
+            "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+            "label": "Complete native-profile example"
+          }
+        ]
+      },
+      "listCoverage": {
+        "HM000": {
+          "observedCount": 2,
+          "references": [
+            "HM005",
+            "HM006"
+          ],
+          "pages": [
+            {
+              "capture": "CAP-827580ebe9d98d2799cc8a2f",
+              "references": [
+                "HM005"
+              ]
+            },
+            {
+              "capture": "CAP-64f0bf6c93c65c490725135b",
+              "references": [
+                "HM006"
+              ]
+            }
+          ],
+          "scope": "Two illustrative visible fixture entries; not actual application evidence."
+        }
+      },
+      "profileViews": {
+        "Tablet": {
+          "HM007": {
+            "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+            "label": "Tablet Landscape"
+          }
+        },
+        "Mobile": {
+          "HM007": {
+            "id": "CAP-49b1081cee2b531059825c72",
+            "label": "Mobile Landscape"
+          }
+        }
+      },
+      "profilePairs": {
+        "HM000": "HM007"
+      },
+      "profileOrientationViews": {
+        "Tablet": {
+          "landscape": {
+            "HM007": {
+              "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+              "label": "Tablet Landscape",
+              "pages": [
+                {
+                  "id": "CAP-9b46d416f9bbf65cb2e76e3e",
+                  "label": "Tablet Landscape"
+                },
+                {
+                  "id": "CAP-065c62ef3aafea1a51ac6daa",
+                  "label": "Tablet Landscape · Scrolled lower"
+                }
+              ]
+            }
+          },
+          "portrait": {
+            "HM007": {
+              "id": "CAP-8fb76bcb4618e80ed24d242e",
+              "label": "Tablet Portrait"
+            }
+          }
+        },
+        "Mobile": {
+          "landscape": {
+            "HM007": {
+              "id": "CAP-49b1081cee2b531059825c72",
+              "label": "Mobile Landscape"
+            }
+          },
+          "portrait": {
+            "HM007": {
+              "id": "CAP-9a52c5d380ce41ee8280cde2",
+              "label": "Mobile Portrait",
+              "pages": [
+                {
+                  "id": "CAP-9a52c5d380ce41ee8280cde2",
+                  "label": "Mobile Portrait"
+                },
+                {
+                  "id": "CAP-f32b6c1287a210b5e6bf750b",
+                  "label": "Mobile Portrait · Scrolled lower"
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "legacy-1-1-0",
+      "environment": "Production",
+      "version": "1.1.0",
+      "label": "Production · 1.1.0 · EXAMPLE",
+      "detail": "Hypothetical illustrative release; no actual source commit or time.",
+      "note": "ILLUSTRATIVE EXAMPLE ONLY — the authored fixture is not a real project capture.",
+      "status": "example",
+      "sections": [
+        "home"
+      ],
+      "captures": {
+        "HM000": "CAP-827580ebe9d98d2799cc8a2f"
+      },
+      "captureViews": {
+        "HM000": [
+          {
+            "id": "CAP-827580ebe9d98d2799cc8a2f",
+            "label": "Top"
+          },
+          {
+            "id": "CAP-64f0bf6c93c65c490725135b",
+            "label": "Scrolled lower"
+          }
+        ]
+      }
+    }
+  ],
+  "captures": {
+    "CAP-827580ebe9d98d2799cc8a2f": {
+      "screen": "HM000",
+      "asset": {
+        "file": "example-screen.svg",
+        "alt": "Illustrative workspace fixture, not an app capture",
+        "caption": "Illustrative example only — no actual release, application, or capture. Authored SVG, 1280×800.",
+        "sha256": "5edc27429b22ebc6f86b9afec9725253037af1fdd5eb50435b8b1c7745ef8a4e",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "input": "keyboard illustration"
+        },
+        "kind": "example",
+        "provenance": "Locally authored illustration; not native evidence."
+      },
+      "placements": {
+        "HM001": {
+          "bounds": [
+            5,
+            17,
+            90,
+            12
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "group": "title"
+        },
+        "HM002": {
+          "bounds": [
+            53.125,
+            35.25,
+            42.1875,
+            53.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "group": "play"
+        },
+        "HM003": {
+          "bounds": [
+            55.47,
+            37.5,
+            35,
+            6
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "parent": "HM002",
+          "group": "play"
+        },
+        "HM004": {
+          "bounds": [
+            55.47,
+            45.625,
+            37.19,
+            12.25
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "parent": "HM002",
+          "group": "play"
+        },
+        "HM005": {
+          "bounds": [
+            4.6875,
+            35.25,
+            44.53,
+            53.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "group": "profile"
+        },
+        "HM006": {
+          "verified": false,
+          "geometryEvidence": "Not shown in illustrative top state.",
+          "parent": "HM002",
+          "group": "play"
+        }
+      },
+      "order": [
+        "HM001",
+        "HM005",
+        "HM002",
+        "HM003",
+        "HM004",
+        "HM006"
+      ],
+      "geometryAudit": "Illustrative example only"
+    },
+    "CAP-64f0bf6c93c65c490725135b": {
+      "screen": "HM000",
+      "asset": {
+        "file": "example-screen-lower.svg",
+        "alt": "Illustrative workspace fixture, not an app capture",
+        "caption": "Illustrative scrolled lower view only — no actual release or capture.",
+        "sha256": "2e3bb5c982cfd4c6d683e82d95a2ffcb383e3cd59f4d9b22f8973d192d307e3c",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1280,
+          "height": 800,
+          "input": "keyboard illustration"
+        },
+        "kind": "example",
+        "provenance": "Locally authored illustration; not native evidence."
+      },
+      "placements": {
+        "HM001": {
+          "bounds": [
+            5,
+            17,
+            90,
+            12
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "group": "title"
+        },
+        "HM002": {
+          "bounds": [
+            53.125,
+            35.25,
+            42.1875,
+            53.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "group": "play"
+        },
+        "HM003": {
+          "bounds": [
+            55.47,
+            37.5,
+            35,
+            6
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "parent": "HM002",
+          "group": "play"
+        },
+        "HM004": {
+          "bounds": [
+            55.47,
+            45.625,
+            37.19,
+            12.25
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "parent": "HM002",
+          "group": "play"
+        },
+        "HM005": {
+          "bounds": [
+            4.6875,
+            35.25,
+            44.53,
+            53.75
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "group": "profile"
+        },
+        "HM006": {
+          "bounds": [
+            55.47,
+            61.25,
+            37.19,
+            10.625
+          ],
+          "verified": true,
+          "geometryEvidence": "Measured authored illustrative fixture; not actual product evidence.",
+          "parent": "HM002",
+          "group": "play"
+        }
+      },
+      "order": [
+        "HM001",
+        "HM005",
+        "HM002",
+        "HM003",
+        "HM004",
+        "HM006"
+      ],
+      "geometryAudit": "Illustrative example only"
+    },
+    "CAP-9ee04849fe1d257f5251ead6": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-screen-mobile.svg",
+        "alt": "Illustrative mobile example, not actual product screenshot",
+        "caption": "Illustrative fixture only, authored SVG 844×390",
+        "kind": "example",
+        "provenance": "Original illustrative SVG, exact geometry",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 844,
+          "height": 390,
+          "input": "touch-emulation example"
+        },
+        "sha256": "48f257a7125eeccab405c572b348b404f012a41e139553c888e1832e8c9323f6"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            3.5545023696682465,
+            7.6923076923076925,
+            92.8909952606635,
+            16.666666666666668
+          ],
+          "geometryEvidence": "Exact authored illustrative SVG geometry; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            3.5545023696682465,
+            32.05128205128205,
+            92.8909952606635,
+            60.256410256410255
+          ],
+          "geometryEvidence": "Exact authored illustrative SVG geometry; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            6.516587677725118,
+            37.17948717948718,
+            16.587677725118482,
+            7.6923076923076925
+          ],
+          "geometryEvidence": "Exact authored illustrative SVG geometry; not real app evidence.",
+          "parent": "HM009"
+        },
+        "HM011": {
+          "verified": true,
+          "bounds": [
+            6.516587677725118,
+            48.717948717948715,
+            86.96682464454976,
+            19.23076923076923
+          ],
+          "geometryEvidence": "Exact authored illustrative SVG geometry; not real app evidence.",
+          "parent": "HM009"
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM011"
+      ]
+    },
+    "CAP-9b46d416f9bbf65cb2e76e3e": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-tablet-profile.svg",
+        "alt": "Tablet landscape illustrative example",
+        "caption": "Tablet landscape authored example, not actual source capture",
+        "kind": "example",
+        "provenance": "Original illustrative SVG, exact geometry",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1180,
+          "height": 820,
+          "input": "illustrative touch profile"
+        },
+        "sha256": "db47a8b410dee68ffb9c8717776119a8f5aa9b0c2d9c237fa58ae29bcbbe4592"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            3.389830508474576,
+            4.2682926829268295,
+            93.22033898305085,
+            9.75609756097561
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            3.389830508474576,
+            18.29268292682927,
+            93.22033898305085,
+            73.17073170731707
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            5.508474576271187,
+            20.73170731707317,
+            16.949152542372882,
+            5.487804878048781
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM011": {
+          "verified": true,
+          "bounds": [
+            5.508474576271187,
+            29.26829268292683,
+            88.98305084745763,
+            10.365853658536585
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM012": {
+          "verified": true,
+          "bounds": [
+            5.508474576271187,
+            47.5609756097561,
+            88.98305084745763,
+            10.365853658536585
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM011",
+        "HM012"
+      ],
+      "legendParents": {
+        "HM010": "HM009",
+        "HM011": "HM009",
+        "HM012": "HM009"
+      },
+      "legendOrderEvidence": {
+        "method": "Full semantic anchors and measured native reading order",
+        "fullCaptureIds": [
+          "CAP-9ee04849fe1d257f5251ead6"
+        ],
+        "parentEvidence": {
+          "HM010": "Visible within enclosing action panel",
+          "HM011": "Visible within enclosing action panel",
+          "HM012": "Visible within enclosing action panel"
+        }
+      }
+    },
+    "CAP-49b1081cee2b531059825c72": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-mobile-profile.svg",
+        "alt": "Mobile landscape illustrative example",
+        "caption": "Mobile landscape authored example, not actual source capture",
+        "kind": "example",
+        "provenance": "Original illustrative SVG, exact geometry",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 880,
+          "height": 400,
+          "input": "illustrative touch profile"
+        },
+        "sha256": "1a588f5faa914276c2063c704207bc830b4e53aa8a7b0c22eb271f856167e806"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            3.409090909090909,
+            6.25,
+            93.18181818181819,
+            16.5
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            3.409090909090909,
+            30.0,
+            93.18181818181819,
+            70.0
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            6.25,
+            33.75,
+            20.454545454545453,
+            9.5
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM011": {
+          "verified": true,
+          "bounds": [
+            6.25,
+            46.25,
+            87.5,
+            18.75
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM012": {
+          "verified": true,
+          "bounds": [
+            6.25,
+            90.0,
+            87.5,
+            10.0
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence.",
+          "partial": true
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM011",
+        "HM012"
+      ],
+      "legendParents": {
+        "HM010": "HM009",
+        "HM011": "HM009",
+        "HM012": "HM009"
+      },
+      "legendOrderEvidence": {
+        "method": "Full semantic anchors and measured native reading order",
+        "fullCaptureIds": [
+          "CAP-9ee04849fe1d257f5251ead6"
+        ],
+        "parentEvidence": {
+          "HM010": "Visible within enclosing action panel",
+          "HM011": "Visible within enclosing action panel",
+          "HM012": "Visible within enclosing action panel"
+        }
+      }
+    },
+    "CAP-8fb76bcb4618e80ed24d242e": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-tablet-portrait.svg",
+        "alt": "Illustrative Tablet portrait",
+        "caption": "Illustrative independently composed portrait fixture, not actual app evidence",
+        "kind": "example",
+        "provenance": "Illustrative portrait layout",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 820,
+          "height": 1180,
+          "input": "illustrative touch profile"
+        },
+        "sha256": "a22d5aabe58de80794640539d762d3ae1f239acf928db587f43d4f894db2ac2c"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            5,
+            4,
+            90,
+            9
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            5,
+            19,
+            90,
+            74
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            9,
+            23,
+            46,
+            5
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM011": {
+          "verified": true,
+          "bounds": [
+            9,
+            34,
+            82,
+            13
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM012": {
+          "verified": true,
+          "bounds": [
+            9,
+            52,
+            82,
+            13
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM011",
+        "HM012"
+      ],
+      "legendParents": {
+        "HM010": "HM009",
+        "HM011": "HM009",
+        "HM012": "HM009"
+      },
+      "legendOrderEvidence": {
+        "method": "Full semantic anchors and measured native reading order",
+        "fullCaptureIds": [
+          "CAP-9ee04849fe1d257f5251ead6"
+        ],
+        "parentEvidence": {
+          "HM010": "Visible within enclosing action panel",
+          "HM011": "Visible within enclosing action panel",
+          "HM012": "Visible within enclosing action panel"
+        }
+      }
+    },
+    "CAP-9a52c5d380ce41ee8280cde2": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-mobile-portrait.svg",
+        "alt": "Illustrative Mobile portrait",
+        "caption": "Illustrative independently composed portrait fixture, not actual app evidence",
+        "kind": "example",
+        "provenance": "Illustrative portrait layout",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 400,
+          "height": 880,
+          "input": "illustrative touch profile"
+        },
+        "sha256": "3128dcd7a986e6eede7fe15c3b538bf62035e00cf68f5154c33d8530f503e898"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            5,
+            4,
+            90,
+            9
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            5,
+            19,
+            90,
+            74
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            9,
+            23,
+            46,
+            5
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM011": {
+          "verified": true,
+          "bounds": [
+            9,
+            34,
+            82,
+            13
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM012": {
+          "verified": true,
+          "bounds": [
+            9,
+            52,
+            82,
+            13
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM011",
+        "HM012"
+      ],
+      "legendParents": {
+        "HM010": "HM009",
+        "HM011": "HM009",
+        "HM012": "HM009"
+      },
+      "legendOrderEvidence": {
+        "method": "Full semantic anchors and measured native reading order",
+        "fullCaptureIds": [
+          "CAP-9ee04849fe1d257f5251ead6"
+        ],
+        "parentEvidence": {
+          "HM010": "Visible within enclosing action panel",
+          "HM011": "Visible within enclosing action panel",
+          "HM012": "Visible within enclosing action panel"
+        }
+      }
+    },
+    "CAP-065c62ef3aafea1a51ac6daa": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-tablet-landscape-page2.svg",
+        "alt": "Illustrative second profile scroll page",
+        "caption": "Illustrative second native-layout page, not real app evidence",
+        "kind": "example",
+        "provenance": "Illustrative scroll-state fixture",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 1180,
+          "height": 820,
+          "input": "illustrative touch profile"
+        },
+        "sha256": "9c0ab973fe82ac6d2f4a8b6d9cc798a93287884b399de73fd1bede70bb7ce8c3"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            5,
+            4,
+            90,
+            10
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            5,
+            20,
+            90,
+            75
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            9,
+            24,
+            46,
+            6
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM012": {
+          "verified": true,
+          "bounds": [
+            9,
+            38,
+            82,
+            16
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM012"
+      ],
+      "legendParents": {
+        "HM010": "HM009",
+        "HM012": "HM009"
+      },
+      "legendOrderEvidence": {
+        "method": "Full semantic anchors and measured native reading order",
+        "fullCaptureIds": [
+          "CAP-9ee04849fe1d257f5251ead6"
+        ],
+        "parentEvidence": {
+          "HM010": "Visible within enclosing action panel",
+          "HM012": "Visible within enclosing action panel"
+        }
+      }
+    },
+    "CAP-f32b6c1287a210b5e6bf750b": {
+      "screen": "HM007",
+      "asset": {
+        "file": "example-mobile-portrait-page2.svg",
+        "alt": "Illustrative second profile scroll page",
+        "caption": "Illustrative second native-layout page, not real app evidence",
+        "kind": "example",
+        "provenance": "Illustrative scroll-state fixture",
+        "privacyReview": "passed",
+        "viewport": {
+          "width": 400,
+          "height": 880,
+          "input": "illustrative touch profile"
+        },
+        "sha256": "3766f9406933c50be70fd56905fbdd99300d9e7cd8a5aa0c37ef747f734b68d0"
+      },
+      "placements": {
+        "HM008": {
+          "verified": true,
+          "bounds": [
+            5,
+            4,
+            90,
+            10
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM009": {
+          "verified": true,
+          "bounds": [
+            5,
+            20,
+            90,
+            75
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM010": {
+          "verified": true,
+          "bounds": [
+            9,
+            24,
+            46,
+            6
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        },
+        "HM012": {
+          "verified": true,
+          "bounds": [
+            9,
+            38,
+            82,
+            16
+          ],
+          "geometryEvidence": "Exact authored illustrative sample SVG bounds; not real app evidence."
+        }
+      },
+      "order": [
+        "HM008",
+        "HM009",
+        "HM010",
+        "HM012"
+      ],
+      "legendParents": {
+        "HM010": "HM009",
+        "HM012": "HM009"
+      },
+      "legendOrderEvidence": {
+        "method": "Full semantic anchors and measured native reading order",
+        "fullCaptureIds": [
+          "CAP-9ee04849fe1d257f5251ead6"
+        ],
+        "parentEvidence": {
+          "HM010": "Visible within enclosing action panel",
+          "HM012": "Visible within enclosing action panel"
+        }
+      }
+    }
+  },
+  "guideVersion": "1.2.2",
+  "assetSizes": {
+    "example-screen.svg": [
+      1280,
+      800
+    ],
+    "example-screen-lower.svg": [
+      1280,
+      800
+    ],
+    "example-screen-mobile.svg": [
+      844,
+      390
+    ],
+    "example-tablet-profile.svg": [
+      1180,
+      820
+    ],
+    "example-mobile-profile.svg": [
+      880,
+      400
+    ],
+    "example-tablet-portrait.svg": [
+      820,
+      1180
+    ],
+    "example-mobile-portrait.svg": [
+      400,
+      880
+    ],
+    "example-tablet-landscape-page2.svg": [
+      1180,
+      820
+    ],
+    "example-mobile-portrait-page2.svg": [
+      400,
+      880
+    ]
+  },
+  "viewportProfiles": {
+    "Full": {
+      "description": "Complete native content or scroll pages."
+    },
+    "Tablet": {
+      "landscape": [
+        1180,
+        820
+      ],
+      "portrait": [
+        820,
+        1180
+      ],
+      "input": "touch",
+      "description": "Illustrative representative tablet CSS profile."
+    },
+    "Mobile": {
+      "landscape": [
+        880,
+        400
+      ],
+      "portrait": [
+        400,
+        880
+      ],
+      "input": "touch",
+      "description": "Illustrative representative mobile CSS profile."
+    }
+  },
+  "viewOrder": [
+    "Full",
+    "Tablet",
+    "Mobile"
+  ],
+  "defaultView": "Full"
+}

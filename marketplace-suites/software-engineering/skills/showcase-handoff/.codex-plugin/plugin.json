@@ -1,0 +1,27 @@
+{
+  "name": "broville-skill-showcase-handoff",
+  "version": "0.1.1",
+  "description": "Deliver a concise, consistent, verifiably version-matched showcase for a completed build, site, file or guide, including exact access, changes and specific testing steps. Use when handing a deliverable to a reviewer or reporting build progress.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "software-engineering",
+    "showcase-handoff",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Showcase Handoff",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only showcase-handoff. Deliver a concise, consistent, verifiably version-matched showcase for a completed build, site, file or guide, including exact access, changes and specific testing steps. Use when handing a deliverable to a reviewer or reporting build progress. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

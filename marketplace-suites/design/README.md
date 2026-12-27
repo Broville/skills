@@ -33,7 +33,9 @@ No nested service is activated by installing the suite. Install individual servi
 | [screenshot](skills/screenshot/SKILL.md) | `skills/monitoring/screenshot` | MIT |
 | [adversarial-ux-test](skills/adversarial-ux-test/SKILL.md) | `skills/software-dev/adversarial-ux-test` | MIT |
 | [design-system-engineering](skills/design-system-engineering/SKILL.md) | `skills/software-dev/design-system-engineering` | MIT |
+| [development-field-guide](skills/development-field-guide/SKILL.md) | `skills/software-dev/development-field-guide` | MIT |
 | [frontend-ui-engineering](skills/frontend-ui-engineering/SKILL.md) | `skills/software-dev/frontend-ui-engineering` | MIT |
 | [image-to-code](skills/image-to-code/SKILL.md) | `skills/software-dev/image-to-code` | MIT |
+| [ux-first-design](skills/ux-first-design/SKILL.md) | `skills/software-dev/ux-first-design` | MIT |
 | [web-accessibility](skills/web-accessibility/SKILL.md) | `skills/software-dev/web-accessibility` | MIT |
 | [web-design-guidelines](skills/web-design-guidelines/SKILL.md) | `skills/software-dev/web-design-guidelines` | MIT |

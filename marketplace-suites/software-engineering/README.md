@@ -31,6 +31,7 @@ No nested service is activated by installing the suite. Install individual servi
 | [react-composition-patterns](skills/react-composition-patterns/SKILL.md) | `skills/software-dev/react-composition-patterns` | MIT |
 | [rest-graphql-debug](skills/rest-graphql-debug/SKILL.md) | `skills/software-dev/rest-graphql-debug` | MIT |
 | [shipping-and-launch](skills/shipping-and-launch/SKILL.md) | `skills/software-dev/shipping-and-launch` | MIT |
+| [showcase-handoff](skills/showcase-handoff/SKILL.md) | `skills/software-dev/showcase-handoff` | MIT |
 | [source-driven-development](skills/source-driven-development/SKILL.md) | `skills/software-dev/source-driven-development` | MIT |
 | [spec-driven-development](skills/spec-driven-development/SKILL.md) | `skills/software-dev/spec-driven-development` | MIT |
 | [systematic-debugging](skills/systematic-debugging/SKILL.md) | `skills/software-dev/systematic-debugging` | MIT |

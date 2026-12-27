@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-ux-first-design",
+  "version": "0.1.6",
+  "description": "Design or refine a product interface around actual user tasks, minimize redundant information and controls, and maintain a shared Development Field Guide grounded in real visual evidence. Use for user-visible screens, menus, HUDs, dashboards, flows, and release review.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "design",
+    "Design & Creative",
+    "ux-first-design",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Ux First Design",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Design & Creative: install only ux-first-design. Design or refine a product interface around actual user tasks, minimize redundant information and controls, and maintain a shared Development Field Guide grounded in real visual evidence. Use for user-visible screens, menus, HUDs, dashboards, flows, and release review. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Design & Creative",
+    "capabilities": []
+  }
+}

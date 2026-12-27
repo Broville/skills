@@ -1,0 +1,35 @@
+/** Browser fixture: single/multiple release categories, no redundant chrome and retained feedback. */
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),{chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright-core');
+const url=process.argv[2];assert(url,'Provide assembled local navigation fixture URL');const base=new URL(url);
+assert(['localhost','127.0.0.1','[::1]'].includes(base.hostname)||process.env.ALLOW_APPROVED_GUIDE_URL==='1');
+const data=await (await fetch(new URL('guide.json',base))).json();
+const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--no-sandbox']});
+try{
+ for(const width of [1366,400]){
+  const touch=width<900,ctx=await browser.newContext({viewport:{width,height:880},hasTouch:touch,isMobile:touch,permissions:['clipboard-read','clipboard-write']});const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(url);await p.waitForFunction(()=>document.querySelector('#guideBadge')?.textContent.startsWith('Guide '));
+  const nav=p.locator('#navigation'),head=p.locator('.chapter-head'),clear=p.locator('#clearSearch');
+  assert.equal(await nav.isVisible(),false);assert.equal(await nav.locator('button').count(),0);assert.equal(await head.count(),0);assert.equal(await nav.evaluate(e=>e.getBoundingClientRect().height),0);
+  assert.equal(await p.locator('label[for=build]').innerText(),'Current Release');assert.equal(await p.locator('label[for=legacy]').innerText(),'Legacy Screenshots');assert.equal(await p.locator('label[for=search]').innerText(),'Find A Visual Or Term');assert.equal(await clear.isVisible(),false);assert.equal(await p.locator('.warning').count(),0);
+  const prod=data.sets.find(s=>s.id===data.defaultSet);const disclosure=p.locator('#release-provenance summary');await disclosure.click();const notes=p.getByRole('button',{name:'Release Notes',exact:true});await notes.click();const dialog=p.locator('#releaseNotes');assert(await dialog.isVisible());assert.equal(await dialog.locator('#releaseNotesBody > p').innerText(),prod.releaseNotes[0]);assert.equal(await dialog.locator('li').count(),0);assert.equal(await notes.evaluate(e=>e.tagName),'BUTTON');assert((await notes.boundingBox()).height>=44);await p.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);assert.equal(await notes.evaluate(e=>e===document.activeElement),true);await disclosure.click();
+  await p.getByRole('button',{name:'All Screens',exact:true}).click();let box=p.locator('#screen-HM000');await box.locator('img').first().evaluate(e=>e.decode());
+  assert.equal(await box.locator('h4').innerText(),'Feedback Template');assert((await box.locator('#term-HM000').innerText()).includes('Whole Screen'));assert((await box.locator('#term-HM004').innerText()).includes('Play action'),'exact documented app label unchanged');
+  const happened=box.getByRole('textbox',{name:/What Happened:/}),expected=box.getByRole('textbox',{name:/Expected Behavior:/});
+  assert(await happened.isDisabled()&&await expected.isDisabled(),'selection alone cannot enable editors');
+  await box.locator('#term-HM004').click();assert(await happened.isDisabled()&&await expected.isDisabled());await box.locator('.add-feedback').click();
+  assert(!await happened.isDisabled()&&!await expected.isDisabled());assert.equal(await p.evaluate(()=>['TEXTAREA','INPUT'].includes(document.activeElement.tagName)),false,'Add must not focus input');
+  await happened.click();await happened.pressSequentially('single category draft',{delay:10});await expected.click();await expected.pressSequentially('native keyboard draft',{delay:10});
+  assert.equal(await happened.inputValue(),'single category draft');assert.equal(await expected.inputValue(),'native keyboard draft');
+  await box.locator('.add-feedback').click();assert.equal(await happened.inputValue(),'single category draft');assert.equal(await expected.inputValue(),'native keyboard draft');
+  await p.locator('#search').fill('HM004');assert.equal(await nav.isVisible(),false);assert.equal(await head.locator('h2').innerText(),'Search Results');assert.equal(await clear.innerText(),'Clear Search');assert.equal(await clear.isVisible(),true);
+  await clear.click();assert.equal(await clear.isVisible(),false);assert.equal(await head.count(),0);assert.equal(await p.locator('#search').inputValue(),'');assert.equal(await p.getByRole('button',{name:'All Screens',exact:true}).getAttribute('aria-pressed'),'true');
+  box=p.locator('#screen-HM000');assert.equal(await box.locator('#term-HM004').getAttribute('aria-pressed'),'true');assert.equal(await box.locator('textarea').first().inputValue(),'single category draft');assert.equal(await box.locator('textarea').last().inputValue(),'native keyboard draft');
+  await box.locator('.copy-feedback').click();await box.getByText('Copied.',{exact:true}).waitFor();const copied=await p.evaluate(()=>navigator.clipboard.readText());assert(copied.includes('HM004')&&copied.includes('single category draft')&&copied.includes('native keyboard draft'));
+  await p.selectOption('#build','canary-1-2-0');assert.equal(await nav.isVisible(),true);assert.equal(await nav.locator('button').count(),2);assert.equal(await head.count(),1);assert.equal(await head.locator('h2').innerText(),'Home');assert.equal(await p.locator('.warning').count(),1);assert.equal(await p.locator('.warning').innerText(),data.sets.find(s=>s.environment==='Canary').criticalWarning);await disclosure.click();await notes.click();assert.deepEqual(await dialog.locator('#releaseNotesBody ul li').allTextContents(),data.sets.find(s=>s.environment==='Canary').releaseNotes);assert.equal(await dialog.locator('#releaseNotesBody > p').count(),0);await dialog.getByRole('button',{name:'Close',exact:true}).click();assert.equal(await dialog.isVisible(),false);await disclosure.click();
+  await nav.getByRole('button',{name:'Project Workspace',exact:true}).click();assert.equal(await head.locator('h2').innerText(),'Project Workspace');
+  await nav.getByRole('button',{name:'Home',exact:true}).click();assert.equal(await p.locator('#screen-HM000 textarea').first().inputValue(),'');
+  await p.selectOption('#build','prod-1-2-0');assert.equal(await nav.isVisible(),false);assert.equal(await head.count(),0);assert.equal(await p.locator('#screen-HM000 textarea').first().inputValue(),'single category draft');await p.selectOption('#legacy','legacy-1-1-0');await disclosure.click();await notes.click();assert.equal(await dialog.locator('#releaseNotesBody > p').innerText(),data.sets.find(s=>s.id==='legacy-1-1-0').note);assert.equal(await dialog.locator('li').count(),0);await p.keyboard.press('Escape');assert.equal(await dialog.isVisible(),false);assert.deepEqual(errors,[]);
+  console.log('PASS singleton hidden strip/title, independent Clear Search + All Screens, two-category nav, title case, exact release notes modal + critical warning, native keyboard editor, preserved two-field draft and clipboard',width);await ctx.close();
+ }
+}finally{await browser.close()}
