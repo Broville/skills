@@ -21,7 +21,7 @@ All work in this repository follows the authoritative process documented in [SOP
 3. **Write or edit** the relevant `SKILL.md` and supporting files.
 4. **Validate** the change against the SOP.md § Validation Checklist before opening a PR.
 5. **Open a PR** against `main` with the exact candidate and validation evidence for the responsible human project manager (PM).
-6. **Merge** only after the PM explicitly approves that exact candidate, applicable CI passes, and mandatory repository protections are satisfied. Follow [the PM approval gate](./SOP.md#pm-approval-gate) for audit and changed candidates.
+6. **Merge** only after the PM explicitly approves that exact candidate, applicable CI passes, and mandatory repository protections are satisfied. Broville’s exact PM approval gate authorizes the normal guarded merge described in the SOP; no second identical approval is required unless a mandatory confirmation or changed candidate requires it. Production/deployment/release is separate. Follow [the PM approval gate](./SOP.md#pm-approval-gate) for audit and changed candidates.
 
 > **GitHub-issues flow:** This repo does not use the `agent:canary` / `agent:awaiting-feedback` labels. Those are part of an external deployment-pipeline workflow and are not tracked here.
 

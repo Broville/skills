@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-showcase-handoff",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Deliver a concise, consistent, verifiably version-matched showcase for a completed build, site, file or guide, including exact access, changes and specific testing steps. Use when handing a deliverable to a reviewer or reporting build progress.",
   "author": {
     "name": "Broville",

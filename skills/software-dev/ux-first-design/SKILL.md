@@ -5,7 +5,7 @@ license: MIT
 compatibility: "Open Agent Skills format. Requires access to existing product context and relevant rendering/testing tools for verified implementation claims."
 metadata:
   author: Broville
-  version: "0.1.7"
+  version: "0.1.8"
   platforms: '["linux","macos","windows"]'
   triggers: '["Design or change a user-facing screen, menu, dashboard or HUD","Reduce UX friction or information clutter","Prepare user-visible work or a release for review using a Development Field Guide"]'
   inputs: '[{"name":"user_task","description":"Desired user outcome, constraints and product context","required":true},{"name":"existing_ui","description":"Existing UI, product design system and Field Guide if available","required":false}]'
