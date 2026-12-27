@@ -1,0 +1,11 @@
+; Original disposable fixture project. No addons, network, or external assets.
+config_version=5
+[application]
+config/name="Visual Polish Resource Smoke"
+run/main_scene="res://fixture.tscn"
+[display]
+window/size/viewport_width=800
+window/size/viewport_height=500
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

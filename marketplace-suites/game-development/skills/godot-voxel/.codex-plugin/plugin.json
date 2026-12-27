@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-godot-voxel",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Build and verify Godot Voxel Tools worlds with streamed chunks, editable block or smooth volumetric terrain, deterministic generators, caves, and save persistence. Use when adopting Zylann's Voxel Tools or diagnosing chunk seams, LOD transitions, streaming or terrain editing; prefer ordinary surface terrain when volume is unnecessary.",
   "author": {
     "name": "Broville",

@@ -18,6 +18,8 @@ This document defines the **authoritative process** for every agent host interac
 10. [Validation Checklist](#validation-checklist)
 11. [Error Handling](#error-handling)
 
+[PM Approval Gate](#pm-approval-gate) applies to every change.
+
 ---
 
 ## Overview
@@ -36,6 +38,14 @@ the Git worktree before regeneration. Untracked/ignored canonical inputs and
 sensitive filenames are rejected; do not stage local environment or credential
 files. Review/stage any new generated manifests before running the drift check.
 Use `--prune-suites` only for verified stale generated files after reviewing scope.
+
+### PM Approval Gate
+
+- Work on one selected active issue at a time, using a branch and PR against `main`; never commit directly to `main`.
+- The agent prepares, validates and submits the candidate with its PR, exact head SHA, scope, validation evidence and applicable CI results. The responsible human project manager (PM) reviews that evidence and explicitly approves the exact candidate before merge. An agent may not approve its own work.
+- A PM may approve changes submitted by their own agents, including when the PR is authored by the PM's GitHub account. A separate human reviewer is not required by default. Record the responsible PM's explicit approval, the PR and exact approved head SHA in the delivery or audit record. Do not create a fabricated GitHub self-approval or claim that a native GitHub review occurred when it did not.
+- On any new candidate head, revalidate the changes and confirm approval covers that exact head; obtain fresh PM approval for revised candidates. An approval of earlier scope does not authorize later substantive changes.
+- Merge only the approved head after applicable CI and required checks pass. Follow all actual repository protections, required native reviews, permissions and platform confirmations; never bypass or relax them to satisfy this workflow. If a protection requires an independent native review, obtain it before merging.
 
 ---
 
@@ -158,7 +168,9 @@ The categories are:
    - Category justification
    - Confirmation that validation checklist passes
 
-9. **After merge**: Confirm the linked issue closed and the merged package is discoverable from `main`.
+9. **Approval and merge**: Follow the [PM approval gate](#pm-approval-gate); confirm the exact head, applicable CI and repository requirements before merging.
+
+10. **After merge**: Confirm the linked issue closed and the merged package is discoverable from `main`.
 
 ### What NOT to do
 
@@ -211,7 +223,7 @@ If you discover a pitfall or fix while **using** a skill (during an active agent
 1. Note the change needed
 2. After the session, open an issue with the fix details
 3. Create a PR with the patch — **do not skip the PR process**
-4. If the fix is urgent and blocking, self-approve and merge, but still open the PR for the audit trail
+4. If the fix is urgent and blocking, request prompt approval from the responsible human PM and follow the same [PM approval gate](#pm-approval-gate). Urgency does not waive validation, CI, the PR or approval.
 
 This applies to every agent-specific installation too. Patch the canonical package in this repository, then reinstall an ordinary copy through `scripts/install_skills.py`; do not maintain provider-specific forks or symlinks.
 

@@ -19,8 +19,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Game Development",
-        "shortDescription": "10 skills · domain suite",
-        "longDescription": "Voxel engines, physics, world generation, navigation, animation, assets and visual polish. Installs 10 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+        "shortDescription": "15 skills · domain suite",
+        "longDescription": "Voxel engines, physics, world generation, navigation, animation, assets and visual polish. Installs 15 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
         "developerName": "Broville",
         "category": "Game Development",
         "capabilities": []

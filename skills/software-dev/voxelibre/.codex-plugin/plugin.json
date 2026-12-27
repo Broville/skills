@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-voxelibre",
+  "version": "1.0.0",
+  "description": "Extend the existing VoxeLibre (formerly MineClone2) survival sandbox with compatible Lua gameplay mods, nodes, recipes, progression, and original content on Luanti. Use when VoxeLibre is the chosen game foundation; not a new engine or a generic Godot voxel tool.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "game-development",
+    "Game Development",
+    "voxelibre",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "VoxeLibre Survival Game",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Game Development: install only voxelibre. Extend the existing VoxeLibre (formerly MineClone2) survival sandbox with compatible Lua gameplay mods, nodes, recipes, progression, and original content on Luanti. Use when VoxeLibre is the chosen game foundation; not a new engine or a generic Godot voxel tool. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Game Development",
+    "capabilities": []
+  }
+}
