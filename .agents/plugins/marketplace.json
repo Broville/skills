@@ -281,6 +281,18 @@
       "category": "Creative"
     },
     {
+      "name": "broville-skill-sprite-asset-production",
+      "source": {
+        "source": "local",
+        "path": "./skills/creative/sprite-asset-production"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Creative"
+    },
+    {
       "name": "broville-data",
       "source": {
         "source": "local",
