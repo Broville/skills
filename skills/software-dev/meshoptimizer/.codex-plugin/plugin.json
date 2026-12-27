@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-meshoptimizer",
+  "version": "1.0.0",
+  "description": "Optimize existing indexed triangle meshes or glTF/GLB assets using meshoptimizer and gltfpack. Use for cache/fetch locality, mesh simplification and LODs, storage compression, or validating geometric and rendering fidelity before adopting optimized assets.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "meshoptimizer",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "meshoptimizer",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only meshoptimizer. Optimize existing indexed triangle meshes or glTF/GLB assets using meshoptimizer and gltfpack. Use for cache/fetch locality, mesh simplification and LODs, storage compression, or validating geometric and rendering fidelity before adopting optimized assets. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

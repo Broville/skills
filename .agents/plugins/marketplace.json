@@ -1469,10 +1469,46 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-effect-ts",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/effect-ts"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-fastnoise2",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/fastnoise2"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-frontend-ui-engineering",
       "source": {
         "source": "local",
         "path": "./skills/software-dev/frontend-ui-engineering"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-game-visual-polish",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-visual-polish"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -1517,6 +1553,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-godot-voxel",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/godot-voxel"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-image-to-code",
       "source": {
         "source": "local",
@@ -1541,10 +1589,46 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-jolt-physics",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/jolt-physics"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-luanti",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/luanti"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-macos-desktop-distribution",
       "source": {
         "source": "local",
         "path": "./skills/software-dev/macos-desktop-distribution"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-material-maker",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/material-maker"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -1581,6 +1665,18 @@
       "source": {
         "source": "local",
         "path": "./skills/software-dev/mermaid-diagrams"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-meshoptimizer",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/meshoptimizer"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -1629,6 +1725,18 @@
       "source": {
         "source": "local",
         "path": "./skills/software-dev/owasp-security"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-ozz-animation",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/ozz-animation"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -1733,10 +1841,34 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-recast-navigation",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/recast-navigation"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-rest-graphql-debug",
       "source": {
         "source": "local",
         "path": "./skills/software-dev/rest-graphql-debug"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-sculta-3d-modeling",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/sculta-3d-modeling"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -1829,6 +1961,30 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-terasology",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/terasology"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-terrain3d",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/terrain3d"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-test-driven-development",
       "source": {
         "source": "local",
@@ -1841,10 +1997,34 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-the-forge",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/the-forge"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-verification-before-completion",
       "source": {
         "source": "local",
         "path": "./skills/software-dev/verification-before-completion"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
+      "name": "broville-skill-voxelibre",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/voxelibre"
       },
       "policy": {
         "installation": "AVAILABLE",

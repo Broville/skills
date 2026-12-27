@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-sculta-3d-modeling",
+  "version": "1.0.0",
+  "description": "Author, revise, inspect, render and export dimensioned solid models or hard-surface game props using Sculta's headless modeling language. Use for explicit geometry, Boolean modeling, printable enclosures, reproducible GLB handoffs, STL, 3MF and STEP; not a complete game engine or full DCC replacement.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "sculta-3d-modeling",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Sculta 3D Modeling",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only sculta-3d-modeling. Author, revise, inspect, render and export dimensioned solid models or hard-surface game props using Sculta's headless modeling language. Use for explicit geometry, Boolean modeling, printable enclosures, reproducible GLB handoffs, STL, 3MF and STEP; not a complete game engine or full DCC replacement. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

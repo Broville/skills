@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-effect-ts",
+  "version": "1.0.0",
+  "description": "Design, integrate, or debug Effect-TS workflows for typed failure, asynchronous resource lifetimes, bounded retries, dependency injection, and observability in TypeScript games, tools, or services. Use when an existing project uses Effect or the user specifically evaluates it; not a particle, animation, graphics, or game engine.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "effect-ts",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Effect-TS",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only effect-ts. Design, integrate, or debug Effect-TS workflows for typed failure, asynchronous resource lifetimes, bounded retries, dependency injection, and observability in TypeScript games, tools, or services. Use when an existing project uses Effect or the user specifically evaluates it; not a particle, animation, graphics, or game engine. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

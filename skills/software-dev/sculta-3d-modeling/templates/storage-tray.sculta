@@ -1,0 +1,14 @@
+# Original Broville test part: open-top storage tray, nominal 3 mm walls and floor.
+units("mm")
+w = 64
+d = 42
+h = 18
+wall = 3
+tray = box(w, d, h, z0=0)
+  | cut(box(w-2*wall, d-2*wall, h-wall+1, z0=wall))
+  | mat("slate", color=(0.21, 0.33, 0.38), roughness=0.65)
+assert size_x(tray) == w, "Unexpected width"
+assert size_y(tray) == d, "Unexpected depth"
+assert size_z(tray) == h, "Unexpected height"
+assert volume(tray) > 17063, "Unexpected missing material"
+assert volume(tray) < 17065, "Cavity missing or undersized"

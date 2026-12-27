@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-luanti",
+  "version": "1.0.0",
+  "description": "Build or extend voxel games using the Luanti (formerly Minetest) engine and server-side Lua mod API. Use for custom standalone games, node and item registration, world generation, inventories, crafting, game saves, and isolated server/client acceptance; not an existing survival game's game-specific API.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "luanti",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Luanti Voxel Engine",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only luanti. Build or extend voxel games using the Luanti (formerly Minetest) engine and server-side Lua mod API. Use for custom standalone games, node and item registration, world generation, inventories, crafting, game saves, and isolated server/client acceptance; not an existing survival game's game-specific API. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}

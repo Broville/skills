@@ -47,9 +47,33 @@ Broville/skills/
 | `productivity`| Productivity, docs, automation                       |
 | `monitoring`  | Observability, alerting, health checks               |
 
+## 3D game-development toolchain
+
+Choose the smallest relevant skill in the `software-dev` category. These are independent original guidance packages, not a bundled engine, SDK installation, or a requirement to combine the tools. Use a project's native capabilities first when they meet the need.
+
+| Task | Skill |
+|---|---|
+| Rigid-body physics and collision | [Jolt Physics](skills/software-dev/jolt-physics/SKILL.md) |
+| Outdoor heightfield terrain | [Terrain3D](skills/software-dev/terrain3d/SKILL.md) |
+| Volumetric terrain, caves and edits | [Godot Voxel Tools](skills/software-dev/godot-voxel/SKILL.md) |
+| Voxel games, Lua mods, world generation and private servers | [Luanti](skills/software-dev/luanti/SKILL.md) |
+| Custom survival gameplay built on a playable foundation | [VoxeLibre](skills/software-dev/voxelibre/SKILL.md) |
+| Java voxel worlds and modular gameplay | [Terasology](skills/software-dev/terasology/SKILL.md) |
+| Navigation meshes and NPC crowds | [Recast Navigation](skills/software-dev/recast-navigation/SKILL.md) |
+| Headless solid modeling, game props and printable CAD geometry | [Sculta](skills/software-dev/sculta-3d-modeling/SKILL.md) |
+| Procedural PBR textures | [Material Maker](skills/software-dev/material-maker/SKILL.md) |
+| Existing-game visual polish, instancing, lighting and finishing effects | [Game Visual Polish](skills/software-dev/game-visual-polish/SKILL.md) |
+| Skeletal animation runtime | [ozz-animation](skills/software-dev/ozz-animation/SKILL.md) |
+| Mesh/GLTF optimization and LODs | [meshoptimizer](skills/software-dev/meshoptimizer/SKILL.md) |
+| Noise graphs and procedural generation | [FastNoise2](skills/software-dev/fastnoise2/SKILL.md) |
+| Custom native renderer framework | [The Forge](skills/software-dev/the-forge/SKILL.md) |
+| Typed asynchronous application workflows | [Effect-TS](skills/software-dev/effect-ts/SKILL.md) |
+
+Effect-TS is TypeScript application infrastructure, not a particle or visual-effects library. For VFX, use the selected engine's appropriate rendering tools. Each linked skill names its upstream source, supported version, prerequisites, and acceptance tests; no upstream engines, native libraries, SDKs, assets or binaries are included.
+
 ## Skill Lifecycle
 
-Follow [SOP.md](./SOP.md) for the current issue, branch, review, and release process. In brief: propose a change, update the package and any catalog metadata, validate it, then open a PR against `main`. The repository instructions require an approval before merge. Merging publishes the change to this Git repository; users still need to refresh or reinstall their host copy.
+Follow [SOP.md](./SOP.md) for the current issue, branch, review, and release process. In brief: propose a change, update the package and any catalog metadata, validate it, then open a PR against `main`. The responsible human PM must explicitly approve the exact candidate before merge, with applicable CI and repository protections satisfied. See the [PM approval gate](./SOP.md#pm-approval-gate). Merging publishes the change to this Git repository; users still need to refresh or reinstall their host copy.
 
 ## SKILL.md Format
 
@@ -246,7 +270,7 @@ runtime behavior require a separate host smoke test.
 2. Delete the skill directory
 3. Update any `metadata.related-skills` references in other skills
 4. Regenerate the marketplace, bump the affected bundle version, and validate
-5. Merge the PR
+5. Open a PR and follow the [PM approval gate](./SOP.md#pm-approval-gate) before merge
 
 ## Documentation Priority
 
@@ -269,7 +293,7 @@ For human contributors:
 3. Make your changes
 4. Validate using the checklist in [SOP.md § Validation Checklist](./SOP.md#validation-checklist)
 5. Open a PR against `main`
-6. Ensure CI passes and at least one review approves
+6. Ensure applicable CI passes and follow the [PM approval gate](./SOP.md#pm-approval-gate), including mandatory repository protections
 
 ## License
 

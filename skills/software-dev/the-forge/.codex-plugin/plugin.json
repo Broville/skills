@@ -1,0 +1,26 @@
+{
+  "name": "broville-skill-the-forge",
+  "version": "1.0.0",
+  "description": "Evaluate or integrate The Forge's cross-platform native graphics framework in a custom renderer, port, or low-level rendering component. Use for its renderer abstraction, GPU resource lifecycle, FSL shaders and platform bring-up; not a replacement for an established high-level engine or a complete game engine.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "the-forge",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "The Forge",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only the-forge. Evaluate or integrate The Forge's cross-platform native graphics framework in a custom renderer, port, or low-level rendering component. Use for its renderer abstraction, GPU resource lifecycle, FSL shaders and platform bring-up; not a replacement for an established high-level engine or a complete game engine. Read the skill's prerequisites before use. Choose this individual plugin or its category bundle to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}
