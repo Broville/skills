@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-stocks",
-  "version": "2.0.0",
-  "description": "Read-only stock market data via Yahoo Finance — quote, search, history, compare, and crypto prices with no API key required",
+  "version": "2.0.1",
+  "description": "Retrieve read-only timestamped stock quotes, company/ticker identification, historical OHLCV, comparisons and crypto prices from an authorized market-data connector or documented source. Validate exchange/currency and freshness; no trading or brokerage actions.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Stocks",
     "shortDescription": "Finance · single skill",
-    "longDescription": "Finance: install only stocks. Read-only stock market data via Yahoo Finance — quote, search, history, compare, and crypto prices with no API key required Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Finance: install only stocks. Retrieve read-only timestamped stock quotes, company/ticker identification, historical OHLCV, comparisons and crypto prices from an authorized market-data connector or documented source. Validate exchange/currency and freshness; no trading or brokerage actions. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Finance",
     "capabilities": []

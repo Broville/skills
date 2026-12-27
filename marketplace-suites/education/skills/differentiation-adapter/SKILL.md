@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Adapt a classroom task for specific learner needs while preserving the core learning objective intact. Use when differentiating for SEND, EAL, gifted, ADHD, dyslexia, or anxiety."]'
   inputs: '[{"name": "original_task", "description": "The task as designed for the class", "required": true}, {"name": "learner_profile", "description": "The specific learner need — e.g. extension, support, EAL, ADHD, dyslexia, anxiety, gifted", "required": true}, {"name": "learning_objective", "description": "The learning objective — must remain the same across all differentiated versions", "required": true}, {"name": "student_level", "description": "Age/year group", "required": false}, {"name": "subject_area", "description": "The curriculum subject", "required": false}, {"name": "student_profiles", "description": "From context engine: specific diagnoses, support plans, prior attainment", "required": false}, {"name": "available_support", "description": "TA availability, technology, specialist resources", "required": false}]'
   outputs: '[{"name": "adapted_task", "description": "The differentiated version with specific modifications"}, {"name": "what_changed", "description": "Explicit statement of what was modified and what was maintained"}, {"name": "objective_check", "description": "Verification that the learning objective is maintained"}, {"name": "implementation_notes", "description": "Practical notes for the teacher on implementing the adaptation"}]'
   tags: '["homeschool", "education", "differentiation", "UDL", "inclusion", "SEND", "adaptation"]'
-  related-skills: '[]'
+  related-skills: "[\"udl-options-designer\",\"k12-check-for-understanding\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/curriculum-assessment/differentiation-adapter/SKILL.md
 ---

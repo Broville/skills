@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-native-desktop-accessibility",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build and audit semantic keyboard and assistive-technology behavior in native macOS and Windows desktop interfaces.",
   "author": {
     "name": "Broville",

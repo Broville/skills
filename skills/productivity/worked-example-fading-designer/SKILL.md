@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Design a worked example fading sequence from fully worked examples through to independent practice. Use when teaching procedures, algorithms, or multi-step processes to novice learners."]'
   inputs: '[{"name": "skill_to_teach", "description": "The specific procedure or skill students need to learn", "required": true}, {"name": "student_level", "description": "Age/year group and expertise level (novice/developing/advanced)", "required": true}, {"name": "steps_in_procedure", "description": "Approximate number of steps in the complete procedure", "required": true}, {"name": "common_errors", "description": "Known errors students typically make with this procedure", "required": false}, {"name": "student_profiles", "description": "From context engine: individual student readiness data", "required": false}, {"name": "prior_knowledge", "description": "What students already know that this skill builds on", "required": false}]'
   outputs: '[{"name": "worked_example", "description": "A complete worked example with annotated steps and self-explanation prompts"}, {"name": "completion_problems", "description": "A sequence of 3–4 completion problems with progressive fading"}, {"name": "independent_problems", "description": "2–3 fully independent practice problems"}, {"name": "fading_rationale", "description": "Explanation of what is faded at each stage and why"}]'
   tags: '["homeschool", "education", "worked-examples", "scaffolding", "fading", "cognitive-load", "novice-learning"]'
-  related-skills: '[]'
+  related-skills: "[\"progressive-hint-ladder\",\"retrieval-practice-generator\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/memory-learning-science/worked-example-fading-designer/SKILL.md
   display-name: Worked Example Fading

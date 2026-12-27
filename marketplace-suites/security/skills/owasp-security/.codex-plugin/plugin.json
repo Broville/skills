@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-owasp-security",
-  "version": "2.0.0",
-  "description": "Implement secure coding practices following OWASP Top 10. Use when preventing security vulnerabilities, implementing...",
+  "version": "2.0.1",
+  "description": "Audit and implement secure web application patterns using the OWASP Top 10 categories and project-specific attack surfaces. Use to identify verified risks and prioritize scoped remediation, not unauthorized testing.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Owasp Security",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Security: install only owasp-security. Implement secure coding practices following OWASP Top 10. Use when preventing security vulnerabilities, implementing... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Security: install only owasp-security. Audit and implement secure web application patterns using the OWASP Top 10 categories and project-specific attack surfaces. Use to identify verified risks and prioritize scoped remediation, not unauthorized testing. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Security",
     "capabilities": []

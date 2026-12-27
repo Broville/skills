@@ -17,6 +17,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from urllib.parse import urlsplit
 import json
 import re
 import subprocess
@@ -128,8 +129,13 @@ def main() -> int:
 
     failing = [c for c in checks if is_failing(c)]
     if not failing:
-        print(f"PR #{pr_value}: no failing checks detected.")
-        return 0
+        buckets = {str(c.get("bucket") or "").lower() for c in checks}
+        status = "no_checks" if not checks else ("all_passed_or_skipped" if buckets <= {"pass","skipping"} and "pass" in buckets else "verification_pending")
+        if args.json:
+            print(json.dumps({"pr": pr_value,"status":status,"results":[]}, indent=2))
+        else:
+            print(f"PR #{pr_value}: {status}; verify exact head and applicable required checks.")
+        return 0 if status == "all_passed_or_skipped" else 2
 
     results = []
     for check in failing:
@@ -175,66 +181,49 @@ def ensure_gh_available(repo_root: Path) -> bool:
 
 
 def resolve_pr(pr_value: str | None, repo_root: Path) -> str | None:
-    if pr_value:
-        return pr_value
-    result = run_gh_command(["pr", "view", "--json", "number"], cwd=repo_root)
+    # The helper resolves run/job logs using the current repository. Fail closed
+    # if the canonical PR base is elsewhere; use explicit authorized repo scope.
+    if pr_value and pr_value.startswith("-"):
+        print("Error: PR selector cannot be a flag.", file=sys.stderr)
+        return None
+    args = ["pr", "view"] + ([pr_value] if pr_value else []) + ["--json", "number,url,headRefOid"]
+    result = run_gh_command(args, cwd=repo_root)
     if result.returncode != 0:
-        message = (result.stderr or result.stdout or "").strip()
-        print(message or "Error: unable to resolve PR.", file=sys.stderr)
+        print("Error: unable to resolve selected PR.", file=sys.stderr)
         return None
     try:
         data = json.loads(result.stdout or "{}")
-    except json.JSONDecodeError:
-        print("Error: unable to parse PR JSON.", file=sys.stderr)
+        url = urlsplit(data["url"])
+        path = url.path.strip("/").split("/")
+        slug = fetch_repo_slug(repo_root)
+        if (url.scheme != "https" or url.username or url.password or len(path) != 4
+                or path[2] != "pull" or int(path[3]) != int(data["number"])
+                or not slug or "/".join(path[:2]).casefold() != slug.casefold()):
+            raise ValueError
+        # Confirm remote host via gh repo metadata to avoid same-slug host confusion.
+        repo_result = run_gh_command(["repo","view","--json","url"], cwd=repo_root)
+        if repo_result.returncode != 0 or urlsplit(json.loads(repo_result.stdout)["url"]).hostname != url.hostname:
+            raise ValueError
+    except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+        print("Error: selected PR is not in the verified current repository; use its base checkout or authorized connector.", file=sys.stderr)
         return None
-    number = data.get("number")
-    if not number:
-        print("Error: no PR number found.", file=sys.stderr)
-        return None
-    return str(number)
+    return str(data["number"])
 
 
 def fetch_checks(pr_value: str, repo_root: Path) -> list[dict[str, Any]] | None:
-    primary_fields = ["name", "state", "conclusion", "detailsUrl", "startedAt", "completedAt"]
-    result = run_gh_command(
-        ["pr", "checks", pr_value, "--json", ",".join(primary_fields)],
-        cwd=repo_root,
-    )
-    if result.returncode != 0:
-        message = "\n".join(filter(None, [result.stderr, result.stdout])).strip()
-        available_fields = parse_available_fields(message)
-        if available_fields:
-            fallback_fields = [
-                "name",
-                "state",
-                "bucket",
-                "link",
-                "startedAt",
-                "completedAt",
-                "workflow",
-            ]
-            selected_fields = [field for field in fallback_fields if field in available_fields]
-            if not selected_fields:
-                print("Error: no usable fields available for gh pr checks.", file=sys.stderr)
-                return None
-            result = run_gh_command(
-                ["pr", "checks", pr_value, "--json", ",".join(selected_fields)],
-                cwd=repo_root,
-            )
-            if result.returncode != 0:
-                message = (result.stderr or result.stdout or "").strip()
-                print(message or "Error: gh pr checks failed.", file=sys.stderr)
-                return None
-        else:
-            print(message or "Error: gh pr checks failed.", file=sys.stderr)
-            return None
-    try:
-        data = json.loads(result.stdout or "[]")
-    except json.JSONDecodeError:
-        print("Error: unable to parse checks JSON.", file=sys.stderr)
+    # Current official gh pr checks JSON fields; exit 8 can represent pending.
+    fields = "name,state,bucket,link,startedAt,completedAt,workflow"
+    result = run_gh_command(["pr", "checks", pr_value, "--json", fields], cwd=repo_root)
+    if result.returncode not in {0, 1, 8}:
+        print("Error: check query unavailable for selected PR.", file=sys.stderr)
         return None
-    if not isinstance(data, list):
-        print("Error: unexpected checks JSON shape.", file=sys.stderr)
+    try:
+        data = json.loads(result.stdout)
+    except json.JSONDecodeError:
+        print("Error: unable to parse check JSON; verify CLI version/authentication.", file=sys.stderr)
+        return None
+    if not isinstance(data, list) or any(not isinstance(item, dict) or "bucket" not in item for item in data):
+        print("Error: unexpected check metadata; cannot classify status.", file=sys.stderr)
         return None
     return data
 
@@ -257,8 +246,17 @@ def analyze_check(
     context: int,
 ) -> dict[str, Any]:
     url = check.get("detailsUrl") or check.get("link") or ""
-    run_id = extract_run_id(url)
-    job_id = extract_job_id(url)
+    parsed = urlsplit(url)
+    slug = fetch_repo_slug(repo_root)
+    segments = parsed.path.strip("/").split("/")
+    trusted = parsed.scheme == "https" and not parsed.username and not parsed.password and len(segments) >= 4 and slug and "/".join(segments[:2]).casefold() == slug.casefold() and segments[2:4] == ["actions", "runs"]
+    repo_result = run_gh_command(["repo","view","--json","url"], cwd=repo_root)
+    if trusted and repo_result.returncode == 0:
+        try: trusted = parsed.hostname == urlsplit(json.loads(repo_result.stdout)["url"]).hostname
+        except (KeyError,ValueError): trusted = False
+    else: trusted = False
+    run_id = extract_run_id(url) if trusted else None
+    job_id = extract_job_id(url) if trusted else None
     base: dict[str, Any] = {
         "name": check.get("name", ""),
         "detailsUrl": url,

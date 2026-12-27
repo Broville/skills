@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-macos-desktop-distribution",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sign, notarize, staple, and verify macOS desktop application artifacts distributed outside the Mac App Store.",
   "author": {
     "name": "Broville",

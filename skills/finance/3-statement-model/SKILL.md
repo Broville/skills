@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to build a financial model with income statement, balance sheet, and cash flow\",\"User wants an integrated 3-statement model in Excel\",\"User provides historical financials and wants projections with proper linkages\",\"User needs working capital schedules, depreciation roll-forwards, or debt schedules\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"financial_inputs\",\"description\":\"Source statements, periods, template and assumptions\",\"required\":true}]"
+  outputs: "[{\"name\":\"financial_model\",\"description\":\"Integrated workbook, provenance and balance/cash reconciliation\"}]"
+  tags: "[\"finance\",\"spreadsheet\",\"financial-statements\"]"
   related-skills: "[\"dcf-model\",\"stocks\"]"
 ---
 
@@ -22,8 +22,8 @@ Build fully-integrated 3-statement models (Income Statement, Balance Sheet, Cash
 
 ## Prerequisites
 
-- Python 3.8+ with `openpyxl` installed (`pip install openpyxl`)
-- The `excel-author` skill's recalc script for delivery validation: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`
+- Python 3.8+ with `openpyxl` installed (use the reviewed installed version or obtain permission for isolated dependency setup)
+- The `excel-author` skill's recalc script for delivery validation: the approved installed spreadsheet calculation engine on a disposable copy (e.g., LibreOffice Calc when appropriate); openpyxl alone does not recalculate formulas
 - Source data: historical financials from SEC filings, company IR pages, or user-provided data
 
 ## Steps
@@ -87,7 +87,7 @@ Use a scenario toggle (dropdown) in the Assumptions tab with CHOOSE or INDEX/MAT
 
 ### 8. Final validation
 
-1. Recalculate the workbook: `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx`
+1. Recalculate the workbook: the approved installed spreadsheet calculation engine on a disposable copy (e.g., LibreOffice Calc when appropriate); openpyxl alone does not recalculate formulas
 2. Fix all errors until status is `success`
 3. Zero formula errors required (`#REF!`, `#DIV/0!`, `#VALUE!` not allowed)
 4. Toggle through all scenarios and verify checks pass in each case
@@ -137,10 +137,12 @@ Use the professional blue/grey palette unless the template specifies otherwise:
 2. **Cash ties out**: `CF ending cash = BS cash` for every period
 3. **Net income links**: `IS Net Income = CF starting Net Income` for every period
 4. **Retained earnings roll forward**: `Prior RE + NI - Dividends = Ending RE` for every period
-5. **Recalc passes**: Run `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx` and confirm status is `success` with zero formula errors
+5. **Recalc passes**: Run the approved installed spreadsheet calculation engine on a disposable copy (e.g., LibreOffice Calc when appropriate); openpyxl alone does not recalculate formulas and confirm status is `success` with zero formula errors
 
 ## Cross-References
 
 - **excel-author** — Formatting conventions, cell styling, named ranges, and sensitivity table patterns
 - **dcf-model** — DCF valuation builds on the 3-statement model's outputs
 - **stocks** — Source market data for current share prices and historicals
+
+Record source date, assumptions, missing data and calculation engine. Verify workbook formulas and actual calculated values; if recalculation is unavailable, label the artifact formula-only and do not claim formula errors were checked. Financial estimates are not personalized investment instructions.

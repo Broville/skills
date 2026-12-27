@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to create a Jupyter notebook or .ipynb file\",\"User asks to scaffold a notebook for an experiment or analysis\",\"User asks to set up a tutorial or teaching notebook\",\"User asks to convert scripts or notes into a structured notebook\",\"User mentions Jupyter, ipynb, or notebook in the context of creating one\"]"
   inputs: "[{\"name\":\"title\",\"description\":\"Notebook title (used in the first markdown cell)\",\"required\":true},{\"name\":\"kind\",\"description\":\"Notebook type: experiment or tutorial\",\"required\":true},{\"name\":\"out_path\",\"description\":\"Output file path for the .ipynb file\",\"required\":true}]"
@@ -40,7 +40,7 @@ Or with conda:
 conda install jupyterlab ipykernel
 ```
 
-The scaffold helper script uses only the Python standard library and requires no extra dependencies.
+The scaffold helper uses only Python standard library and actual bundled templates. It refuses an existing output path by default. Package installation is optional and requires approval when absent; use an isolated kernel.
 
 ## Steps
 
@@ -106,11 +106,11 @@ When modifying an existing notebook:
 
 ### 5. Validate the result
 
-Run the notebook top-to-bottom when the environment allows:
+Statically review all code cells, paths, shell magics, credentials and network operations. Only execute a trusted/authorized notebook in an isolated kernel after confirming effects; never run arbitrary uploaded notebook cells. For an approved synthetic notebook:
 
 ```bash
-jupyter nbconvert --to script --stdout output/my-notebook.ipynb > /tmp/test_script.py
-python3 /tmp/test_script.py
+jupyter nbconvert --to script --stdout output/my-notebook.ipynb > <owned-test-directory>/test_script.py
+python3 <owned-test-directory>/test_script.py
 # Expected: script runs without errors
 ```
 
@@ -134,7 +134,7 @@ output/                          ← final notebooks go here
   tutorial-intro-to-embeddings.ipynb
 ```
 
-Use `tmp/jupyter-notebook/` for intermediate files during work, and delete them when done.
+Use `tmp/jupyter-notebook/` for intermediate files during work, and retain or clean only owned temporary artifacts within approved scope.
 
 ## Template Reference
 

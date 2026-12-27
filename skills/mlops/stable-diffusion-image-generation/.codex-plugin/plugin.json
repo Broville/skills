@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-stable-diffusion-image-generation",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Local text-to-image generation with Stable Diffusion models — text-to-image, image-to-image, inpainting, ControlNet, LoRA adapters, all running on local GPU inference",
   "author": {
     "name": "Broville",

@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Create a writing scaffold teaching the genre conventions specific to an academic discipline. Use when students write lab reports, historical essays, or other discipline-specific text types."]'
   inputs: '[{"name": "writing_task", "description": "The specific writing task students must complete", "required": true}, {"name": "discipline", "description": "The subject area — e.g. Science, History, English Literature, Mathematics, Geography", "required": true}, {"name": "student_level", "description": "Age/year group and current writing competence in this discipline", "required": true}, {"name": "genre", "description": "The specific genre — e.g. lab report, historical explanation, literary analysis, mathematical proof, geographical case study", "required": false}, {"name": "student_profiles", "description": "From context engine: writing levels, language proficiency, EAL status", "required": false}, {"name": "assessment_criteria", "description": "Marking criteria or rubric the writing will be assessed against", "required": false}, {"name": "model_text", "description": "An exemplar or model text students have seen", "required": false}]'
   outputs: '[{"name": "scaffold", "description": "Structured writing scaffold with discipline-specific sections, purpose of each section, and language features"}, {"name": "language_toolkit", "description": "Discipline-specific vocabulary, sentence starters, connectives, and hedging language"}, {"name": "annotated_model", "description": "A brief annotated example showing the scaffold in use with discipline-specific language features labelled"}, {"name": "differentiation", "description": "Support and extension modifications"}]'
   tags: '["homeschool", "education", "disciplinary-literacy", "writing", "genre-pedagogy", "scaffold", "academic-language"]'
-  related-skills: '[]'
+  related-skills: "[\"student-feedback-writer\",\"criterion-referenced-rubric-generator\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/literacy-critical-thinking/disciplinary-writing-scaffold/SKILL.md
   display-name: Disciplinary Writing

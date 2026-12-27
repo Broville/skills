@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-domain-intel",
-  "version": "2.0.0",
-  "description": "Passive domain reconnaissance using Python stdlib — subdomain discovery, SSL inspection, WHOIS lookup, DNS records, and availability checks with no API keys required",
+  "version": "2.0.1",
+  "description": "Inspect public domain registration, DNS, certificate transparency and TLS metadata with documented public sources and authorized bounded connections. Use for domain administration and availability research; do not perform intrusive reconnaissance or bypass network restrictions.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Domain Intel",
     "shortDescription": "Research · single skill",
-    "longDescription": "Research: install only domain-intel. Passive domain reconnaissance using Python stdlib — subdomain discovery, SSL inspection, WHOIS lookup, DNS records, and availability checks with no API keys required Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Research: install only domain-intel. Inspect public domain registration, DNS, certificate transparency and TLS metadata with documented public sources and authorized bounded connections. Use for domain administration and availability research; do not perform intrusive reconnaissance or bypass network restrictions. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Research",
     "capabilities": []

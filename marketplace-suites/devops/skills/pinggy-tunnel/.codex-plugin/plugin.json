@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-pinggy-tunnel",
-  "version": "2.0.0",
-  "description": "Expose local services to the public internet via Pinggy SSH tunnels. Zero-install — uses the system SSH client for HTTP/HTTPS/TCP tunnels with optional auth gates and CORS.",
+  "version": "2.0.1",
+  "description": "Expose a specifically authorized non-sensitive local service through a time-limited Pinggy SSH tunnel, with verified relay identity, limited audience and deliberate teardown. Use only when a public third-party relay is appropriate.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Pinggy Tunnel",
     "shortDescription": "DevOps · single skill",
-    "longDescription": "DevOps: install only pinggy-tunnel. Expose local services to the public internet via Pinggy SSH tunnels. Zero-install — uses the system SSH client for HTTP/HTTPS/TCP tunnels with optional auth gates and CORS. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "DevOps: install only pinggy-tunnel. Expose a specifically authorized non-sensitive local service through a time-limited Pinggy SSH tunnel, with verified relay identity, limited audience and deliberate teardown. Use only when a public third-party relay is appropriate. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "DevOps",
     "capabilities": []

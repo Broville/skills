@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"Asked for a \\\"1-3-1\\\" analysis or response\",\"Said \\\"give me options\\\" or \\\"what are my choices\\\" for a technical decision\",\"Facing multiple viable approaches with meaningful trade-offs\",\"Need a decision proposal to share with a team or stakeholder\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"decision_problem\",\"description\":\"One clearly scoped problem and constraints\",\"required\":true}]"
+  outputs: "[{\"name\":\"decision_brief\",\"description\":\"Three differentiated options and evidence-backed recommendation\"}]"
+  tags: "[\"decision\",\"tradeoffs\",\"recommendation\"]"
   related-skills: "[\"concise-planning\",\"systematic-debugging\",\"verification-before-completion\"]"
 ---
 

@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-source-driven-development",
-  "version": "2.0.0",
-  "description": "Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code f...",
+  "version": "2.0.1",
+  "description": "Ground implementation decisions in exact-version primary documentation and source, verify APIs against the installed stack, and cite supporting evidence. Use for uncertain framework behavior, changing software or source-backed development.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Source Driven Development",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only source-driven-development. Grounds every implementation decision in official documentation. Use when you want authoritative, source-cited code f... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only source-driven-development. Ground implementation decisions in exact-version primary documentation and source, verify APIs against the installed stack, and cite supporting evidence. Use for uncertain framework behavior, changing software or source-backed development. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

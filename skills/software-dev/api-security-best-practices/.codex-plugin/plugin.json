@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-api-security-best-practices",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "OWASP-aligned API security patterns — authentication, input validation, rate limiting, CORS, security headers, and error handling",
   "author": {
     "name": "Broville",

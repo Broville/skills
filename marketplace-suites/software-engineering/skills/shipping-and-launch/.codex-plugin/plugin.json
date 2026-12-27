@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-shipping-and-launch",
-  "version": "2.0.0",
-  "description": "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist,...",
+  "version": "2.0.1",
+  "description": "Prepare a verified release with exact candidate identity, pre-launch checks, staged rollout, monitoring, recovery and user acceptance. Use for deployment readiness and controlled production launch.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Shipping And Launch",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only shipping-and-launch. Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist,... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only shipping-and-launch. Prepare a verified release with exact candidate identity, pre-launch checks, staged rollout, monitoring, recovery and user acceptance. Use for deployment readiness and controlled production launch. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

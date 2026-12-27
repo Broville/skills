@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-meme-generation",
-  "version": "2.0.0",
-  "description": "Generate real meme images by picking a template and overlaying text with Pillow — produces actual .png meme files, no external API required",
+  "version": "2.0.1",
+  "description": "Create original captioned meme images from a user-provided, rights-cleared raster image or original artwork. Use for readable visual jokes, caption layout and share-ready local image export.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Meme Generation",
     "shortDescription": "Creative · single skill",
-    "longDescription": "Design & Creative: install only meme-generation. Generate real meme images by picking a template and overlaying text with Pillow — produces actual .png meme files, no external API required Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only meme-generation. Create original captioned meme images from a user-provided, rights-cleared raster image or original artwork. Use for readable visual jokes, caption layout and share-ready local image export. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Design & Creative",
     "capabilities": []

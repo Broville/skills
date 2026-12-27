@@ -5,13 +5,13 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["Choosing a frontend UI, motion, chart, state, styling, drag, virtualization, or toast library","A project needs a recommendation grounded in its installed dependencies"]'
-  inputs: '[]'
-  outputs: '[]'
+  inputs: "[{\"name\":\"project_context\",\"description\":\"Existing framework, goals and constraints for UI/animation library choice\",\"required\":true}]"
+  outputs: "[{\"name\":\"recommendation\",\"description\":\"Evidence-based comparison and selected compatible option\"}]"
   tags: '["frontend","libraries","dependencies","ui"]'
-  related-skills: '[]'
+  related-skills: "[\"design-system-engineering\",\"frontend-ui-engineering\"]"
   source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
   source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/pick-ui-library"
 ---

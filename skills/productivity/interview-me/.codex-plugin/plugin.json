@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-interview-me",
-  "version": "2.0.0",
-  "description": "Extracts what the user actually wants instead of what they think they should want. Achieves this through...",
+  "version": "2.0.1",
+  "description": "Run a structured, adaptive one-question-at-a-time interview to uncover goals, constraints and decision criteria before drafting or planning. Use when the user explicitly wants a guided discussion or important requirements are missing.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Interview Me",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only interview-me. Extracts what the user actually wants instead of what they think they should want. Achieves this through... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Productivity: install only interview-me. Run a structured, adaptive one-question-at-a-time interview to uncover goals, constraints and decision criteria before drafting or planning. Use when the user explicitly wants a guided discussion or important requirements are missing. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Productivity",
     "capabilities": []

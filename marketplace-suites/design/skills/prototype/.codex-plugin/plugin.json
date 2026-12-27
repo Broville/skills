@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-prototype",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build multiple genuinely different UI variants behind an isolated visual picker. Use only when explicitly asked to prototype or explore alternatives.",
   "author": {
     "name": "Broville",

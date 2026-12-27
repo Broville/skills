@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks about drug molecules, bioactive compounds, or pharmaceutical research\",\"User wants to assess drug-likeness of a molecule (Lipinski Ro5, Veber rules, QED)\",\"User asks about drug-drug interactions or adverse events for a medication\",\"User needs target-disease associations or gene-disease literature\",\"User wants molecular property analysis, ADMET profiling, or lead optimization\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"research_query\",\"description\":\"Compound, target or research question and evidence purpose\",\"required\":true}]"
+  outputs: "[{\"name\":\"research_summary\",\"description\":\"Source-dated scientific properties, evidence and clinical limits\"}]"
+  tags: "[\"pharmaceutical-research\",\"chembl\",\"pubchem\"]"
   related-skills: "[\"fitness-nutrition\"]"
 ---
 
@@ -204,10 +204,10 @@ When analyzing drug-likeness or molecular properties:
 1. State raw values first — MW, LogP, HBD, HBA, TPSA, RotBonds
 2. Apply rule sets — Ro5 (Lipinski), Veber, Ghose filter where relevant
 3. Flag liabilities — metabolic hotspots, hERG risk, high TPSA for CNS penetration
-4. Suggest optimizations — bioisosteric replacements, prodrug strategies, ring truncation
-5. Cite the source API — ChEMBL, PubChem, OpenFDA, or OpenTargets
+4. Discuss broad research limitations and reported compound properties without suggesting synthesis, experimental optimization or dosing for harmful compounds. Do not substitute chemical similarity or screening predictions for efficacy or clinical safety.
+5. Cite and date the primary source API — ChEMBL, PubChem, OpenFDA, or OpenTargets
 
-For ADMET questions, reason through Absorption, Distribution, Metabolism, Excretion, Toxicity systematically. See `references/ADMET_REFERENCE.md` for detailed guidance.
+For ADMET questions, reason through Absorption, Distribution, Metabolism, Excretion, Toxicity systematically. See official source definitions and reviewed assay documentation for detailed guidance.
 
 ## Pitfalls
 
@@ -215,7 +215,7 @@ For ADMET questions, reason through Absorption, Distribution, Metabolism, Excret
 2. **FDA adverse events are reported, not causal** — OpenFDA data reflects reported events, not necessarily proven causal relationships. Always state this caveat and recommend consulting a licensed pharmacist or physician for clinical decisions.
 3. **PubChem property values may vary by source** — XLogP, MW, and other properties may differ between PubChem and ChEMBL for the same compound. Always cite which source you used.
 4. **WHOIS/GDPR does not apply here but FDA labels may be incomplete** — Not all drugs have comprehensive interaction data in OpenFDA labels. If a query returns no results, it may mean the data is missing, not that no interactions exist.
-5. **ChEMBL search uses `term` parameter** — The exercise search endpoint uses `term`, not `query`. Using the wrong parameter name returns empty results with no error.
+5. Inspect the current endpoint documentation and exact API query parameters; incorrect fields can return misleading empty results.
 
 ## Verification
 
@@ -227,3 +227,5 @@ For ADMET questions, reason through Absorption, Distribution, Metabolism, Excret
 
 - **fitness-nutrition** — Health and fitness tracking complementary to pharmacology queries
 - **searxng-search** — General web research for pharmaceutical news and publications
+
+Verify medical/clinical claims with current authoritative sources; no absence-of-evidence claim, dosing recommendation, synthesis of harmful compounds, or substitution for a licensed clinician.

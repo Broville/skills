@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-git-advanced-workflows",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Advanced Git workflows — branching strategies, versioning, rebase, cherry-pick, bisect, worktrees, reflog, recovery",
   "author": {
     "name": "Broville",

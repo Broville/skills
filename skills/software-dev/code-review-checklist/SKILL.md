@@ -5,11 +5,11 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"Reviewing pull requests or code changes\",\"Conducting code audits\",\"Establishing code review standards\",\"Wanting to ensure nothing is missed in reviews\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"change_scope\",\"description\":\"Exact diff, requirements and repository conventions\",\"required\":true}]"
+  outputs: "[{\"name\":\"review_findings\",\"description\":\"Severity-ranked file/line findings and evidence gaps\"}]"
   tags: "[\"code-review\",\"checklist\",\"security\",\"quality\"]"
   related-skills: "[\"systematic-debugging\",\"verification-before-completion\"]"
   aliases: "[\"code-review-and-quality\"]"
@@ -30,8 +30,8 @@ A systematic, multi-axis checklist for conducting thorough code reviews. Each fi
 3. **Pull the branch locally.** Run the key functionality or test paths that the change touches.
 4. **Review each axis.** Walk through the Review Axes below in order: Functionality, Security, Performance, Quality, Tests, Documentation, Git Hygiene.
 5. **Classify every finding.** Label each issue as Blocker, Major, Minor, or Nit using the Severity Classification definitions.
-6. **Resolve blockers first.** Ensure all Blocker items are fixed or explicitly accepted before approving the PR.
-7. **Approve or request changes.** Leave meaningful review comments; do not approve without reading the diff.
+6. **Resolve blockers first.** Identify unresolved blockers; only the authorized project decision-maker can accept a trade-off, and mandatory security/branch gates remain.
+7. **Return a review recommendation.** Record exact head and findings. Submit external comments or native review only when authorized; never fabricate self-approval or merge based on this checklist. Respect actual project PM and enforced branch protections.
 
 ## Review Axes
 
@@ -121,7 +121,7 @@ A systematic, multi-axis checklist for conducting thorough code reviews. Each fi
 6. **Severity inflation** — Treating every suggestion as a blocker slows teams down; reserve Blocker for real correctness/security risks
 
 ## Verification
-- Every changed file has at least one reviewer comment or approval
+- Every changed file is covered, either by a meaningful finding or an explicit no-finding assessment; no redundant comments required.
 - All Blocker items are resolved before merge
 - CI passes and the test suite is green
 

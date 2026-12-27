@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to review code for security vulnerabilities or weaknesses\",\"User asks to check for security issues in existing code\",\"User asks to write secure code or apply security best practices\",\"User requests a security report or vulnerability audit\",\"User mentions OWASP, injection, XSS, CSRF, auth bypass, SSRF, secrets, or similar security terms\",\"User is building a feature that accepts untrusted data, manages sessions, or integrates with third-party services\"]"
   inputs: "[{\"name\":\"language\",\"description\":\"Primary programming language of the project (python, javascript/typescript, go)\",\"required\":false},{\"name\":\"framework\",\"description\":\"Web framework in use (e.g., flask, django, express, fastapi, gin)\",\"required\":false},{\"name\":\"scope\",\"description\":\"File paths or directories to review (defaults to the whole project)\",\"required\":false},{\"name\":\"report_path\",\"description\":\"Where to write the security report (defaults to security_best_practices_report.md)\",\"required\":false}]"
@@ -143,18 +143,7 @@ Use this three-tier checklist when writing or reviewing code that crosses a trus
 
 ## OWASP Top 10 Quick Reference
 
-| Category | One-line summary | Where to find detail |
-|---|---|---|
-| A01: Broken Access Control | Enforce authorization on every endpoint | **owasp-security** skill |
-| A02: Cryptographic Failures | Use current algorithms, protect data in transit/at rest | **owasp-security** skill |
-| A03: Injection | Parameterize queries, validate input, encode output | **owasp-security** skill |
-| A04: Insecure Design | Threat model before coding; add abuse cases | **owasp-security** skill |
-| A05: Security Misconfiguration | Harden defaults, disable unnecessary features | **owasp-security** skill |
-| A06: Vulnerable and Outdated Components | Audit dependencies, verify provenance | **owasp-security** skill |
-| A07: Identification and Authentication Failures | Secure session management, strong identity proofing | **owasp-security** skill |
-| A08: Software and Data Integrity Failures | Verify signatures, protect CI/CD pipelines | **owasp-security** skill |
-| A09: Security Logging and Monitoring Failures | Log security events, detect and respond | **owasp-security** skill |
-| A10: Server-Side Request Forgery | Validate and allowlist server-side fetches | **owasp-security** skill |
+Use `owasp-security` for topic-specific controls and the current [OWASP Top 10:2025](https://top10.owasp.org/2025/) labels. Do not treat the Top 10 as proof of conformance. Assess actual application data boundaries, authentication/authorization, supply chain, cryptography, injection, secure design, integrity, logging and exceptional conditions; exercise scoped regression tests and report uncovered areas.
 
 ## General Security Advice
 

@@ -1,16 +1,16 @@
 ---
 name: "memento-flashcards"
-description: "Spaced-repetition flashcard system — create cards from facts, review with adaptive scheduling, generate quizzes from YouTube transcripts, export/import as CSV. All data stored locally, no API keys required."
+description: "Create and review spaced-repetition flashcards from explicitly selected educational material in a user-authorized deck or local file. Use for card design, review scheduling, import/export and learner-directed practice; never treat general memory requests as deck mutations."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
-  triggers: "[\"Mention \\\"flashcard\\\", \\\"memorize\\\", \\\"remember this\\\", or \\\"save this card\\\"\",\"Want to review due flashcards or study with spaced repetition\",\"Send a YouTube URL and want a quiz generated from it\",\"Ask to export, import, or manage flashcard decks\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  triggers: "[\"User requests flashcards, a deck or spaced repetition study\",\"User explicitly asks to add, review, rate, import or export cards in an identified deck\",\"User requests study questions from supplied course notes or permitted source material\"]"
+  inputs: "[{\"name\":\"study_scope\",\"description\":\"Explicit study source, learner goal and authorized deck\",\"required\":true}]"
+  outputs: "[{\"name\":\"study_deck\",\"description\":\"Source-grounded flashcards and approved review/export state\"}]"
+  tags: "[\"flashcards\",\"study\",\"spaced-repetition\"]"
   related-skills: "[\"concise-planning\",\"verification-before-completion\"]"
 ---
 
@@ -18,168 +18,32 @@ metadata:
 
 ## Description
 
-A local, file-based flashcard system with spaced-repetition scheduling. Create Q/A cards from statements, review due cards with adaptive intervals, generate quizzes from YouTube transcripts, and manage decks with JSON storage and CSV import/export. No external API keys required — the agent generates flashcard content and quiz questions directly, using a Python script for card management and scheduling.
-
-All card data lives in `data/cards.json` relative to the installed skill directory. The Python helper script handles atomic writes to prevent corruption.
+Build and maintain small study decks with clear questions, concise answers, source references and spaced retrieval. Prefer an existing authorized deck/flashcard app. This skill supplies a portable deck contract and review method; no bundled CLI or installed mutable card database is present.
 
 ## Prerequisites
 
-- Python 3.x available on the system
-- Run commands from the installed `memento-flashcards` skill directory so relative `scripts/` and `data/` paths resolve consistently on every agent host
-- For YouTube quiz generation: `youtube-transcript-api` package (`pip install youtube-transcript-api`)
-
-```bash
-# From the directory containing this SKILL.md
-cd "/path/to/installed/memento-flashcards"
-
-# Verify helper script is available
-python3 scripts/memento_cards.py stats
-
-# Install YouTube transcript dependency (optional, for quiz generation)
-pip install youtube-transcript-api
-```
+- Explicit study goal, selected source material, chosen deck/location and allowed write actions. Use only authorized notes and permitted transcripts; don't fetch a protected recording or invent missing content.
+- Local project-owned data store or existing approved study app, never the installed skill directory.
 
 ## Steps
 
-### Step 1: Creating Cards from Facts
-
-When the user mentions a fact or wants to remember something:
-
-**Activation tiers:**
-- **Explicit** — user mentions "flashcard", "remember this", "save this card" → create directly
-- **Implicit** — user sends a factual statement without mentioning flashcards → ask: "Want me to save this as a flashcard?"
-- **No intent** — coding tasks, questions, normal conversation → do NOT activate
-
-To create a card:
-
-```bash
-python3 scripts/memento_cards.py add \
-  --question "What year did World War 2 end?" \
-  --answer "1945" \
-  --collection "History"
-```
-
-Default collection is `"General"` if none is specified.
-
-### Step 2: Reviewing Due Cards
-
-Fetch all due cards:
-
-```bash
-# All due cards
-python3 scripts/memento_cards.py due
-
-# Filter by collection
-python3 scripts/memento_cards.py due --collection "History"
-```
-
-Review flow (free-text grading):
-1. Show only the question. Wait for the user to answer.
-2. Compare their answer to the expected answer and grade: **correct**, **partial**, or **incorrect**
-3. Tell the user the correct answer and how they did (keep it brief and plain-text):
-   - Correct: `"Correct. Answer: {answer}. Next review in 7 days."`
-   - Partial: `"Close. Answer: {answer}. {what they missed}. Next review in 3 days."`
-   - Incorrect: `"Not quite. Answer: {answer}. Next review tomorrow."`
-4. Rate the card:
-
-```bash
-python3 scripts/memento_cards.py rate \
-  --id CARD_ID --rating easy --user-answer "what the user said"
-```
-
-Rating intervals:
-- **hard** → +1 day, reset ease streak, stays learning
-- **good** → +3 days, reset ease streak, stays learning
-- **easy** → +7 days, +1 ease streak, if streak ≥ 3 → retired
-- **retire** → permanent, removed from reviews
-
-If no cards are due: `"No cards due for review right now. Check back later!"`
-
-### Step 3: Generating a YouTube Quiz
-
-When the user sends a YouTube URL and wants a quiz:
-
-1. Extract the video ID from the URL (e.g., `dQw4w9WgXcQ` from `https://www.youtube.com/watch?v=dQw4w9WgXcQ`)
-2. Fetch the transcript:
-
-```bash
-python3 scripts/youtube_quiz.py fetch VIDEO_ID
-```
-
-3. Generate 5 quiz questions from the first 15,000 characters of the transcript (the agent generates these — not an API call)
-4. Validate the output is valid JSON with exactly 5 items, each having `question` and `answer`
-5. Store quiz cards:
-
-```bash
-python3 scripts/memento_cards.py add-quiz \
-  --video-id "VIDEO_ID" \
-  --questions '[{"question":"...","answer":"..."},...]' \
-  --collection "Quiz - Episode Title"
-```
-
-The script deduplicates by `video_id` — if cards for that video exist, it skips creation.
-6. Present questions one-by-one using the same free-text grading flow from Step 2
-
-### Step 4: Exporting and Importing CSV
-
-**Export:**
-
-```bash
-python3 scripts/memento_cards.py export \
-  --output ~/flashcards.csv
-```
-
-Produces a 3-column CSV: `question,answer,collection` (no header row).
-
-**Import:**
-
-```bash
-python3 scripts/memento_cards.py import \
-  --file ~/flashcards.csv \
-  --collection "Imported"
-```
-
-Reads a CSV with columns: question, answer, and optionally collection (column 3). If the collection column is missing, uses the `--collection` argument.
-
-### Step 5: Checking Statistics
-
-```bash
-python3 scripts/memento_cards.py stats
-```
-
-Returns JSON with: `total`, `learning`, `retired`, `due_now`, and `collections` breakdown.
-
-### Step 6: Deleting Cards
-
-```bash
-# Delete a specific card
-python3 scripts/memento_cards.py delete --id CARD_ID
-
-# Delete an entire collection
-python3 scripts/memento_cards.py delete-collection --collection "History"
-```
+1. Read selected material; extract distinct concepts as questions requiring recall rather than recognition. Write one concept per card; concise correct answer, source locator and optional hint. Verify answer key against source.
+2. If saving is requested, load the exact authorized deck, preserve IDs and existing progress. Use explicit unique IDs and a simple portable CSV/JSON shape: id, collection, question, answer, source, due_at, last_reviewed_at, review_state. Do not mutate or overwrite a different deck.
+3. For study, show due cards in small batches; collect the learner's actual rating. Use the deck app's existing scheduling algorithm where available. Otherwise agree an explicit simple policy (e.g. new/incorrect sooner, successful recalls at progressively longer intervals), record review time and chosen interval. Never invent ratings or reset progress.
+4. For import/export, validate field shape, encoding, duplicate IDs and expected count; show a preview before any destructive replacement. Save to a new file or merge approved changes by stable ID.
+5. If a video lesson source is explicitly requested, use permitted supplied text or allowed caption access; questions require source evidence and learner review. No transcript access means report the limitation, not reconstruct.
 
 ## Pitfalls
 
-1. **Never edit `cards.json` directly** — Always use the `memento_cards.py` subcommands. The script handles atomic writes (write to temp file, then rename) to prevent corruption.
-2. **Skipping feedback during review** — The user MUST see the correct answer and a brief assessment before you move to the next card. Every answer gets visible feedback.
-3. **Transcript failures on YouTube** — Some videos have no English transcript or have transcripts disabled. Inform the user and suggest another video rather than failing silently.
-4. **Missing `youtube-transcript-api` dependency** — The quiz feature requires `pip install youtube-transcript-api`. If the script reports `missing_dependency`, tell the user to install it.
-5. **Video ID extraction** — Support both `youtube.com/watch?v=ID` and `youtu.be/ID` URL formats, otherwise quiz generation will fail on valid URLs.
-6. **Creating cards without confirmation** — Only create a card directly when the user explicitly mentions flashcards. For implicit factual statements, always ask first.
+- Never confuse a general “remember this” request with study-deck enrollment.
+- Avoid multi-fact cards, ambiguous answers, hidden answer hints and unsupported invented scheduling scores.
+- Do not store student identity or sensitive study records in public artifacts.
+- Deletion, replacing a deck, resetting history or syncing externally require explicit scope.
 
 ## Verification
 
-1. **Helper script works:**
-   ```bash
-   python3 scripts/memento_cards.py stats
-   ```
-2. **Card creation works:**
-   ```bash
-   python3 scripts/memento_cards.py add --question "Capital of France?" --answer "Paris" --collection "General"
-   ```
-3. **Due cards can be fetched:**
-   ```bash
-   python3 scripts/memento_cards.py due
-   ```
-4. **Review feedback includes correct answer** — After each card, the user sees the right answer and a brief assessment before the next question
+Use a disposable three-card fixture: two distinct cards and one duplicate. Verify duplicate handling, due-date filtering using an explicit test clock, review state changes only for rated card, CSV/JSON round trip and existing deck untouched. For actual app delivery verify persisted IDs/count and read back new state.
+
+## Cross-References
+
+`retrieval-practice-generator`, `spaced-practice-scheduler`, `quiz-generator`, `youtube-transcript`.

@@ -1,17 +1,17 @@
 ---
 name: "idea-refine"
-description: "Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an..."
+description: "Turn a rough idea into a clear, testable concept through focused questions, contrasting alternatives, assumptions, trade-offs and a concise one-page recommendation. Use before implementation or when direction is uncertain."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User has a vague idea and wants to refine it into a concrete concept\",\"User asks to ideate, stress-test assumptions, or converge on a direction\",\"User invokes \\\"refine this idea\\\" or similar trigger phrase\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"rough_idea\",\"description\":\"User idea, intended audience and known constraints\",\"required\":true}]"
+  outputs: "[{\"name\":\"concept_brief\",\"description\":\"Confirmed direction, assumptions, MVP and next checks\"}]"
   tags: "[\"ideation\",\"product\",\"brainstorming\",\"converge\"]"
-  related-skills: "[\"memento-flashcards\"]"
+  related-skills: "[\"interview-me\",\"spec-driven-development\",\"doubt-driven-development\"]"
   source: "addyosmani/agent-skills@main (MIT)"
   source-url: "https://github.com/addyosmani/agent-skills/tree/main/skills/idea-refine"
 ---
@@ -20,7 +20,7 @@ metadata:
 
 ## Description
 
-Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an...
+Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use for rough or uncertain ideas before implementation.
 
 Refines raw ideas into sharp, actionable concepts worth building through structured divergent and convergent thinking.
 
@@ -34,10 +34,7 @@ Refines raw ideas into sharp, actionable concepts worth building through structu
 
 This skill is primarily an interactive dialogue. Invoke it with an idea, and the agent will guide you through the process.
 
-```bash
-# Optional: Initialize the ideas directory
-bash skills/idea-refine/scripts/idea-refine.sh
-```
+Return the one-page concept inline or save it to a user-selected path when requested. No initialization script is needed.
 
 **Trigger Phrases:**
 - "Help me refine this idea"
@@ -194,6 +191,10 @@ After completing an ideation session:
 - [ ] The output is a concrete artifact (markdown one-pager), not just conversation
 - [ ] The user confirmed the final direction before any implementation work
 
+- [ ] A one-page artifact captures problem, direction, assumptions, MVP scope, and "not doing" list.
+- [ ] The user explicitly confirmed the chosen direction.
+- [ ] Hidden assumptions are named with validation strategies.
+
 ## Steps
 
 Follow the methodology and concrete checks laid out in the sections above.
@@ -204,13 +205,6 @@ Follow the methodology and concrete checks laid out in the sections above.
 - Skipping "who is this for."
 - Saving an artifact before the user confirms direction.
 
-## Verification
-
-- [ ] A one-page artifact captures problem, direction, assumptions, MVP scope, and "not doing" list.
-- [ ] The user explicitly confirmed the chosen direction.
-- [ ] Hidden assumptions are named with validation strategies.
-
 ## Cross-References
 
 See the related skills listed in the frontmatter.
-

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "broville-suite-audio-media",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included.",
   "author": {
     "name": "Broville",

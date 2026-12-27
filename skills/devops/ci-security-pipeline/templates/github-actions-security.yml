@@ -1,11 +1,15 @@
 name: Security Scan
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
     branches: [main]
   schedule:
     - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
 
 jobs:
   secrets:
@@ -20,15 +24,21 @@ jobs:
 
   sca:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
-      - uses: aquasecurity/trivy-action@18ad7f6ba50b5a33f0c992f7ef95bd4ccdd2449b  # 0.29.0
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: 'fs'
           scan-ref: '.'
           format: 'sarif'
           output: 'trivy-sca.sarif'
-      - uses: github/codeql-action/upload-sarif@6013510dec5114bb8e0e6366a79f7e2f62e5cd40  # v3.28.5
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+      - if: github.event_name != 'pull_request'
+        uses: github/codeql-action/upload-sarif@6013510dec5114bb8e0e6366a79f7e2f62e5cd40  # v3.28.5
         with:
           sarif_file: 'trivy-sca.sarif'
 
@@ -36,12 +46,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
-      - uses: returntocorp/semgrep-action@v1
-        with:
-          config: >-
-            p/security-audit
-            p/owasp-top-ten
-        # Pin Semgrep image via config if using docker; always use specific version tags
+      - name: Run reviewed local Semgrep
+        # Install an exact reviewed version through the project’s approved CI setup first.
+        run: |
+          command -v semgrep
+          test -f .semgrep.yml
+          semgrep scan --config .semgrep.yml --error --sarif --output semgrep.sarif
         continue-on-error: ${{ vars.SAST_ADVISORY == 'true' }}
 
   iac:
@@ -57,13 +67,17 @@ jobs:
         continue-on-error: ${{ vars.IAC_ADVISORY == 'true' }}
 
   dast:
-    if: github.ref == 'refs/heads/staging' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    environment: approved-security-staging
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
       - name: DAST scan against staging
         run: |
-          docker run --rm -v $(pwd):/zap/wrk/:rw zaproxy/zap-stable:2.16.0 zap-baseline.py -t ${{ vars.STAGING_URL }} -J dast-report.json
+          # Provision exact reviewed ZAP runtime in the approved isolated runner first.
+          test -n "$STAGING_URL"
+          command -v zap-baseline.py
+          zap-baseline.py -t "$STAGING_URL" -J dast-report.json
         env:
           STAGING_URL: ${{ vars.STAGING_URL }}
         continue-on-error: ${{ vars.DAST_ADVISORY == 'true' }}

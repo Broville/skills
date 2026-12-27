@@ -1,15 +1,15 @@
 ---
 name: "code-simplification"
-description: "Simplifies code for clarity. Use when refactoring code for clarity without changing behavior. Use when code works..."
+description: "Simplify working code without changing observable behavior. Use for bounded readability refactors with baseline tests, project conventions, incremental edits and regression evidence."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to refactor or simplify code without changing behavior\",\"Code review flags readability or complexity issues\",\"User mentions technical debt, deep nesting, or long functions\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"refactor_scope\",\"description\":\"Working implementation and observable behavior to preserve\",\"required\":true}]"
+  outputs: "[{\"name\":\"refactor_result\",\"description\":\"Smaller readable change and regression evidence\"}]"
   tags: "[\"refactoring\",\"readability\",\"complexity\",\"code-quality\"]"
   related-skills: "[\"code-review-checklist\",\"verification-before-completion\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -347,6 +347,10 @@ After completing a simplification pass:
 - [ ] No dead code was left behind (unused imports, unreachable branches)
 - [ ] A teammate or review agent would approve the change as a net improvement
 
+- [ ] All existing tests pass without modification.
+- [ ] Linter and build are clean.
+- [ ] The diff contains only simplification changes within scope.
+
 ## Steps
 
 Follow the methodology and concrete checks laid out in the sections above.
@@ -357,13 +361,6 @@ Follow the methodology and concrete checks laid out in the sections above.
 - Refactoring outside the current task scope.
 - Optimizing for fewer lines instead of clearer intent.
 
-## Verification
-
-- [ ] All existing tests pass without modification.
-- [ ] Linter and build are clean.
-- [ ] The diff contains only simplification changes within scope.
-
 ## Cross-References
 
 See the related skills listed in the frontmatter.
-

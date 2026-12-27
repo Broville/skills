@@ -1,15 +1,15 @@
 ---
 name: "owasp-security"
-description: "Implement secure coding practices following OWASP Top 10. Use when preventing security vulnerabilities, implementing..."
+description: "Audit and implement secure web application patterns using the OWASP Top 10 categories and project-specific attack surfaces. Use to identify verified risks and prioritize scoped remediation, not unauthorized testing."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks about OWASP Top 10, secure coding, or vulnerability prevention\",\"Code review focuses on authentication, authorization, injection, XSS, or SSRF\",\"User is preparing a security review or hardening checklist\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"security_scope\",\"description\":\"Authorized application, trust boundaries and target change/review\",\"required\":true}]"
+  outputs: "[{\"name\":\"security_findings\",\"description\":\"Source-grounded risks and scoped verification/remediation\"}]"
   tags: "[\"security\",\"owasp\",\"vulnerabilities\",\"secure-coding\"]"
   related-skills: "[\"security-best-practices\",\"security-threat-model\",\"api-security-best-practices\"]"
   source: "hoodini/ai-agents-skills@master (MIT)"
@@ -24,22 +24,26 @@ Implement secure coding practices following OWASP Top 10. Use when preventing se
 
 Prevent common security vulnerabilities in web applications.
 
-## OWASP Top 10 (2021)
+## OWASP Top 10:2025
 
-| # | Vulnerability | Prevention |
-|---|---------------|------------|
-| A01 | Broken Access Control | Proper authorization checks |
-| A02 | Cryptographic Failures | Strong encryption, secure storage |
-| A03 | Injection | Input validation, parameterized queries |
-| A04 | Insecure Design | Threat modeling, secure patterns |
-| A05 | Security Misconfiguration | Hardened configs, no defaults |
-| A06 | Vulnerable Components | Dependency scanning, updates |
-| A07 | Auth Failures | MFA, secure session management |
-| A08 | Data Integrity Failures | Input validation, signed updates |
-| A09 | Logging Failures | Comprehensive audit logs |
-| A10 | SSRF | URL validation, allowlists |
+Use the [official 2025 index](https://top10.owasp.org/2025/) for category labels; the following practical topic sections are not a complete conformance checklist.
 
-## A01: Broken Access Control
+| Category | Review focus |
+|---|---|
+| A01 Broken Access Control | Server-side object/tenant authorization |
+| A02 Security Misconfiguration | Secure deployment defaults |
+| A03 Software Supply Chain Failures | Reviewed dependencies, reproducible build and provenance |
+| A04 Cryptographic Failures | Correct algorithms, key management, transport |
+| A05 Injection | Parameterization and contextual output encoding |
+| A06 Insecure Design | Threat models, misuse cases, business invariants |
+| A07 Authentication Failures | Session, MFA, recovery, credential hygiene |
+| A08 Software or Data Integrity Failures | Verify update integrity and trusted data boundaries |
+| A09 Security Logging and Alerting Failures | Redacted events, actionable detection and response |
+| A10 Mishandling of Exceptional Conditions | Fail closed, rollback/atomic operations, safe error paths |
+
+XSS and SSRF remain important attack patterns; do not confuse earlier edition numbering with the current categories. For exceptional conditions test timeout, malformed input, exhausted resource, partial transaction, and unexpected dependency failure; preserve authorization, suppress sensitive exception detail and verify recovery. Only conduct active security tests on explicitly authorized fixtures.
+
+## Broken Access Control
 
 ### Prevention Patterns
 ```typescript
@@ -96,7 +100,7 @@ app.get('/api/invoices/:id', authenticate, async (req, res) => {
 });
 ```
 
-## A02: Cryptographic Failures
+## Cryptographic Failures
 
 ### Password Hashing
 ```typescript
@@ -168,7 +172,7 @@ app.use(helmet.contentSecurityPolicy({
 }));
 ```
 
-## A03: Injection
+## Injection
 
 ### SQL Injection Prevention
 ```typescript
@@ -226,7 +230,7 @@ if (!allowedFormats.includes(format)) {
 }
 ```
 
-## A04: Insecure Design
+## Insecure Design
 
 ### Rate Limiting
 ```typescript
@@ -280,7 +284,7 @@ app.post('/api/users', async (req, res) => {
 });
 ```
 
-## A05: Security Misconfiguration
+## Security Misconfiguration
 
 ### Environment Configuration
 ```typescript
@@ -312,20 +316,14 @@ app.use(session({
 }));
 ```
 
-## A06: Vulnerable Components
+## Vulnerable Components
 
 ### Dependency Scanning
 ```bash
-# Check for vulnerabilities
-npm audit
-npm audit fix
-
-# Use Snyk for deeper scanning
-npx snyk test
-npx snyk monitor
-
-# Keep dependencies updated
-npx npm-check-updates -u
+# Use the reviewed installed scanner and approved package registry.
+# Example for an authorized npm project (may contact its configured registry):
+npm audit --json
+# Review findings and lockfile; do not auto-upgrade or upload SBOM/results.
 ```
 
 ```json
@@ -341,7 +339,7 @@ npx npm-check-updates -u
 }
 ```
 
-## A07: Authentication Failures
+## Authentication Failures
 
 ### Secure Session Management
 ```typescript
@@ -404,7 +402,7 @@ function verifyMFA(token: string, secret: string): boolean {
 }
 ```
 
-## A08: XSS Prevention
+## XSS Prevention
 
 ```typescript
 // ✅ React auto-escapes by default
@@ -432,11 +430,11 @@ app.use(helmet.contentSecurityPolicy({
 }));
 ```
 
-## A09: Logging & Monitoring
+## Logging & Monitoring
 
 Record authentication failures, access denials, privilege changes, validation failures, and suspicious activity as structured events. Exclude secrets and sensitive request bodies, protect logs from tampering, and connect actionable events to monitored alerts. Load [the A09/A10 implementation reference](references/a09-a10-patterns.md) when concrete TypeScript patterns are needed.
 
-## A10: SSRF Prevention
+## SSRF Prevention
 
 Prefer a strict destination allowlist and a dedicated outbound client. Resolve and validate every destination, reject loopback/private/link-local ranges for both IP families, restrict schemes and ports, disable unsafe redirects, and enforce egress controls. Revalidate each redirect and defend against DNS rebinding; string checks alone are insufficient. Load [the A09/A10 implementation reference](references/a09-a10-patterns.md) for an implementation starting point.
 
@@ -475,7 +473,7 @@ Prefer a strict destination allowlist and a dedicated outbound client. Resolve a
 ```
 
 ## Cross-References
-- **OWASP Top 10**: https://owasp.org/Top10/
+- **OWASP Top 10:2025**: https://top10.owasp.org/2025/
 - **OWASP Cheat Sheets**: https://cheatsheetseries.owasp.org/
 - **Node.js Security**: https://nodejs.org/en/docs/guides/security/
 - **Snyk**: https://snyk.io/

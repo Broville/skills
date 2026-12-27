@@ -5,13 +5,13 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["Building or reviewing a web app for phones or a PWA","A mobile interaction works on desktop but feels wrong on real hardware"]'
-  inputs: '[]'
-  outputs: '[]'
+  inputs: "[{\"name\":\"native_ui_target\",\"description\":\"Chosen platform, interface and existing framework\",\"required\":true}]"
+  outputs: "[{\"name\":\"native_ui_result\",\"description\":\"Platform-consistent interface and verified native behavior\"}]"
   tags: '["mobile","web","touch","pwa"]'
-  related-skills: '[]'
+  related-skills: "[\"mobile-responsiveness\",\"native-desktop-accessibility\",\"ux-first-design\"]"
   source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
   source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/mobile-native"
 ---

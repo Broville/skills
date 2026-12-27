@@ -10,7 +10,7 @@ This file provides instructions for autonomous agents working on this repository
 
 ## What This Repo Is
 
-This is a **skill definition repository** — a library of modular, documented skill definitions that agents can discover, pull, and install. It is NOT executable code; it's a specification and documentation layer.
+This is a **skill definition repository** — a library of modular, documented skill definitions that agents can discover, pull, and install. It is primarily a specification and documentation layer; bundled scripts and templates can execute when intentionally invoked and must be reviewed before use.
 
 ## Pipeline
 
@@ -81,4 +81,4 @@ skills/category/skill-name/
 
 ## Reports
 
-All briefs, reports, and status updates are published to **pages.eaglepass.io** using the Liquid Glass design system (dark mode, self-contained HTML).
+Keep reports in the authorized project or private delivery channel. Publish externally only when explicitly requested, after audience and data-scope checks.

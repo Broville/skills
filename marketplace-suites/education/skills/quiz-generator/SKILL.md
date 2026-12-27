@@ -5,13 +5,13 @@ license: MIT
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from SkillMedev
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Create quizzes with a stated cognitive-level distribution, misconception-based distractors and reasoned answer keys. Use when an educator asks to draft or revise a quiz or assessment."]'
   inputs: '[{"name": "assessment-context", "description": "Learning objectives, taught content, topic, grade and intended item count.", "required": true}]'
   outputs: '[{"name": "quiz", "description": "Items with cognitive-level distribution and point values."}, {"name": "answer-key", "description": "Correct answers, rationales and misconception explanations."}]'
   tags: '["homeschool", "education"]'
-  related-skills: '[]'
+  related-skills: "[\"retrieval-practice-generator\",\"k12-check-for-understanding\"]"
   source: SkillMedev/educators-toolkit@82b4a73c6b4347cc1ce71dc6a6a050a9a6c37504
   source-url: https://github.com/SkillMedev/educators-toolkit/blob/82b4a73c6b4347cc1ce71dc6a6a050a9a6c37504/skills/quiz-generator/SKILL.md
 ---

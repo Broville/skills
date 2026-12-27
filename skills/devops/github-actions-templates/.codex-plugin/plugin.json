@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-github-actions-templates",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Production-ready GitHub Actions workflow patterns for CI/CD — testing, Docker, K8s deploy, security scanning, and reusable workflows",
   "author": {
     "name": "Broville",

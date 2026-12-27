@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-mobile-native",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Make a web app feel native on phones through correct viewport, touch, safe-area, scroll, input, and browser-platform behavior.",
   "author": {
     "name": "Broville",

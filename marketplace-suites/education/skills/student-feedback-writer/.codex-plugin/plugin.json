@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-student-feedback-writer",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Write specific evidence-based feedback using Glow-Grow-Go. Use when an educator provides student work and requests comments, revision guidance or progress-report narratives.",
   "author": {
     "name": "Broville",

@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-osint-investigation",
-  "version": "2.0.0",
-  "description": "Public-records OSINT investigation framework — SEC EDGAR, USAspending, Senate lobbying, OFAC sanctions, ICIJ offshore leaks, NYC ACRIS property, OpenCorporates, CourtListener, Wayback Machine, GDELT news — entity resolution, cross-link analysis, timing correlation, evidence chains",
+  "version": "2.0.1",
+  "description": "Conduct bounded public-records corporate and institutional due diligence with primary sources, entity resolution, confidence tiers, and traceable evidence. Use for public filings, contracts, sanctions, and organization relationships; avoid unsupported allegations and personal targeting.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Osint Investigation",
     "shortDescription": "Research · single skill",
-    "longDescription": "Research: install only osint-investigation. Public-records OSINT investigation framework — SEC EDGAR, USAspending, Senate lobbying, OFAC sanctions, ICIJ offshore leaks, NYC ACRIS property, OpenCorporates, CourtListener, Wayback Machine, GDELT news — entity resolution, cross-link analysis, timing correlation, evidence chains Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Research: install only osint-investigation. Conduct bounded public-records corporate and institutional due diligence with primary sources, entity resolution, confidence tiers, and traceable evidence. Use for public filings, contracts, sanctions, and organization relationships; avoid unsupported allegations and personal targeting. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Research",
     "capabilities": []

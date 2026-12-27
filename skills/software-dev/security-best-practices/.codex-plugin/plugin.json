@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-security-best-practices",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Security best-practice reviews, vulnerability detection, and secure-by-default code with hardening defaults",
   "author": {
     "name": "Broville",

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-pick-ui-library",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Choose a curated frontend library for a UI task after checking the existing project stack. Use when selecting or wiring a UI dependency.",
   "author": {
     "name": "Broville",

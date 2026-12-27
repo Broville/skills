@@ -64,6 +64,32 @@ def main() -> int:
         run("--target", str(explicit), "--skill", "playwright", "--force")
         assert (explicit / "playwright" / "SKILL.md").is_file()
 
+        # A force request is not permission to delete an unrelated directory.
+        unrelated = temp_root / "unrelated"
+        unrelated.mkdir()
+        target = unrelated / "playwright"
+        target.mkdir()
+        keep = target / "personal.txt"
+        keep.write_text("keep", encoding="utf-8")
+        run("--target", str(unrelated), "--skill", "playwright", "--force", expected=1)
+        assert keep.read_text(encoding="utf-8") == "keep"
+        run("--target", str(REPO_ROOT / "skills"), "--skill", "playwright", "--dry-run", expected=1)
+        # Source and destination symlinks are refused without dereferencing content.
+        source_root = temp_root / "source"
+        candidate = source_root / "software-dev" / "safe-test"
+        candidate.mkdir(parents=True)
+        (candidate / "SKILL.md").write_text("# Test", encoding="utf-8")
+        outside = temp_root / "outside.txt"
+        outside.write_text("do not copy", encoding="utf-8")
+        try:
+            (candidate / "linked.txt").symlink_to(outside)
+        except OSError:
+            pass  # Windows environments may not permit symlink creation.
+        else:
+            dest = temp_root / "source-test"
+            run("--source-root", str(source_root), "--target", str(dest), "--dry-run", expected=1)
+            assert not dest.exists()
+
         dry_run = temp_root / "dry-run"
         run("--target", str(dry_run), "--skill", "playwright", "--dry-run")
         assert not dry_run.exists()

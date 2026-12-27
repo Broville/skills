@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-ci-security-pipeline",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Design and emit CI/CD security pipeline stages (pre-commit, PR, deploy gates) chaining SAST, SCA, secret, IaC, and DAST.",
   "author": {
     "name": "Broville",

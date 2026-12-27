@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to scan for leaked secrets, API keys, or credentials\",\"User mentions gitleaks, trufflehog, secret scanning, or credential detection\",\"CI pipeline needs pre-commit or pre-push secret detection\",\"User wants to audit git history for accidentally committed secrets\"]"
   inputs: "[{\"name\":\"scan_path\",\"description\":\"Path to the repository root to scan\",\"required\":true},{\"name\":\"scan_depth\",\"description\":\"full-history (default) or diff-only (against main)\",\"required\":false},{\"name\":\"custom_rules\",\"description\":\"Path to a custom Gitleaks/Trufflehog rules file\",\"required\":false},{\"name\":\"output_format\",\"description\":\"Report format (sarif, json, markdown)\",\"required\":false}]"
@@ -31,19 +31,19 @@ Detect hardcoded secrets, API keys, tokens, and credentials in source code and g
 1. Choose the primary tool: **Gitleaks**. Use Trufflehog as a secondary verifier for high-confidence findings if needed.
 2. Run a baseline scan against the working tree:
    ```bash
-   gitleaks detect --source <scan_path> --report-format sarif --report-path secrets.sarif --no-git
+   gitleaks dir --redact=100 --report-format sarif --report-path <private-output>/secrets.sarif <scan_path>
    ```
 3. If `scan_depth=full-history`, also scan full git history:
    ```bash
-   gitleaks detect --source <scan_path> --report-format sarif --report-path secrets-history.sarif
+   gitleaks git --redact=100 --report-format sarif --report-path <private-output>/secrets-history.sarif <scan_path>
    ```
 4. If `custom_rules` is provided, pass it to the tool:
    ```bash
-   gitleaks detect --source <scan_path> --config <custom_rules> --report-format sarif --report-path secrets.sarif
+   gitleaks dir --redact=100 --config <reviewed-custom_rules> --report-format sarif --report-path <private-output>/secrets.sarif <scan_path>
    ```
-5. Triage findings: categorize each as **true positive / false positive / test fixture**. Document false positives in `.gitleaksignore` or with a `gitleaks:allow` directive and a reason.
+5. Triage findings: categorize each as **true positive / false positive / test fixture**. Document false positives in the private triage. Changing ignore rules or scan exceptions requires explicit validated scope and a specific reason; never silence broad findings.
 6. For every true positive, emit a "rotate now" recommendation block with secret type, file/commit, and rotation steps.
-7. If a pre-commit hook is requested, write `.pre-commit-config.yaml` with the `gitleaks` hook pinned to a specific version.
+7. If a pre-commit hook is explicitly requested and authorized, write `.pre-commit-config.yaml` with the `gitleaks` hook pinned to a specific version.
 8. Normalize findings to SARIF 2.1.0 if the tool-native output is JSON, preserving `ruleId`, file, line, and a redacted sample in `properties`.
 
 ## Pitfalls
@@ -61,7 +61,7 @@ Detect hardcoded secrets, API keys, tokens, and credentials in source code and g
    python -c "import json; d=json.load(open('secrets.sarif')); print(len(d['runs'][0]['results']))"
    ```
 2. Every true-positive finding lists a rotation recommendation; no finding is left without remediation text.
-3. On a clean repository, `gitleaks detect` exits 0 and reports zero findings.
+3. On a clean synthetic repository, the applicable gitleaks command exits 0 and reports zero findings.
 4. The generated pre-commit hook installs and runs:
    ```bash
    pre-commit run gitleaks --all-files
@@ -72,3 +72,6 @@ Detect hardcoded secrets, API keys, tokens, and credentials in source code and g
 
 - Used by `ci-security-pipeline` as the pre-commit and PR-stage scanner.
 - Complements `sast-scan` and `sca-scan` in a layered security pipeline.
+
+
+Verify installed version and current [Gitleaks CLI](https://github.com/gitleaks/gitleaks), review redaction of outputs on a synthetic fixture before scanning real material, keep reports private, and never upload, echo, or rotate real secrets without authorization.

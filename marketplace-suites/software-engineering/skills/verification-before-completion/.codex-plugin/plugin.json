@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-verification-before-completion",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Mandatory verify-before-claiming-done gate — run verification commands and confirm output before making any success claims",
   "author": {
     "name": "Broville",

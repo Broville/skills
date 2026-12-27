@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "triursa"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[]"
   triggers: "[\"User asks to build or update UI/UX with Kaleb One theme\",\"User mentions \\\"kaleb\\\", \\\"kaleb.one\\\", \\\"theme-kaleb-one\\\", \\\"obsidian palette\\\", or \\\"M3 design tokens\\\"\",\"User wants Material Design 3 theming with CSS custom properties\",\"User requests dark-mode-first design with pre-built component styles\",\"User asks for a Tailwind CSS preset with M3 tokens\"]"
   inputs: "[{\"name\":\"palette\",\"description\":\"Which palette to use: obsidian (default), midnight-ocean, volcanic, or frost\",\"required\":false},{\"name\":\"framework\",\"description\":\"Target framework: vanilla-html, tailwind, or npm\",\"required\":false}]"
@@ -43,22 +43,20 @@ Kaleb One is a design token system and component library implementing Material D
 
 **Default:** Always use **Obsidian** unless the project explicitly calls for a different palette. Never mix palettes on a single page.
 
-### 2. Load the theme and fonts (CDN — recommended for static pages)
+### 2. Load approved local theme and fonts
 
 ```html
 <!-- Fonts (required) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Use an approved local font stylesheet if needed; system fonts are a valid fallback. -->
 
 <!-- All palettes (switchable at runtime via data-theme) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/triursa/theme-kaleb-one@main/dist/theme-all.css">
+<link rel="stylesheet" href="./vendor/kaleb-one/theme-all.css">
 
 <!-- OR a single palette (smaller file, applies to :root) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/triursa/theme-kaleb-one@main/dist/theme-obsidian.css">
+<link rel="stylesheet" href="./vendor/kaleb-one/theme-obsidian.css">
 
 <!-- M3 component styles (optional but recommended) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/triursa/theme-kaleb-one@main/dist/components.css">
+<link rel="stylesheet" href="./vendor/kaleb-one/components.css">
 ```
 
 ### 3. Activate the palette
@@ -99,7 +97,7 @@ border-radius: 12px;
 ### 6. Use npm (for build-tool projects)
 
 ```bash
-npm install @kaleb-one/theme
+npm install --save-exact @kaleb-one/theme@<reviewed-version>
 ```
 
 ```js
@@ -150,5 +148,7 @@ For Tailwind v4, import tokens as CSS and use arbitrary values: `bg-[var(--md-sy
 
 - **Theme source repo:** [triursa/theme-kaleb-one](https://github.com/triursa/theme-kaleb-one)
 - **NPM package:** `@kaleb-one/theme`
-- **CDN:** `jsdelivr.net/gh/triursa/theme-kaleb-one@main/dist/`
+- **CDN:** `reviewed exact release copied into project-local vendor/kaleb-one/`
 - **Showcase:** [theme.kaleb.one](https://theme.kaleb.one)
+
+Default to the existing project design and local pinned theme/font assets; do not load remote CDN or Google Fonts by default. External font loading is opt-in only after verifying licensing, privacy, current approved version and authorization. Do not install dependencies before approval or present a missing local vendor directory as shipped.

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-postgresql",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "PostgreSQL schema design — data types, constraints, indexing, partitioning, JSONB, generated columns, extensions, and safe schema evolution",
   "author": {
     "name": "Broville",

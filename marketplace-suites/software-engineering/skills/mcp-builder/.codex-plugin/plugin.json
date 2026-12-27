@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-mcp-builder",
-  "version": "2.0.0",
-  "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external...",
+  "version": "2.0.1",
+  "description": "Design, implement and evaluate Model Context Protocol servers with precise tool contracts, least-privilege access, explicit side effects and safe error handling. Use when exposing an existing service through MCP, not simply invoking its tools.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Mcp Builder",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only mcp-builder. Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only mcp-builder. Design, implement and evaluate Model Context Protocol servers with precise tool contracts, least-privilege access, explicit side effects and safe error handling. Use when exposing an existing service through MCP, not simply invoking its tools. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

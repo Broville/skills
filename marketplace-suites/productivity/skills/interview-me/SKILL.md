@@ -1,15 +1,15 @@
 ---
 name: "interview-me"
-description: "Extracts what the user actually wants instead of what they think they should want. Achieves this through..."
+description: "Run a structured, adaptive one-question-at-a-time interview to uncover goals, constraints and decision criteria before drafting or planning. Use when the user explicitly wants a guided discussion or important requirements are missing."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks is underspecified (\\\"build me X\\\" without who/why/success)\",\"User explicitly invokes \\\"interview me\\\", \\\"grill me\\\", or \\\"are we sure?\\\"\",\"The agent notices itself filling in ambiguous requirements before planning\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"discussion_goal\",\"description\":\"Topic, decision or missing requirements to explore\",\"required\":true}]"
+  outputs: "[{\"name\":\"decision_summary\",\"description\":\"Agreed findings and remaining open questions\"}]"
   tags: "[\"requirements\",\"discovery\",\"user-intent\",\"clarification\"]"
   related-skills: "[\"concise-planning\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -241,6 +241,10 @@ After applying interview-me:
 - [ ] At the stop point, the agent could predict reactions to the next three questions it would ask
 - [ ] Any handoff to a downstream skill (`idea-refine`, `spec-driven-development`) was framed in terms of the confirmed intent, not the original underspecified ask
 
+- [ ] An explicit hypothesis with confidence was stated in the first turn.
+- [ ] Questions were asked one at a time with a guess attached.
+- [ ] The user confirmed the restate with an explicit yes before proceeding.
+
 ## Steps
 
 Follow the methodology and concrete checks laid out in the sections above.
@@ -251,13 +255,6 @@ Follow the methodology and concrete checks laid out in the sections above.
 - Accepting "whatever you think" as confirmation.
 - Proceeding to implementation before the user explicitly says yes.
 
-## Verification
-
-- [ ] An explicit hypothesis with confidence was stated in the first turn.
-- [ ] Questions were asked one at a time with a guess attached.
-- [ ] The user confirmed the restate with an explicit yes before proceeding.
-
 ## Cross-References
 
 See the related skills listed in the frontmatter.
-

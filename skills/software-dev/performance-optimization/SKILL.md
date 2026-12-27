@@ -1,15 +1,15 @@
 ---
 name: "performance-optimization"
-description: "Optimizes application performance across frontend, backend, queries, and databases. Use when performance..."
+description: "Measure and improve application performance across frontend, backend and data layers. Use when slow, resource-heavy or unreliable behavior has a representative baseline; keep changes only when correctness and measured impact support them."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User reports slow behavior or Core Web Vitals issues\",\"User asks to optimize performance or reduce bundle size\",\"Profiling or monitoring reveals a bottleneck\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"performance_scope\",\"description\":\"Representative workload, baseline symptoms and correctness budget\",\"required\":true}]"
+  outputs: "[{\"name\":\"benchmark_receipt\",\"description\":\"Repeatable baseline/candidate comparison and selected change\"}]"
   tags: "[\"performance\",\"profiling\",\"web-vitals\",\"optimization\"]"
   related-skills: "[\"verification-before-completion\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -358,14 +358,14 @@ Lighthouse Performance score: ≥ 90
 **Enforce in CI:**
 ```bash
 # Bundle size check
-npx bundlesize --config bundlesize.config.json
+<approved-local-bundlesize> --config bundlesize.config.json
 
 # Lighthouse CI
-npx lhci autorun
+<approved-local-lhci> autorun
 ```
 
 ## Cross-References
-For detailed performance checklists, optimization commands, and anti-pattern reference, see `references/performance-checklist.md`.
+For detailed performance checklists, optimization commands, and anti-pattern reference, see the relevant section of this skill plus `react-best-practices` or project-specific benchmarks.
 
 
 ## Common Rationalizations
@@ -411,6 +411,10 @@ After any performance-related change:
 - [ ] Performance budget passes in CI (if configured)
 - [ ] Existing tests still pass (optimization didn't break behavior)
 
+- [ ] Baseline and re-measurement numbers exist for the changed area.
+- [ ] Core Web Vitals or target SLA is met.
+- [ ] Tests still pass and no behavior was sacrificed for speed.
+
 ## Steps
 
 Follow the methodology and concrete checks laid out in the sections above.
@@ -421,13 +425,6 @@ Follow the methodology and concrete checks laid out in the sections above.
 - Keeping a neutral change because it was already written.
 - Bundling several optimizations into one un-attributable measurement.
 
-## Verification
-
-- [ ] Baseline and re-measurement numbers exist for the changed area.
-- [ ] Core Web Vitals or target SLA is met.
-- [ ] Tests still pass and no behavior was sacrificed for speed.
-
 ## Cross-References
 
 See the related skills listed in the frontmatter.
-

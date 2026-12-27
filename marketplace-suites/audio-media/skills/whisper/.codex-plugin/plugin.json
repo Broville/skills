@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-whisper",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Local speech-to-text transcription using Whisper models — supports 99 languages, translation to English, CLI and Python API, GPU acceleration, and faster-whisper alternative",
   "author": {
     "name": "Broville",

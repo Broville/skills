@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-api-and-interface-design",
-  "version": "2.0.0",
-  "description": "Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when...",
+  "version": "2.0.1",
+  "description": "Design stable API contracts and module boundaries, including request validation, error semantics, versioning, pagination and backward-compatible changes. Use for public and internal interfaces, not security auditing alone.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Api And Interface Design",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only api-and-interface-design. Guides stable API and interface design. Use when designing APIs, module boundaries, or any public interface. Use when... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only api-and-interface-design. Design stable API contracts and module boundaries, including request validation, error semantics, versioning, pagination and backward-compatible changes. Use for public and internal interfaces, not security auditing alone. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

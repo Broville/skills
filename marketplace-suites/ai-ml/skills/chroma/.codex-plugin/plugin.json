@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-chroma",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Self-hosted open-source embedding database for semantic search, RAG, and document retrieval — store embeddings and metadata, perform vector and full-text search, filter by metadata",
   "author": {
     "name": "Broville",

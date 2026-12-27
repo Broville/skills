@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-planning-and-task-breakdown",
-  "version": "2.0.0",
-  "description": "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into...",
+  "version": "2.0.1",
+  "description": "Turn agreed requirements into ordered, independently verifiable tasks and checkpoints with dependencies and scope. Use for multi-step implementation planning, not a trivial fix or already actionable task list.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Planning And Task Breakdown",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only planning-and-task-breakdown. Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only planning-and-task-breakdown. Turn agreed requirements into ordered, independently verifiable tasks and checkpoints with dependencies and scope. Use for multi-step implementation planning, not a trivial fix or already actionable task list. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

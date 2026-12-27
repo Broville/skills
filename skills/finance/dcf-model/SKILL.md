@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to value a company using DCF (discounted cash flow) analysis\",\"User wants intrinsic-value equity analysis with sensitivity tables\",\"User needs WACC calculation, terminal value, or equity value bridge\",\"User requests scenario analysis (Bear/Base/Bull) for a company valuation\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"valuation_inputs\",\"description\":\"Company, historical data, assumptions and scenario/risk inputs\",\"required\":true}]"
+  outputs: "[{\"name\":\"valuation_model\",\"description\":\"Formula-based workbook with sensitivity and source limitations\"}]"
+  tags: "[\"finance\",\"valuation\",\"cash-flow\"]"
   related-skills: "[\"3-statement-model\",\"stocks\"]"
 ---
 
@@ -22,7 +22,7 @@ Creates institutional-quality DCF valuation models for equity analysis following
 
 ## Prerequisites
 
-- Python 3.8+ with `openpyxl` installed (`pip install openpyxl`)
+- Python 3.8+ with `openpyxl` installed (use the reviewed installed version or obtain permission for isolated dependency setup)
 - The `excel-author` skill's recalc script for delivery validation
 - Source data: company financials from SEC filings, company IR pages, or user-provided data
 - Market data: current share price, diluted shares outstanding, beta, risk-free rate
@@ -150,7 +150,7 @@ Each table uses ODD dimensions (5×5) so the center cell is the base case. Cente
 
 ### 11. Final validation
 
-1. Run `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx 30`
+1. Run the approved installed spreadsheet calculation engine on a disposable copy (e.g., LibreOffice Calc when appropriate); openpyxl alone does not recalculate formulas
 2. Fix ALL errors until status is `success`
 3. Zero formula errors required
 
@@ -196,7 +196,7 @@ Every blue input must have a comment before moving to the next section.
 1. **Center cell of sensitivity tables equals model's implied share price** — The base case cell in each table must match the valuation summary's share price exactly
 2. **Balance sheet balances** — Assets = Liabilities + Equity for every period
 3. **Cash ties out** — CF ending cash = BS cash for every period
-4. **Recalc passes** — Run `python /path/to/excel-author/scripts/recalc.py ./out/model.xlsx 30` with zero errors
+4. **Recalc passes** — Run the approved installed spreadsheet calculation engine on a disposable copy (e.g., LibreOffice Calc when appropriate); openpyxl alone does not recalculate formulas with zero errors
 5. **Scenario hierarchy holds** — Upside > Base > Downside for NI, EBITDA, FCF, and margins
 
 ## Cross-References
@@ -204,3 +204,5 @@ Every blue input must have a comment before moving to the next section.
 - **excel-author** — Cell coloring, named ranges, sensitivity table conventions, and recalc script
 - **3-statement-model** — Financial modeling foundation that DCF builds on
 - **stocks** — Source market data for share prices, beta, and shares outstanding
+
+Record source date, assumptions, missing data and calculation engine. Verify workbook formulas and actual calculated values; if recalculation is unavailable, label the artifact formula-only and do not claim formula errors were checked. Financial estimates are not personalized investment instructions.

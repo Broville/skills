@@ -1,15 +1,15 @@
 ---
 name: "mermaid-diagrams"
-description: "Create diagrams and visualizations using Mermaid syntax. Use when generating flowcharts, sequence diagrams, class..."
+description: "Author valid Mermaid source for flowcharts, sequence, class, entity-relationship, state, Gantt and other supported diagrams. Use when a structured diagram communicates relationships more clearly than prose."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to create a diagram, flowchart, sequence diagram, or ER diagram\",\"User mentions Mermaid syntax or visual documentation\",\"User needs a diagram to explain architecture or a workflow\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"diagram_brief\",\"description\":\"Entities, relationships, audience and target renderer\",\"required\":true}]"
+  outputs: "[{\"name\":\"diagram_source\",\"description\":\"Valid diagram plus actual rendering evidence when available\"}]"
   tags: "[\"diagrams\",\"mermaid\",\"documentation\",\"visualization\"]"
   related-skills: "[\"verification-before-completion\"]"
   source: "hoodini/ai-agents-skills@master (MIT)"
@@ -407,4 +407,3 @@ Follow the methodology and concrete checks laid out in the sections above.
 ## Cross-References
 
 See the related skills listed in the frontmatter.
-

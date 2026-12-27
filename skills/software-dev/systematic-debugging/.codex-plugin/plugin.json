@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-systematic-debugging",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "5-phase debugging methodology — understand, isolate, fix, verify, recover — root cause first, then prevent regression",
   "author": {
     "name": "Broville",

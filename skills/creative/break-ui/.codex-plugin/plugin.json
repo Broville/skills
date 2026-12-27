@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-break-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Stress-test a UI with realistic worst-case data and report layout, content, accessibility, and performance failures before proposing fixes.",
   "author": {
     "name": "Broville",

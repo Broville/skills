@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-test-driven-development",
-  "version": "2.0.0",
-  "description": "Drives development with tests. Use when implementing any logic, fixing any bug, or changing any behavior. Use when yo...",
+  "version": "2.0.1",
+  "description": "Use failing-first regression tests and focused implementation to verify logic and observable behavior. Apply to feature behavior, bugs and refactors; choose realistic fixtures and avoid unneeded test repetitions.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Test Driven Development",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only test-driven-development. Drives development with tests. Use when implementing any logic, fixing any bug, or changing any behavior. Use when yo... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only test-driven-development. Use failing-first regression tests and focused implementation to verify logic and observable behavior. Apply to feature behavior, bugs and refactors; choose realistic fixtures and avoid unneeded test repetitions. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

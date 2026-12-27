@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to create, generate, or produce a PDF document\",\"User asks to read, extract text, or extract data from a PDF\",\"User asks to review, verify, or visually inspect a PDF\",\"User asks to render PDF pages to images for layout checking\",\"Rendering or layout quality of a document matters\"]"
   inputs: "[{\"name\":\"pdf_path\",\"description\":\"Path to an existing PDF file (for extraction or rendering)\",\"required\":false},{\"name\":\"output_dir\",\"description\":\"Directory for generated or rendered files (defaults to output/pdf/)\",\"required\":false}]"
@@ -29,24 +29,7 @@ Create, extract, render, and review PDF documents. Uses open-source Python libra
 
 ## Prerequisites
 
-Install Python dependencies:
-
-```bash
-python3 -m pip install reportlab pdfplumber pypdf
-```
-
-Install Poppler for PDF-to-image rendering:
-
-```bash
-# Debian/Ubuntu
-sudo apt-get install -y poppler-utils
-
-# Fedora
-sudo dnf install -y poppler-utils
-
-# Arch Linux
-sudo pacman -S poppler
-```
+Use installed reviewed reportlab/pdfplumber/pypdf or approved host document tools. If missing, request authorization for isolated environment setup; do not install system packages with sudo as a routine step. For native render verification use available Poppler or approved PDF renderer.
 
 Verify Poppler is available:
 
@@ -188,3 +171,5 @@ Options:
 ## Cross-References
 
 - **screenshot** (`monitoring/screenshot`) — For capturing screen content that needs to be included in a PDF
+
+Use a new explicit output path; do not overwrite user files without approval. Render user-provided text as escaped text, not ReportLab markup; external image/file resources require explicit authorization. Use unique owned temporary output and preserve existing user files.

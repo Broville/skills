@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-performance-optimization",
-  "version": "2.0.0",
-  "description": "Optimizes application performance across frontend, backend, queries, and databases. Use when performance...",
+  "version": "2.0.1",
+  "description": "Measure and improve application performance across frontend, backend and data layers. Use when slow, resource-heavy or unreliable behavior has a representative baseline; keep changes only when correctness and measured impact support them.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Performance Optimization",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only performance-optimization. Optimizes application performance across frontend, backend, queries, and databases. Use when performance... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only performance-optimization. Measure and improve application performance across frontend, backend and data layers. Use when slow, resource-heavy or unreliable behavior has a representative baseline; keep changes only when correctness and measured impact support them. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

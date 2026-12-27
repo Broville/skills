@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-desktop-media-pipeline",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build and verify safe FFmpeg-based media inspection, conversion, preview, and publication workflows in desktop applications.",
   "author": {
     "name": "Broville",

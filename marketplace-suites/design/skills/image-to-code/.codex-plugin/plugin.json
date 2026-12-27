@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-image-to-code",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Recreate a selected screenshot or mockup as faithful, responsive, interactive frontend code.",
   "author": {
     "name": "Broville",

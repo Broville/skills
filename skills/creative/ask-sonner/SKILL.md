@@ -5,13 +5,13 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["Working with Sonner or React toast behavior","Toasts are missing, duplicated, unstyled, misplaced, or ignore theme/position settings"]'
-  inputs: '[]'
-  outputs: '[]'
+  inputs: "[{\"name\":\"notification_context\",\"description\":\"Existing notification/toast workflow and required user feedback\",\"required\":true}]"
+  outputs: "[{\"name\":\"notification_design\",\"description\":\"Selected toast variants and observed behavior\"}]"
   tags: '["react","sonner","toast","notifications"]'
-  related-skills: '[]'
+  related-skills: "[\"frontend-ui-engineering\",\"ux-first-design\"]"
   source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
   source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/ask-sonner"
 ---

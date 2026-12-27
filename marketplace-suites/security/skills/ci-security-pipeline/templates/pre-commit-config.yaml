@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.23.3
+    rev: 3188ad60055da792f5dd2bba21a88f4d5be80f96 # v8.23.3
     hooks:
       - id: gitleaks
-        args: ["detect", "--source", ".", "--report-format", "sarif", "--report-path", "secrets.sarif"]
+        args: ["--redact=100"]

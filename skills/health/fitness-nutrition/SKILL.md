@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks about exercises, workouts, gym routines, muscle groups, or workout splits\",\"User asks about food macros, calories, protein content, meal planning, or calorie counting\",\"User asks about body composition metrics (BMI, body fat, TDEE, caloric surplus/deficit)\",\"User asks about one-rep max estimates or training percentages\",\"User asks about macro ratios for cutting, bulking, or maintenance\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"fitness_goal\",\"description\":\"User goal, relevant supplied context and requested exercise or food data\",\"required\":true}]"
+  outputs: "[{\"name\":\"fitness_plan\",\"description\":\"Bounded activity/food information and transparent estimates\"}]"
+  tags: "[\"exercise\",\"nutrition\",\"fitness\"]"
   related-skills: "[\"drug-discovery\"]"
 ---
 
@@ -18,7 +18,7 @@ metadata:
 
 ## Description
 
-Expert fitness coach and sports nutritionist skill. Two data sources (wger exercise database, USDA FoodData Central) plus offline calculators — everything a gym-goer needs in one place. Search 690+ exercises by muscle, equipment, or category. Look up macros and calories for 380,000+ foods. Compute BMI, TDEE, one-rep max, macro splits, and body fat percentage using pure Python stdlib — no pip installs required.
+General fitness and food-data planning using wger and USDA FoodData Central plus transparent local estimates. Verify current source coverage and units; this is not clinical or professional medical advice.
 
 ## Prerequisites
 
@@ -131,17 +131,9 @@ for x in sorted(d.get('foodNutrients',[]),key=lambda x:x.get('nutrient',{}).get(
 "
 ```
 
-### 3. Offline Calculators
+### 3. Offline Estimates
 
-Uses helper scripts in `scripts/` for batch operations, or inline for single calculations:
-
-```bash
-python3 scripts/body_calc.py bmi <weight_kg> <height_cm>
-python3 scripts/body_calc.py tdee <weight_kg> <height_cm> <age> <M|F> <activity 1-5>
-python3 scripts/body_calc.py 1rm <weight> <reps>
-python3 scripts/body_calc.py macros <tdee_kcal> <cut|maintain|bulk>
-python3 scripts/body_calc.py bodyfat <M|F> <neck_cm> <waist_cm> [hip_cm] <height_cm>
-```
+Use supplied measurements and appropriate units. No bundled calculator script exists; calculations can be performed locally without transmitting health data. For adults, BMI = kg / m²; BMI alone does not diagnose health. If requested, estimate resting energy from a named validated adult equation with assumptions and calculate estimated expenditure by explicit activity factor; label both approximate, not a prescribed calorie target. Estimate one-rep max from a safe submaximal set with a named method (e.g. Epley = load × (1 + reps/30)), not a mandatory maximum lift. Do not estimate body fat from unsupported or incomplete measurement methods. Avoid restrictive or personalized medical advice; refer clinical, pregnancy, pediatric, eating-disorder or medical concerns to an appropriate qualified professional.
 
 ## Pitfalls
 
@@ -158,7 +150,7 @@ python3 scripts/body_calc.py bodyfat <M|F> <neck_cm> <waist_cm> [hip_cm] <height
 
 1. **Exercise search returns results**: After running an exercise search query, confirm the output includes exercise names, muscle groups, and equipment fields
 2. **Nutrition lookup returns macros**: After a food search, confirm per-100g macros are returned with kcal, protein, fat, and carbs
-3. **Calculators produce sane output**: Run `python3 scripts/body_calc.py tdee 75 180 30 M 3` and confirm TDEE is between 2000-3500 kcal for typical adult inputs
+Verify a synthetic adult BMI example: 72 kg / (1.80 m)² = 22.2 kg/m² (estimate only).
 
 ## Cross-References
 

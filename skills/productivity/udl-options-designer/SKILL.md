@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Generates multiple means of engagement, representation, and action/expression for a given learning goal. Produces specific, practical alternatives — not generic options — and recommends the highest-impact single change. Use when the educator requests this workflow."]'
   inputs: '[{"name": "learning_goal", "description": "The specific learning objective or target. Example: Students will explain how photosynthesis converts light energy into chemical energy.", "required": true}, {"name": "current_approach", "description": "How the teacher currently plans to teach this. Example: Read textbook section, watch video, complete worksheet.", "required": true}, {"name": "learner_context", "description": "Known student variability — age, language backgrounds, learning profiles, known challenges", "required": false}, {"name": "available_resources", "description": "Technology, materials, spaces available. Example: Chromebooks 1:1, no printer, shared classroom.", "required": false}]'
   outputs: '[{"name": "engagement_options", "description": "2-3 specific alternatives for Multiple Means of Engagement, with rationale for which learners each supports"}, {"name": "representation_options", "description": "2-3 specific alternatives for Multiple Means of Representation, with rationale"}, {"name": "action_expression_options", "description": "2-3 specific alternatives for Multiple Means of Action and Expression, with rationale"}, {"name": "minimum_viable_udl", "description": "The single highest-impact change if the teacher can only do one thing differently"}, {"name": "implementation_notes", "description": "Practical notes on how to offer options without overwhelming students"}]'
   tags: '["homeschool", "education", "UDL", "inclusive-design", "options", "multiple-means", "access", "differentiation", "CAST"]'
-  related-skills: '[]'
+  related-skills: "[\"differentiation-adapter\",\"k12-lesson-prep\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/inclusive-design/udl-options-designer/SKILL.md
   display-name: UDL Learning Options

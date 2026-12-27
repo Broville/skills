@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-mermaid-diagrams",
-  "version": "2.0.0",
-  "description": "Create diagrams and visualizations using Mermaid syntax. Use when generating flowcharts, sequence diagrams, class...",
+  "version": "2.0.1",
+  "description": "Author valid Mermaid source for flowcharts, sequence, class, entity-relationship, state, Gantt and other supported diagrams. Use when a structured diagram communicates relationships more clearly than prose.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Mermaid Diagrams",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Writing & Documents: install only mermaid-diagrams. Create diagrams and visualizations using Mermaid syntax. Use when generating flowcharts, sequence diagrams, class... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Writing & Documents: install only mermaid-diagrams. Author valid Mermaid source for flowcharts, sequence, class, entity-relationship, state, Gantt and other supported diagrams. Use when a structured diagram communicates relationships more clearly than prose. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Writing & Documents",
     "capabilities": []

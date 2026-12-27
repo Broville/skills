@@ -4,7 +4,7 @@ Use this when Step 5 found a **Slides** type. The check becomes a slide deck the
 and the teacher guide becomes a Claude Doc.
 
 `references/output.md` still sets the content: the items and their exact wording and order, what a
-figure's description may say, the guide's sections, and no provenance. Its file names, styles and
+figure's description may say, the guide's sections, and necessary provenance in the teacher guide. Its file names, styles and
 HTML templates are only for the file path.
 
 ## The deck
@@ -26,11 +26,11 @@ look for. Without Claude Docs functionality, write the guide as the teacher `.ht
 ## If it can't be made
 
 If the deck can't be created or written, write both `.html` files as `references/output.md` says and
-don't mention slides.
+explain the actual output format briefly.
 
 ## Hand it over
 
-Give the teacher the links in plain words. Don't talk about tools or formats. To revise, change the
+Give the teacher the links in plain words. Identify actual format and access limitations when useful. To revise, change the
 affected slide and its place in the guide, and nothing else.
 
 ---

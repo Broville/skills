@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-pyside6-desktop-engineering",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build or review production PySide6 and Qt Widgets desktop applications without replacing the product's architecture or design system.",
   "author": {
     "name": "Broville",

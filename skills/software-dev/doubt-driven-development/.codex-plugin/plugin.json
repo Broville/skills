@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-doubt-driven-development",
-  "version": "2.0.0",
-  "description": "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness matt...",
+  "version": "2.0.1",
+  "description": "Review consequential technical decisions with bounded fresh-context adversarial scrutiny, reconcile evidence rather than opinions, and stop after actionable findings are resolved. Optional second-model review requires explicit authorization.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Doubt Driven Development",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only doubt-driven-development. Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness matt... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only doubt-driven-development. Review consequential technical decisions with bounded fresh-context adversarial scrutiny, reconcile evidence rather than opinions, and stop after actionable findings are resolved. Optional second-model review requires explicit authorization. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []
