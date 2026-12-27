@@ -18,7 +18,8 @@ import yaml
 
 from validate_marketplace import validate
 from validate_skills import Validation, parse_frontmatter
-from domain_suites import SUITES, SUITE_ROOT, skill_domains
+from domain_suites import SUITES, SUITE_ROOT, skill_domains, suite_files
+from build_marketplace import generated_files
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -282,8 +283,18 @@ def main() -> int:
         assert refused.returncode != 0 and "untracked canonical input" in refused.stderr
         fixture_git(fixture, "add", "--", new_wrapper.relative_to(fixture).as_posix())
         subprocess.run([*command, "--check"], check=True, capture_output=True)
+        # Temporary directories can be reached through platform path aliases
+        # (e.g. macOS /var vs /private/var). Reproduce the same noncanonical
+        # Path comparison on every runner without requiring symlink privileges.
+        resolved_fixture = fixture.resolve()
+        alias = resolved_fixture / ".." / resolved_fixture.name
+        assert alias != resolved_fixture and alias.resolve() == resolved_fixture
+        metadata = generated_files(alias)
+        packages = suite_files(alias, metadata)
+        portable_member = resolved_fixture / SUITE_ROOT / "hardware-monitoring/skills/bambu-p2s/plugin.json"
+        assert packages[portable_member] == portable_member.read_bytes()
         with contextlib.redirect_stdout(io.StringIO()):
-            validate(fixture)
+            validate(alias)
 
     assert all((ROOT / path).read_bytes() == data for path, data in originals.items())
     print(f"Package checks passed for {len(inventories)} plugins; overlap paths, regeneration, invalid catalogs, and indexed source boundaries checked.")

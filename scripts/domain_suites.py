@@ -200,6 +200,7 @@ def approved_canonical_paths(root: Path) -> set[Path]:
 
 
 def skill_domains(root: Path) -> dict[str, list[Path]]:
+    root = root.resolve()
     if (root / "skills").is_symlink():
         raise ValueError("canonical skills root must not be a symlink")
     groups: dict[str, list[Path]] = {suite.slug: [] for suite in SUITES}
@@ -271,6 +272,7 @@ def manifest(suite: Suite, count: int, licenses: set[str]) -> dict:
 
 
 def suite_files(root: Path, metadata: dict[Path, str]) -> dict[Path, bytes]:
+    root = root.resolve()
     result: dict[Path, bytes] = {}
     approved = approved_canonical_paths(root)
     groups = skill_domains(root)

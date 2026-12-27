@@ -28,6 +28,7 @@ CATEGORY_LABELS = {
 
 
 def generated_files(root: Path) -> dict[Path, str]:
+    root = root.resolve()
     approved_canonical_paths(root)
     catalog_path = root / ".agents/plugins/marketplace.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8"))

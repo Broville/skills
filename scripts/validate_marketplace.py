@@ -28,6 +28,7 @@ def contained_directory(root: Path, value: object) -> Path:
 
 
 def validate(repo_root: Path) -> tuple[int, int]:
+    repo_root = repo_root.resolve()
     approved_canonical_paths(repo_root)
     catalog = json.loads((repo_root / ".agents/plugins/marketplace.json").read_text())
     if not NAME_PATTERN.fullmatch(catalog["name"]):
