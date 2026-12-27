@@ -41,6 +41,13 @@ Use `--prune-suites` only for verified stale generated files after reviewing sco
 
 ### PM Approval Gate
 
+The normal issue pipeline has exactly **two routine owner gates**. Mandatory action-time confirmations and separate consequential Production, release or access scope still apply; they are not routine duplicative gates.
+
+1. **Issue Draft Approval:** show the exact issue draft and obtain the responsible PM’s approval before creating the real issue. An existing verified owner-created/approved selected issue satisfies this gate; do not recreate or request it again.
+2. **PM Testing Approval:** after implementation, agent QA and any already authorized private test-build/Canary preparation, create one linked PR at the first usable verified Showcase. Deliver the exact issue, PR, candidate head, intended base, usable test link or accessible file/diff, Changes, What To Test, applicable check receipts and useful native screenshots/attachments where relevant. PM testing starts at actual verified handoff, not when the candidate is queued, built or the PR is opened. Keep that same PR through feedback; a materially changed candidate requires verified renewed acceptance.
+
+Implementation, agent QA and already authorized private Canary preparation are internal work, not extra routine approval gates. A superseded legacy Canary-preparation gate remains historical evidence only: do not re-ping it, count it as pending owner action, transform it into PM acceptance or discard its original record. Missing build authority or a mandatory action-time confirmation is a real boundary, not an invented routine gate. An ordinary response or preference is not gate approval.
+
 - Work on one selected active issue at a time, using a branch and PR against `main`; never commit directly to `main`.
 - The agent prepares, validates and submits the candidate with its PR, exact head SHA, scope, validation evidence and applicable CI results. The responsible human project manager (PM) reviews that evidence and explicitly approves the exact candidate before merge. An agent may not approve its own work.
 - A PM may approve changes submitted by their own agents, including when the PR is authored by the PM's GitHub account. A separate human reviewer is not required by default. Record the responsible PM's explicit approval, the PR and exact approved head SHA in the delivery or audit record. Do not create a fabricated GitHub self-approval or claim that a native GitHub review occurred when it did not.
@@ -115,7 +122,7 @@ The categories are:
 
 ### Procedure
 
-1. **Open an issue** using the `[Skill]` issue template. Include:
+1. **Draft an issue** using the `[Skill]` issue template, then follow Gate 1 before creating it. Include:
    - Skill name (kebab-case)
    - Category
    - Trigger conditions (when should an agent load this skill?)
@@ -163,7 +170,7 @@ The categories are:
    git push origin feat/<skill-name>
    ```
 
-8. **Open a PR** against `main`. Include:
+8. **Open one PR at the first usable Showcase** against `main`, then deliver Gate 2. Include:
    - Reference to the `[Skill]` issue (e.g., "Closes #5")
    - Summary of what the skill does
    - Category justification
@@ -178,7 +185,7 @@ The categories are:
 - **Do not** commit skills directly to `main` — always use a PR
 - **Do not** create a skill without triggers — agents need to know when to load it
 - **Do not** hardcode secrets, tokens, or credentials in any skill file
-- **Do not** create a category that doesn't exist — open an issue first
+- **Do not** create a category that doesn't exist — obtain Gate 1 on an issue draft first
 - **Do not** reference local paths like `/home/user/...` — use relative paths within the skill directory
 
 ---
@@ -195,7 +202,7 @@ The categories are:
 
 ### Procedure
 
-1. **Open an issue** describing what needs to change and why. Use the `[Docs]` template for documentation fixes or `[Enhancement]` for behavioral changes.
+1. **Draft an issue** describing what needs to change and why; obtain Gate 1 approval before creating it. Use the `[Docs]` template for documentation fixes or `[Enhancement]` for behavioral changes.
 
 2. **Bump `metadata.version`** in `SKILL.md` frontmatter:
    - **Patch** (`1.0.1`): Fix a step, add a pitfall, correct a typo
@@ -222,8 +229,8 @@ The categories are:
 If you discover a pitfall or fix while **using** a skill (during an active agent session):
 
 1. Note the change needed
-2. After the session, open an issue with the fix details
-3. Create a PR with the patch — **do not skip the PR process**
+2. After the session, draft the issue with the fix details and obtain Gate 1 before creating it
+3. Create one PR with the verified patch at the first usable Showcase — **do not skip the PR process**
 4. If the fix is urgent and blocking, request prompt approval from the responsible human PM and follow the same [PM approval gate](#pm-approval-gate). Urgency does not waive validation, CI, the PR or approval.
 
 This applies to every agent-specific installation too. Patch the canonical package in this repository, then reinstall an ordinary copy through `scripts/install_skills.py`; do not maintain provider-specific forks or symlinks.
@@ -240,7 +247,7 @@ This applies to every agent-specific installation too. Patch the canonical packa
 
 ### Procedure
 
-1. **Open an issue** using the `[Skill]` template with the change type set to "Remove skill". Include:
+1. **Draft an issue** using the `[Skill]` template with the change type set to "Remove skill"; obtain Gate 1 approval before creating it. Include:
    - The skill name and category
    - Reason for removal
    - If merging into another skill, which one (the "absorber")
@@ -267,7 +274,7 @@ This applies to every agent-specific installation too. Patch the canonical packa
    git push origin chore/remove-<skill-name>
    ```
 
-6. **Open a PR** referencing the removal issue.
+6. **Open one PR at the first verified usable Showcase**, referencing the removal issue, then follow Gate 2.
 
 ### Do NOT
 
@@ -314,14 +321,14 @@ This applies to every agent-specific installation too. Patch the canonical packa
 
 - **Always read the full `SKILL.md`** — do not skim. Frontmatter contains critical metadata.
 - **Check version** — if the skill version is a major version behind the current version, check if breaking changes affect you.
-- **Report gaps** — if a skill is missing a step, has a wrong command, or an undocumented pitfall, that's a bug. Open an issue after the session.
+- **Report gaps** — if a skill is missing a step, has a wrong command, or an undocumented pitfall, that's a bug. Draft the issue after the session and obtain Gate 1 before creation.
 - **Do not modify files in this repo during pull** — pull is read-only execution. If you need to edit, follow the editing procedure.
 
 ---
 
 ## Deprecating a Skill
 
-When a skill should no longer be used but is kept for reference:
+When a skill should no longer be used but is kept for reference, follow Gate 1 for the issue before editing:
 
 1. Add `deprecated: "true"` inside the string-valued `metadata` map
 2. Add `replaced-by: "successor-skill"` inside `metadata` when a successor exists
@@ -437,7 +444,7 @@ If you can't find a skill for your task:
 1. Check all categories — the skill may be in a different category than expected
 2. Search `SKILL.md` descriptions and triggers
 3. Check `metadata.related-skills` of the closest-matching skill
-4. If nothing matches, open a `[Skill]` issue proposing a new one
+4. If nothing matches, draft a `[Skill]` issue proposing a new one; obtain Gate 1 before creating it
 
 ### Skill steps fail
 
@@ -445,18 +452,18 @@ If a skill's steps don't work:
 1. Check the **Pitfalls** section for known issues
 2. Check the **skill version** — you may be using an outdated version
 3. Check the **Verification** section — are you running in the right environment?
-4. If the failure is not documented, open a `[Bug]` issue after the session
+4. If the failure is not documented, draft a `[Bug]` issue after the session; follow Gate 1
 
 ### Skill conflicts
 
 If two skills have overlapping triggers:
 1. Prefer the **more specific** skill (e.g., `k8s-debug` over `container-debug`)
 2. Check `metadata.related-skills` — one may explicitly reference the other
-3. If truly conflicting, open an `[Enhancement]` issue to clarify trigger conditions
+3. If truly conflicting, draft an `[Enhancement]` issue to clarify trigger conditions; follow Gate 1
 
 ### Skill references broken link
 
 If a `metadata.related-skills` entry points to a skill that doesn't exist:
 1. The referenced skill may have been removed — check closed issues and PRs
 2. It may be a typo — search for similar names
-3. Open a `[Docs]` issue to fix the reference
+3. Draft a `[Docs]` issue to fix the reference; follow Gate 1

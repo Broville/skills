@@ -16,12 +16,12 @@ This is a **skill definition repository** — a library of modular, documented s
 
 All work in this repository follows the authoritative process documented in [SOP.md](./SOP.md). The canonical flow is:
 
-1. **Open** an issue using the YAML form templates.
+1. **Gate 1 — Issue Draft Approval.** Present the exact draft using the YAML form template. Create the actual issue only after responsible PM approval (or select an existing owner-approved issue; do not recreate it).
 2. **Branch** from `main` (`feat/<skill-name>`, `fix/<skill-name>-<short-desc>`, `docs/<skill-name>-<short-desc>`, or `chore/remove-<skill-name>`).
 3. **Write or edit** the relevant `SKILL.md` and supporting files.
-4. **Validate** the change against the SOP.md § Validation Checklist before opening a PR.
-5. **Open a PR** against `main` with the exact candidate and validation evidence for the responsible human project manager (PM).
-6. **Merge** only after the PM explicitly approves that exact candidate, applicable CI passes, and mandatory repository protections are satisfied. Broville’s exact PM approval gate authorizes the normal guarded merge described in the SOP; no second identical approval is required unless a mandatory confirmation or changed candidate requires it. Production/deployment/release is separate. Follow [the PM approval gate](./SOP.md#pm-approval-gate) for audit and changed candidates.
+4. **Validate** against SOP § Validation Checklist, including authorized private test-build preparation if relevant; neither agent QA nor that internal preparation is an extra routine approval gate.
+5. **Gate 2 — PM Testing Approval.** Create one PR at the first verified usable Showcase against `main`. Present the exact issue/PR/head, accessible test artifact or exact package diff, Changes, What To Test, applicable checks and helpful native attachments. PM testing starts at the actual delivered usable Showcase, not when intent, build or PR exists. Reuse the same PR through feedback and obtain exact renewed acceptance for changed candidates.
+6. **Merge** only after the PM explicitly approves that exact candidate, applicable CI passes, and mandatory repository protections are satisfied. Broville’s exact PM approval gate authorizes the normal guarded merge described in the SOP; no second identical approval is required unless a mandatory confirmation or changed candidate requires it. These are the two routine gates, not permission to bypass mandatory action-time confirmation or separately authorized consequential Production/release scope. Never treat a superseded Canary-preparation approval or ordinary response as PM acceptance. Follow [the PM approval gate](./SOP.md#pm-approval-gate) for audit and changed candidates.
 
 > **GitHub-issues flow:** This repo does not use the `agent:canary` / `agent:awaiting-feedback` labels. Those are part of an external deployment-pipeline workflow and are not tracked here.
 
@@ -69,7 +69,7 @@ skills/category/skill-name/
 2. **Every skill must have a `SKILL.md`** conforming to [SKILL-SPEC.md](./SKILL-SPEC.md), with triggers, steps, pitfalls, and verification
 3. **No secrets or local paths** in any skill file
 4. **Validate before merging** — run `python scripts/validate_skills.py` and `python scripts/test_install_skills.py`, then use the checklist in SOP.md § Validation Checklist
-5. **Patch after use** — if you discover a gap while pulling a skill, open an issue and PR the fix after the session
+5. **Patch after use** — if you discover a gap while pulling a skill, draft the issue and follow the two gates after the session
 6. **One canonical package** — never fork skill content by agent provider; use the installer for discovery-path adapters
 
 ## Conventions
