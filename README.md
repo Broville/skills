@@ -73,7 +73,7 @@ Effect-TS is TypeScript application infrastructure, not a particle or visual-eff
 
 ## Skill Lifecycle
 
-Follow [SOP.md](./SOP.md) for the current issue, branch, review, and release process. In brief: propose a change, update the package and any catalog metadata, validate it, then open a PR against `main`. The repository instructions require an approval before merge. Merging publishes the change to this Git repository; users still need to refresh or reinstall their host copy.
+Follow [SOP.md](./SOP.md) for the current issue, branch, review, and release process. In brief: propose a change, update the package and any catalog metadata, validate it, then open a PR against `main`. The responsible human PM must explicitly approve the exact candidate before merge, with applicable CI and repository protections satisfied. See the [PM approval gate](./SOP.md#pm-approval-gate). Merging publishes the change to this Git repository; users still need to refresh or reinstall their host copy.
 
 ## SKILL.md Format
 
@@ -270,7 +270,7 @@ runtime behavior require a separate host smoke test.
 2. Delete the skill directory
 3. Update any `metadata.related-skills` references in other skills
 4. Regenerate the marketplace, bump the affected bundle version, and validate
-5. Merge the PR
+5. Open a PR and follow the [PM approval gate](./SOP.md#pm-approval-gate) before merge
 
 ## Documentation Priority
 
@@ -293,7 +293,7 @@ For human contributors:
 3. Make your changes
 4. Validate using the checklist in [SOP.md § Validation Checklist](./SOP.md#validation-checklist)
 5. Open a PR against `main`
-6. Ensure CI passes and at least one review approves
+6. Ensure applicable CI passes and follow the [PM approval gate](./SOP.md#pm-approval-gate), including mandatory repository protections
 
 ## License
 

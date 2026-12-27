@@ -20,8 +20,8 @@ All work in this repository follows the authoritative process documented in [SOP
 2. **Branch** from `main` (`feat/<skill-name>`, `fix/<skill-name>-<short-desc>`, `docs/<skill-name>-<short-desc>`, or `chore/remove-<skill-name>`).
 3. **Write or edit** the relevant `SKILL.md` and supporting files.
 4. **Validate** the change against the SOP.md § Validation Checklist before opening a PR.
-5. **Open a PR** against `main` and obtain at least 1 approval.
-6. **Merge** only after the PR is approved; stale reviews are dismissed on new pushes.
+5. **Open a PR** against `main` with the exact candidate and validation evidence for the responsible human project manager (PM).
+6. **Merge** only after the PM explicitly approves that exact candidate, applicable CI passes, and mandatory repository protections are satisfied. Follow [the PM approval gate](./SOP.md#pm-approval-gate) for audit and changed candidates.
 
 > **GitHub-issues flow:** This repo does not use the `agent:canary` / `agent:awaiting-feedback` labels. Those are part of an external deployment-pipeline workflow and are not tracked here.
 
@@ -76,7 +76,7 @@ skills/category/skill-name/
 
 - **Branch naming**: `feat/<skill-name>`, `fix/<skill-name>-<short-desc>`, `docs/<skill-name>-<short-desc>`, `chore/remove-<skill-name>`
 - **Commit style**: Conventional commits (`feat:`, `fix:`, `docs:`, `chore:`)
-- **PRs**: Require 1 approval; stale reviews are dismissed
+- **PRs**: The responsible human PM may approve their own agent's submitted work, even if their GitHub account is the author. No additional human reviewer is required by default, and no GitHub self-review may be fabricated. Record the PM decision for the exact head; obtain fresh approval if the candidate changes.
 - **Issues**: Use the YAML form templates; do not create blank issues
 
 ## Reports
