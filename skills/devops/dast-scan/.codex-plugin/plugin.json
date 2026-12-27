@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-dast-scan",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Run Dynamic Application Security Testing on a running app to find runtime issues like XSS, SQLi, and bad headers.",
   "author": {
     "name": "Broville",

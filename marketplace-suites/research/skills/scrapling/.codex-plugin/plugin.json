@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-scrapling",
-  "version": "2.0.0",
-  "description": "Web scraping with anti-bot bypass via Scrapling — HTTP fetching, stealth browser automation, Cloudflare bypass, and spider crawling via CLI and Python",
+  "version": "2.0.1",
+  "description": "Extract permitted public or owner-authorized web data with bounded HTTP, JavaScript rendering and pagination using an approved Scrapling version. Respect access restrictions, scope and rate limits; stop at access challenges rather than bypass them.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Scrapling",
     "shortDescription": "Research · single skill",
-    "longDescription": "Research: install only scrapling. Web scraping with anti-bot bypass via Scrapling — HTTP fetching, stealth browser automation, Cloudflare bypass, and spider crawling via CLI and Python Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Research: install only scrapling. Extract permitted public or owner-authorized web data with bounded HTTP, JavaScript rendering and pagination using an approved Scrapling version. Respect access restrictions, scope and rate limits; stop at access challenges rather than bypass them. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Research",
     "capabilities": []

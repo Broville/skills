@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-concise-planning",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Generate a clear, actionable, atomic plan for coding tasks — write to .agent-artifacts/plans/, no execution until plan is confirmed",
   "author": {
     "name": "Broville",

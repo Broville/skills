@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-adversarial-ux-test",
-  "version": "2.0.0",
-  "description": "Roleplay the worst-case user for your product — browse the app as a hostile persona, find every UX pain point, then filter through a pragmatism layer to separate real problems from noise. Creates actionable tickets from genuine issues only.",
+  "version": "2.0.1",
+  "description": "Stress-test a real user workflow under realistic adverse conditions (limited time, distraction, novice use, accessibility and errors) and turn reproducible friction into prioritized review findings. Use for behavioral UX evaluation, not assumptions about demographics.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Adversarial Ux Test",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Design & Creative: install only adversarial-ux-test. Roleplay the worst-case user for your product — browse the app as a hostile persona, find every UX pain point, then filter through a pragmatism layer to separate real problems from noise. Creates actionable tickets from genuine issues only. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Design & Creative: install only adversarial-ux-test. Stress-test a real user workflow under realistic adverse conditions (limited time, distraction, novice use, accessibility and errors) and turn reproducible friction into prioritized review findings. Use for behavioral UX evaluation, not assumptions about demographics. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Design & Creative",
     "capabilities": []

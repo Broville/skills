@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-gh-address-comments",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Fetch and address review comments on the open PR for the current branch; present a numbered summary, apply selected fixes, and push.",
   "author": {
     "name": "Broville",

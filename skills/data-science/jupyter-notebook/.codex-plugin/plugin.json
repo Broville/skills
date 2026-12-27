@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-jupyter-notebook",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Create, scaffold, and edit Jupyter notebooks (.ipynb) for experiments, explorations, or tutorials using standardized templates and structure patterns.",
   "author": {
     "name": "Broville",

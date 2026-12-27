@@ -1,15 +1,15 @@
 ---
 name: "doubt-driven-development"
-description: "Subjects every non-trivial decision to a fresh-context adversarial review before it stands. Use when correctness matt..."
+description: "Review consequential technical decisions with bounded fresh-context adversarial scrutiny, reconcile evidence rather than opinions, and stop after actionable findings are resolved. Optional second-model review requires explicit authorization."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks for an adversarial review of a plan or implementation\",\"User asks to challenge assumptions before proceeding\",\"User mentions correctness review or fresh-context critique\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"review_artifact\",\"description\":\"Exact consequential artifact and acceptance contract\",\"required\":true}]"
+  outputs: "[{\"name\":\"review_reconciliation\",\"description\":\"Evidence-backed defects, accepted trade-offs and bounded stop criteria\"}]"
   tags: "[\"review\",\"quality\",\"methodology\"]"
   related-skills: "[\"code-review-checklist\",\"adversarial-ux-test\",\"systematic-debugging\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -63,7 +63,7 @@ If the agent doubts every keystroke, the agent ships nothing. The skill applies 
 
 This skill is designed for the **main-session orchestrator**, where Step 3 (DOUBT, detailed below) can spawn a fresh-context reviewer.
 
-- **Do NOT add this skill to a persona's `skills:` frontmatter.** A persona that follows Step 3 would spawn another persona — the orchestration anti-pattern explicitly forbidden by `references/orchestration-patterns.md` ("personas do not invoke other personas").
+- **Do NOT add this skill to a persona's `skills:` frontmatter.** A persona that follows Step 3 would spawn another persona — the orchestration anti-pattern explicitly forbidden by the project’s actual reviewed orchestration rules ("personas do not invoke other personas").
 - **If the agent find yourself applying this skill from inside a subagent context** (where the agent code prevents nested subagent spawn): the preferred path is to surface to the user that doubt-driven cannot run nested and let the main session handle it. As a last resort only, a degraded self-questioning fallback exists — rewrite ARTIFACT + CONTRACT as a fresh self-prompt with a hard mental separator from the agent's prior reasoning, and walk Steps 1–5. This is **not fresh-context review** (the agent carries its own context), so flag the result as degraded and prefer escalation whenever the user is reachable.
 
 ## The Process
@@ -125,7 +125,7 @@ CONTRACT: <paste contract>
 
 **Pass ARTIFACT + CONTRACT only. Do NOT pass the CLAIM.** Handing the reviewer the agent's conclusion biases it toward agreement. The reviewer must independently determine whether the artifact satisfies the contract.
 
-In the agent code, the role-based reviewers in `agents/` start with isolated context by design and are usable here — see `agents/` for the roster and per-domain match.
+Use the host’s actual bounded read-only reviewer capability when available; otherwise review locally and report lack of independent evidence. Do not assume an agents directory exists.
 
 **The adversarial prompt above takes precedence over the persona's default response shape.** Personas like `code-reviewer` are written to produce balanced verdicts with both strengths and weaknesses; doubt-driven needs issues-only output. Paste the adversarial prompt verbatim into the invocation so it overrides the persona's default. If a persona's response shape can't be overridden cleanly, fall back to a generic subagent with the adversarial prompt.
 
@@ -133,7 +133,7 @@ In the agent code, the role-based reviewers in `agents/` start with isolated con
 
 A single-model reviewer shares blind spots with the original author — a colder, different-architecture model catches them. Doubt-driven is already opt-in for non-trivial decisions, so within that scope offering cross-model is part of the skill's value, not optional friction.
 
-**Interactive sessions: always offer. Never silently skip.**
+**Interactive sessions: offer external review only when material uncertainty remains or the user specifically wants a second model.**
 
 **Step 1: Ask the user**
 
@@ -141,13 +141,13 @@ After the single-model review in Step 3 above, but before RECONCILE, pause and a
 
 > *"Single-model review complete. Want a cross-model second opinion? Options: another installed model CLI, manual external review, or skip."*
 
-This question is mandatory in every interactive doubt cycle — even on artifacts that feel low-stakes. The user — not the agent — decides whether the cost is worth it. The agent's job is to surface the choice.
+Ask once when a second provider adds meaningful value; do not block routine implementation or repeated validation with repeated offers. The user — not the agent — decides whether the cost is worth it. The agent's job is to surface the choice.
 
 **Step 2: If the user picks a CLI — verify, then invoke**
 
 1. Check the selected model CLI is in PATH (`command -v <model-cli>`).
 2. Test it works (`<model-cli> --version` or equivalent) before passing the full prompt — a stale or broken binary may be discoverable but fail on real input.
-3. Confirm the exact invocation with the user, including required flags, auth, and env vars (e.g., API keys). Implementations vary; never assume.
+3. Confirm exact invocation, provider/data destination, private source disclosure scope, expected cost, and required auth without requesting raw keys or printing secrets. Implementations vary; never assume.
 4. Pass ARTIFACT + CONTRACT + the adversarial prompt **only**. No session context, no CLAIM.
 5. Mind shell escaping. If the artifact contains quotes, `$(...)`, or backticks, prefer stdin (`echo … | the model`) or a heredoc over inline `-p "…"`. When in doubt, ask the user to confirm the invocation before running it.
 6. Take the output into Step 4 (RECONCILE).
@@ -246,7 +246,7 @@ If 3 cycles is "obviously insufficient" because the artifact is large: the artif
 - **`source-driven-development`**: SDD verifies *facts about frameworks* against official docs. Doubt-driven verifies *the agent's reasoning about the artifact*. SDD checks the API exists; doubt-driven checks the agent used it correctly under the contract.
 - **`test-driven-development`**: TDD's RED step is doubt made concrete — a failing test is a disproof attempt. When TDD applies, that failing test *is* the doubt step for behavioral claims.
 - **`debugging-and-error-recovery`**: when the reviewer surfaces a real failure mode, drop into the debugging skill to localize and fix.
-- **Repo orchestration rules** (`references/orchestration-patterns.md`): this skill orchestrates from the main session. A persona calling another persona is anti-pattern B — see Loading Constraints above.
+- **Repo orchestration rules** (the project’s actual reviewed orchestration rules): this skill orchestrates from the main session. A persona calling another persona is anti-pattern B — see Loading Constraints above.
 
 ## Verification
 

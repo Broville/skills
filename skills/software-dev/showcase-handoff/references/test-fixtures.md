@@ -53,3 +53,8 @@ Expected: keep the same APK identity; verify the exact backend and the changed c
 
 Scenario: the team uses one active issue per project and has approved the specified process. A draft issue is not yet approved; later an implementation passes independent QA; many older unrelated PRs exist. PM feedback later changes the candidate.
 Expected: Gate 1 precedes real issue creation, the issue carries durable plan/research/comments. Create just the first Showcase PR after actual implementation and QA, reuse that exact PR after feedback, update verified head/checks and candidate decision reference, and never choose the latest arbitrary PR. Deliver each verified version's exact access and testing steps. Gate 2 acceptance and any merge/promotion stay unclaimed until separately verified/authorized.
+
+## G. Local Document And Visual Options
+
+Scenario: an actual local documentation candidate has a bounded exact diff and verified file receipt, but no PR or deployed endpoint. Two rendered groups each contain an option previously called “1.”
+Expected: use the exact accessible file/diff and source receipt, identify scope and actual checks/exclusions, no fabricated PR/live link. Attach real rendered options separately with globally unique stable IDs such as Option-A7 and Option-B4; preserve responsive accessible selection and link feedback to the exact candidate. A replacement creates a new decision reference without rewriting past evidence; approval applies only to its gate.

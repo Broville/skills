@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-screenshot",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Capture desktop screenshots on Linux (X11 and Wayland) for visual verification, debugging, and documentation.",
   "author": {
     "name": "Broville",

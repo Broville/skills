@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-playwright-cli",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Inspect and automate web interfaces with Microsoft's Playwright CLI using revision-pinned, safe workflows.",
   "author": {
     "name": "Broville",

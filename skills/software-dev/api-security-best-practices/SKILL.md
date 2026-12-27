@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"Designing new API endpoints\",\"Securing existing APIs\",\"Implementing authentication and authorization\",\"Protecting against API attacks (injection, DDoS)\",\"Conducting API security reviews\",\"Setting up rate limiting or CORS policies\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"api_scope\",\"description\":\"Authorized application interface and authentication/authorization boundary\",\"required\":true}]"
+  outputs: "[{\"name\":\"security_review\",\"description\":\"Observable findings and scoped regression tests\"}]"
+  tags: "[\"api\",\"authorization\",\"security\"]"
   related-skills: "[\"code-review-checklist\",\"systematic-debugging\",\"postgresql\"]"
 ---
 

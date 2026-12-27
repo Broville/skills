@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-watchers",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Poll RSS, JSON APIs, and GitHub with watermark dedup. Run watchers on a cron schedule or ad-hoc and react only to new items.",
   "author": {
     "name": "Broville",

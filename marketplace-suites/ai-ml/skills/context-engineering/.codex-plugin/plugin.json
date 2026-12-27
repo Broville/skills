@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-context-engineering",
-  "version": "2.0.0",
-  "description": "Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching...",
+  "version": "2.0.1",
+  "description": "Select trustworthy project context, resolve conflicting requirements, and keep engineering tasks grounded in relevant specs, source and current error evidence. Use when context is missing, stale, noisy or conflicting.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Context Engineering",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "AI & Machine Learning: install only context-engineering. Optimizes agent context setup. Use when starting a new session, when agent output quality degrades, when switching... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "AI & Machine Learning: install only context-engineering. Select trustworthy project context, resolve conflicting requirements, and keep engineering tasks grounded in relevant specs, source and current error evidence. Use when context is missing, stale, noisy or conflicting. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "AI & Machine Learning",
     "capabilities": []

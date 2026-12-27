@@ -1,15 +1,15 @@
 ---
 name: "test-driven-development"
-description: "Drives development with tests. Use when implementing any logic, fixing any bug, or changing any behavior. Use when yo..."
+description: "Use failing-first regression tests and focused implementation to verify logic and observable behavior. Apply to feature behavior, bugs and refactors; choose realistic fixtures and avoid unneeded test repetitions."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to implement logic, fix a bug, or change behavior\",\"User asks to prove that code works with a test\",\"User mentions writing tests before implementation\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"behavior_contract\",\"description\":\"Intended observable behavior and existing test stack\",\"required\":true}]"
+  outputs: "[{\"name\":\"test_evidence\",\"description\":\"Failing-first regression and verified passing implementation\"}]"
   tags: "[\"testing\",\"tdd\",\"methodology\"]"
   related-skills: "[\"verification-before-completion\",\"code-review-checklist\",\"systematic-debugging\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -378,7 +378,7 @@ This separation ensures the test is written without knowledge of the fix, making
 
 ## See Also
 
-For JavaScript/TypeScript testing patterns illustrating these principles — Jest, React Testing Library, Supertest, Playwright — see `references/testing-patterns.md`. The principles transfer to any ecosystem; the syntax and tools there are JS/TS-specific.
+For JavaScript/TypeScript testing patterns illustrating these principles — Jest, React Testing Library, Supertest, Playwright — see the stack’s installed test framework documentation and `playwright` for browser flows. The principles transfer to any ecosystem; the syntax and tools there are JS/TS-specific.
 
 ## Common Rationalizations
 

@@ -5,13 +5,13 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["Writing or reviewing Swift","Fixing Swift concurrency, data-race, memory, performance, or API-design issues"]'
-  inputs: '[]'
-  outputs: '[]'
+  inputs: "[{\"name\":\"swift_scope\",\"description\":\"Existing Swift target, version and requested change/review\",\"required\":true}]"
+  outputs: "[{\"name\":\"swift_result\",\"description\":\"Idiomatic implementation and compiler/runtime checks\"}]"
   tags: '["swift","ios","concurrency","performance"]'
-  related-skills: '[]'
+  related-skills: "[\"macos-desktop-distribution\",\"native-desktop-accessibility\",\"test-driven-development\"]"
   source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
   source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/write-swift"
 ---

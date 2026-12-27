@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-ask-sonner",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Configure, style, and troubleshoot the Sonner React toast library, including mounting, toast calls, theming, positioning, and dismissal.",
   "author": {
     "name": "Broville",

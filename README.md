@@ -63,6 +63,7 @@ Choose the smallest relevant skill in the `software-dev` category. These are ind
 | Navigation meshes and NPC crowds | [Recast Navigation](skills/software-dev/recast-navigation/SKILL.md) |
 | Headless solid modeling, game props and printable CAD geometry | [Sculta](skills/software-dev/sculta-3d-modeling/SKILL.md) |
 | Procedural PBR textures | [Material Maker](skills/software-dev/material-maker/SKILL.md) |
+| Original raster sprite sheets, animation frames and atlas validation | [Sprite Asset Production](skills/creative/sprite-asset-production/SKILL.md) |
 | Existing-game visual polish, instancing, lighting and finishing effects | [Game Visual Polish](skills/software-dev/game-visual-polish/SKILL.md) |
 | Skeletal animation runtime | [ozz-animation](skills/software-dev/ozz-animation/SKILL.md) |
 | Mesh/GLTF optimization and LODs | [meshoptimizer](skills/software-dev/meshoptimizer/SKILL.md) |
@@ -77,6 +78,10 @@ Effect-TS is TypeScript application infrastructure, not a particle or visual-eff
 - [UX-first Design](skills/software-dev/ux-first-design/SKILL.md) — task hierarchy, accessible interaction and evidence-driven workflow checks.
 - [Development Field Guide](skills/software-dev/development-field-guide/SKILL.md) — versioned actual captures, semantic references, viewport profiles and review feedback.
 - [Showcase Handoff](skills/software-dev/showcase-handoff/SKILL.md) — exact deliverable links, concise changes and testing steps, verified delivery and independent review/release gates.
+
+## Quality And Discovery
+
+Start with one outcome-oriented domain suite or a precise individual skill; avoid installing overlapping copies. Canonical categories retain historical paths; domain groups and search metadata improve discovery without breaking saved plugin IDs. Review [the catalog-wide skill audit](audit/2026-12-27-skill-quality.md) for per-skill scope, concrete fixes and runtime coverage limits. Skills do not make external tools, credentials, runtimes, network access or permissions available automatically.
 
 ## Skill Lifecycle
 
@@ -282,7 +287,7 @@ python scripts/install_skills.py --agent opencode --workspace /path/to/project -
 python scripts/install_skills.py --agent copilot --workspace /path/to/project --skill frontend-ui-engineering
 ```
 
-Omit `--skill` to install the full catalog. Use `--target /path/to/skills` for another compatible host. Existing targets are preserved unless `--force` is explicit.
+Omit `--skill` to install the full catalog. Use `--target /path/to/skills` for another compatible host. Existing targets are preserved unless `--force` is explicit. The installer rejects overlapping source/target roots, unsafe symlinks, sensitive artifacts and unrelated directories; force replacement applies only to the same named skill package. Use `--dry-run` to review resolved paths before installation. Review skill behavior and prerequisite permissions before activating a tool; installation is not authority to perform external actions.
 The installer copies the complete skill content but omits each skill root's
 `.codex-plugin` wrapper. This preserves raw Agent Skills discovery across hosts
 without introducing plugin namespaces into those copies.

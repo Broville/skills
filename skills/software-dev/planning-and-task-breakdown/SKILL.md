@@ -1,15 +1,15 @@
 ---
 name: "planning-and-task-breakdown"
-description: "Breaks work into ordered tasks. Use when you have a spec or clear requirements and need to break work into..."
+description: "Turn agreed requirements into ordered, independently verifiable tasks and checkpoints with dependencies and scope. Use for multi-step implementation planning, not a trivial fix or already actionable task list."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User has a spec and needs it broken into implementable tasks\",\"User asks to estimate scope or parallelize work\",\"A task feels too large or vague to start\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"agreed_requirements\",\"description\":\"Known requirements and project dependencies\",\"required\":true}]"
+  outputs: "[{\"name\":\"task_plan\",\"description\":\"Ordered tasks, acceptance checks and explicit dependencies\"}]"
   tags: "[\"planning\",\"estimation\",\"work-decomposition\",\"methodology\"]"
   related-skills: "[\"concise-planning\",\"verification-before-completion\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -246,8 +246,12 @@ Before starting implementation, confirm:
 - [ ] Checkpoints exist between major phases
 - [ ] The human has reviewed and approved the plan
 
+- [ ] `tasks/plan.md` and `tasks/todo.md` exist and are readable.
+- [ ] Every task has acceptance criteria and a verification step.
+- [ ] Dependency order is clear and high-risk tasks are early.
+
 ## Cross-References
-Acceptance criteria are per-task and answer "did we build the right thing?". They sit on top of the project-wide Definition of Done, the standing bar every task clears before it counts as done. See `references/definition-of-done.md`.
+Acceptance criteria are per-task and answer "did we build the right thing?". They sit on top of the project-wide Definition of Done, the standing bar every task clears before it counts as done. See the project’s actual Definition of Done and `verification-before-completion`.
 
 ## Steps
 
@@ -259,13 +263,8 @@ Follow the methodology and concrete checks laid out in the sections above.
 - Writing tasks too large to verify in a single session.
 - Skipping dependency mapping before ordering tasks.
 
-## Verification
-
-- [ ] `tasks/plan.md` and `tasks/todo.md` exist and are readable.
-- [ ] Every task has acceptance criteria and a verification step.
-- [ ] Dependency order is clear and high-risk tasks are early.
-
 ## Cross-References
 
 See the related skills listed in the frontmatter.
 
+When applicable, track one actual selected issue and one scoped PR; preserve project gates and real evidence. Before calling a build ready, obtain exact revision/test receipts, verify the direct artifact or live version, use `showcase-handoff`, and keep user acceptance separate from technical completion. User-visible changes require the project’s actual Field Guide or documented limitation.

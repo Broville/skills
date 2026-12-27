@@ -1,15 +1,15 @@
 ---
 name: "incremental-implementation"
-description: "Delivers changes incrementally. Use when implementing any feature or change that touches more than one file. Use when..."
+description: "Implement multi-step software changes in small independently verifiable increments with explicit checkpoints, rollback and acceptance evidence. Use when a feature or fix spans components or carries integration risk."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to deliver a large change safely\",\"User asks to split a feature into smaller increments\",\"User mentions avoiding big-bang rewrites\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"feature_scope\",\"description\":\"Agreed requirements, current architecture and dependencies\",\"required\":true}]"
+  outputs: "[{\"name\":\"verified_increments\",\"description\":\"Bounded tested changes and checkpoints\"}]"
   tags: "[\"delivery\",\"refactoring\",\"methodology\"]"
   related-skills: "[\"spec-driven-development\",\"test-driven-development\",\"concise-planning\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -266,7 +266,7 @@ After completing all increments for a task:
 
 ## See Also
 
-Per-increment verification is the local check. Before declaring a task done, apply the project-wide Definition of Done as the final gate, the standing bar every increment clears regardless of the task. See `references/definition-of-done.md`.
+Per-increment verification is the local check. Before declaring a task done, apply the project-wide Definition of Done as the final gate, the standing bar every increment clears regardless of the task. See the project’s actual Definition of Done and `verification-before-completion`.
 
 ## Pitfalls
 
@@ -279,3 +279,5 @@ Per-increment verification is the local check. Before declaring a task done, app
 - `spec-driven-development`
 - `test-driven-development`
 - `concise-planning`
+
+When applicable, track one actual selected issue and one scoped PR; preserve project gates and real evidence. Before calling a build ready, obtain exact revision/test receipts, verify the direct artifact or live version, use `showcase-handoff`, and keep user acceptance separate from technical completion. User-visible changes require the project’s actual Field Guide or documented limitation.

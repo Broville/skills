@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-secret-scan",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Detect hardcoded secrets, API keys, tokens, and credentials in source and git history using pattern + entropy analysis.",
   "author": {
     "name": "Broville",

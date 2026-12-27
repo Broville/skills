@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"Designing a schema for PostgreSQL\",\"Selecting data types and constraints\",\"Planning indexes, partitions, or RLS policies\",\"Reviewing tables for scale and maintainability\",\"Migrating or evolving a PostgreSQL schema\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"schema_scope\",\"description\":\"PostgreSQL version, schema/query requirements and authorized test database\",\"required\":true}]"
+  outputs: "[{\"name\":\"schema_evidence\",\"description\":\"Version-compatible SQL design or review and migration checks\"}]"
+  tags: "[\"postgresql\",\"schema\",\"sql\",\"migration\"]"
   related-skills: "[\"api-security-best-practices\",\"deployment-procedures\"]"
 ---
 
@@ -42,10 +42,10 @@ Identify the operation and risk first, then apply the relevant rules below for c
 
 When connecting to PostgreSQL in production:
 
-1. **Use SSL/TLS** — Always enforce SSL for remote connections:
+1. **Use SSL/TLS** — Use scoped TLS-only authentication for required remote clients; audit every earlier HBA rule, use client sslmode=verify-full and approved CA; do not open broad network access:
    ```
-   host all all 0.0.0.0/0 md5
-   hostssl all all 0.0.0.0/0 md5
+   # Example only: scope database, role and approved client subnet; replace documentation address.
+   hostssl appdb app_user 192.0.2.10/32 scram-sha-256
    ```
 2. **Never hardcode credentials** — Use environment variables or secret managers:
    ```bash
@@ -56,10 +56,10 @@ When connecting to PostgreSQL in production:
    ```
 3. **Principle of least privilege** — Create application-specific roles with minimal permissions:
    ```sql
-   CREATE ROLE app_readonly LOGIN PASSWORD 'secure_password';
+   CREATE ROLE app_readonly LOGIN; -- provision credential through approved secret manager
    GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_readonly;
    ```
-4. **Use connection pooling** — Configure PgBouncer or use built-in connection pooling (PG16+) to limit connections.
+4. **Use connection pooling** — Use a deployment-appropriate pool such as PgBouncer or an existing driver pool to limit connections.
 
 ## Core Rules
 
@@ -242,7 +242,7 @@ CREATE TABLE events_us PARTITION OF events FOR VALUES IN ('us-east', 'us-west');
 CREATE TABLE metrics PARTITION BY HASH (user_id);
 ```
 
-**Limitations**: No global UNIQUE constraints — include partition key in PK/UNIQUE. FKs from partitioned tables not supported.
+**Limitations**: No global UNIQUE constraints — include partition key in PK/UNIQUE. Check the installed major version; current supported PostgreSQL versions permit foreign keys on partitioned tables with constraints.
 
 ## Generated Columns
 
@@ -276,7 +276,7 @@ CREATE INDEX CONCURRENTLY ON orders (user_id);
 
 -- Safe column addition with non-volatile default
 ALTER TABLE orders ADD COLUMN status TEXT NOT NULL DEFAULT 'PENDING';
--- NOTE: volatile defaults (now(), gen_random_uuid()) rewrite entire table
+-- NOTE: volatile defaults (clock_timestamp(), gen_random_uuid()) rewrite entire table
 
 -- Drop constraints before columns
 ALTER TABLE orders DROP CONSTRAINT orders_status_check;
@@ -322,11 +322,11 @@ CREATE INDEX profiles_attrs_gin ON profiles USING GIN (attrs);
 
 ## Pitfalls
 
-1. **Missing FK indexes** — PostgreSQL does NOT auto-create indexes on FK columns. Without them, deletes on the parent table lock the entire child table. Always add: `CREATE INDEX ON orders (user_id);`
+1. **Missing FK indexes** — PostgreSQL does NOT auto-create indexes on FK columns. Without them, referenced-row deletes/updates can require expensive scans of referencing rows. Always add: `CREATE INDEX ON orders (user_id);`
 2. **Using `VARCHAR(n)` instead of `TEXT`** — `VARCHAR(n)` adds a length check but no performance benefit. Use `TEXT` with `CHECK (LENGTH(col) <= n)` if you need a limit.
 3. **Using `TIMESTAMP` instead of `TIMESTAMPTZ`** — `TIMESTAMP` without timezone causes data corruption when servers or clients are in different timezones. Always use `TIMESTAMPTZ`.
 4. **Using `SERIAL` instead of `IDENTITY`** — `SERIAL` has permission gaps and is not SQL-standard. Use `BIGINT GENERATED ALWAYS AS IDENTITY`.
-5. **Adding `NOT NULL` columns with volatile defaults** — `ALTER TABLE ADD COLUMN col TIMESTAMPTZ NOT NULL DEFAULT now()` rewrites the entire table. Add as nullable first, backfill, then add `NOT NULL`.
+5. **Adding `NOT NULL` columns with volatile defaults** — `ALTER TABLE ADD COLUMN col TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp()` rewrites the entire table. Add as nullable first, backfill, then add `NOT NULL`.
 
 ## Verification
 
@@ -351,9 +351,11 @@ CREATE INDEX profiles_attrs_gin ON profiles USING GIN (attrs);
    ```
 3. **Migration runs without locking:**
    ```sql
-   -- Test in transaction, then rollback
-   BEGIN;
-   CREATE INDEX CONCURRENTLY ON my_table (my_column);  -- Note: can't run in transaction
-   ROLLBACK;
-   -- Use CREATE INDEX CONCURRENTLY outside transactions
+   -- In a disposable database only, outside an explicit transaction:
+   CREATE INDEX CONCURRENTLY ON my_table (my_column);
+   -- Inspect pg_index.indisvalid and concurrent-write behavior; a failed build may leave an invalid index.
    ```
+
+## Cross-References
+
+[PostgreSQL authentication configuration](https://www.postgresql.org/docs/current/auth-pg-hba-conf.html), [ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html), [CREATE INDEX](https://www.postgresql.org/docs/current/sql-createindex.html). Use installed server major-version documentation and an approved disposable migration fixture; never infer permission to change production HBA, roles, schema, or drop objects.

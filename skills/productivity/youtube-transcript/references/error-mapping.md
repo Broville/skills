@@ -12,8 +12,8 @@ source of truth; this file is the documentation the agent reads.
 || `TranscriptsDisabled` | `ERROR: TRANSCRIPTS_DISABLED` | 1 | "The creator has disabled captions on this video, so there's no transcript to fetch." |
 || `NoTranscriptFound` | `ERROR: NO_TRANSCRIPT_FOUND` | 1 | "No captions available in the requested language(s). Try --list to see what's offered." |
 || `AgeRestricted` | `ERROR: AGE_RESTRICTED` | 1 | "This video is age-restricted. The library can't authenticate to bypass that right now (YouTube cookie auth is broken upstream)." |
-|| `IpBlocked` | `ERROR: RATE_LIMITED` | 1 | "YouTube is rate-limiting from this network. Wait a few minutes, or try from a different network." |
-|| `RequestBlocked` | `ERROR: RATE_LIMITED` | 1 | "YouTube is blocking requests from this network. Wait a few minutes, or try a different network." |
+|| `IpBlocked` | `ERROR: RATE_LIMITED` | 1 | "YouTube is rate-limiting from this network. Wait a few minutes, or stop and report denied access." |
+|| `RequestBlocked` | `ERROR: RATE_LIMITED` | 1 | "YouTube is blocking requests from this network. Wait a few minutes, or stop and report denied access." |
 || `PoTokenRequired` | `ERROR: PO_TOKEN_REQUIRED` | 1 | "YouTube is asking for a verification token. Retry in a few hours; there's nothing we can do client-side." |
 || `NotTranslatable` | `ERROR: NOT_TRANSLATABLE` | 1 | "The selected transcript is auto-generated and can't be translated. Try fetching the source language instead." |
 || any other exception | `ERROR: UNKNOWN: <class name>` | 1 | "Transcript fetch failed with an unexpected error: `<class name>`. Try again, or open an issue if it persists." |

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-cli-creator",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Build composable command-line tools from API docs, OpenAPI specs, curl examples, SDKs, or existing scripts. Produces durable, installable CLIs in Python, TypeScript, or Rust.",
   "author": {
     "name": "Broville",

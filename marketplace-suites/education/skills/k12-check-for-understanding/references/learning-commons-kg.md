@@ -1,7 +1,7 @@
 
 # Learning Commons KG — call sequences for k12-check-for-understanding
 
-Used by Step 2 **only when the connector is available**; otherwise follow SKILL.md's not-connected
+Used by Step 2 **only when the connector is available and explicitly authorized for the needed standard-only query**; otherwise follow SKILL.md's not-connected
 branch. Calling the KG when connected is mandatory. Every call runs **before any item
 is designed**, and no raw results reach chat.
 
@@ -60,8 +60,7 @@ standard as a whole. If fewer than three are relevant, fill the remaining slots 
 knowledge; never manufacture a documented error. Record for each whether it is a **prerequisite gap**
 or an **on-grade confusion**.
 
-**Attribution:** none of these sources — publishers, curricula, research datasets alike — is named in
-either file or in any chat message (SKILL.md's data-use guardrail).
+**Attribution:** identify sources actually used and any evidence gaps in the teacher guide or response, preserving required attribution and protecting student privacy. The student-facing item need not repeat the source list.
 
 ---
 

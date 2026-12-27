@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Design a structured outdoor learning sequence embedding curriculum objectives in an available outdoor space. Use when planning lessons in school grounds, parks, or local natural environments."]'
   inputs: '[{"name": "learning_objective", "description": "The specific curriculum content or skill students will learn — what the outdoor activity is FOR, educationally", "required": true}, {"name": "outdoor_space", "description": "The available outdoor space — school grounds, local park, woodland, field, playground, garden", "required": true}, {"name": "student_level", "description": "Age/year group", "required": false}, {"name": "subject_area", "description": "The curriculum subject", "required": false}, {"name": "class_size", "description": "Number of students and available adult support", "required": false}, {"name": "time_available", "description": "How long the outdoor session lasts", "required": false}, {"name": "weather_constraints", "description": "Season, typical weather, any constraints", "required": false}, {"name": "risk_factors", "description": "Known risks — traffic, water, terrain, student needs", "required": false}]'
   outputs: '[{"name": "outdoor_sequence", "description": "The complete outdoor learning sequence — indoor preparation, outdoor activity, indoor follow-up"}, {"name": "learning_design", "description": "How the outdoor element serves the learning objective — what can be learned outside that cannot be learned inside"}, {"name": "safety_framework", "description": "Risk-benefit assessment, safety procedures, adult roles"}, {"name": "indoor_outdoor_continuity", "description": "How the indoor and outdoor elements connect — the outdoor learning is not a separate activity but part of a coherent sequence"}]'
   tags: '["homeschool", "education", "outdoor-learning", "EEF", "Rickinson", "outside-classroom", "fieldwork", "nature", "experiential"]'
-  related-skills: '[]'
+  related-skills: "[\"arts-crafts\",\"scope-and-sequence-designer\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/environmental-experiential-learning/outdoor-learning-sequence-designer/SKILL.md
   display-name: Outdoor Learning

@@ -5,13 +5,13 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["Building or fixing drag, swipe, sheet, drawer, pull-to-refresh, reorder, or hold interactions","A gesture feels laggy, disconnected, jumps on release, or cannot be interrupted"]'
-  inputs: '[]'
-  outputs: '[]'
+  inputs: "[{\"name\":\"gesture_target\",\"description\":\"Interaction, device/input mode and desired gesture behavior\",\"required\":true}]"
+  outputs: "[{\"name\":\"gesture_evidence\",\"description\":\"Gesture implementation/review and actual interaction checks\"}]"
   tags: '["ui","gestures","motion","touch"]'
-  related-skills: '[]'
+  related-skills: "[\"mobile-native\",\"mobile-responsiveness\",\"review-animations\"]"
   source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
   source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/gestures"
 ---

@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Design a structured goal-setting protocol using SMART or implementation-intention frameworks for students. Use when launching units, projects, or developing student self-direction habits."]'
   inputs: '[{"name": "learning_context", "description": "The unit, project, or task students are setting goals for", "required": true}, {"name": "student_level", "description": "Age/year group and goal-setting experience level", "required": true}, {"name": "timeframe", "description": "Duration over which goals will be pursued", "required": true}, {"name": "goal_type", "description": "Process goals, outcome goals, or both", "required": false}, {"name": "student_profiles", "description": "From context engine: self-efficacy levels, previous goal-setting data", "required": false}, {"name": "success_criteria", "description": "From context engine: rubric or assessment criteria for the task", "required": false}, {"name": "subject_area", "description": "Subject context", "required": false}]'
   outputs: '[{"name": "protocol", "description": "Step-by-step goal-setting protocol with teacher script and student templates"}, {"name": "goal_examples", "description": "Modelled examples of weak vs. strong goals for this context"}, {"name": "monitoring_checkpoints", "description": "Scheduled check-in points for goal progress review"}, {"name": "student_template", "description": "Copy-pasteable goal-setting template for students"}]'
   tags: '["homeschool", "education", "goal-setting", "motivation", "self-regulation", "planning", "self-efficacy"]'
-  related-skills: '[]'
+  related-skills: "[\"student-feedback-writer\",\"homeschool-weekly-review\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/self-regulated-learning/goal-setting-protocol-designer/SKILL.md
   display-name: Learning Goal Setting

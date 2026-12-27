@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-security-ownership-map",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Analyze git history to build a people-to-files ownership graph, compute bus factor for security-sensitive code, and export CSV/JSON for visualization and risk analysis.",
   "author": {
     "name": "Broville",

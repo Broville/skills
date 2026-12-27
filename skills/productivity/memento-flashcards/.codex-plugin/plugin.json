@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-memento-flashcards",
-  "version": "2.0.0",
-  "description": "Spaced-repetition flashcard system — create cards from facts, review with adaptive scheduling, generate quizzes from YouTube transcripts, export/import as CSV. All data stored locally, no API keys required.",
+  "version": "2.0.1",
+  "description": "Create and review spaced-repetition flashcards from explicitly selected educational material in a user-authorized deck or local file. Use for card design, review scheduling, import/export and learner-directed practice; never treat general memory requests as deck mutations.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Memento Flashcards",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Education & Homeschool: install only memento-flashcards. Spaced-repetition flashcard system — create cards from facts, review with adaptive scheduling, generate quizzes from YouTube transcripts, export/import as CSV. All data stored locally, no API keys required. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Education & Homeschool: install only memento-flashcards. Create and review spaced-repetition flashcards from explicitly selected educational material in a user-authorized deck or local file. Use for card design, review scheduling, import/export and learner-directed practice; never treat general memory requests as deck mutations. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Education & Homeschool",
     "capabilities": []

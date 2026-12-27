@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-k12-check-for-understanding",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Creates a Check for Understanding (CFU) for a math topic or standard: 1–3 targeted formative items whose distractors come from documented student misconceptions, plus a teacher guide routing each likely response to a specific next instructional step. Use when the educator requests k12 check for understanding.",
   "author": {
     "name": "Broville",

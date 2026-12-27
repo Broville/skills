@@ -5,16 +5,17 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["User explicitly asks for UI variants, design exploration, or a visual picker","Building an isolated prototype before promoting a selected direction"]'
-  inputs: '[]'
-  outputs: '[]'
+  inputs: "[{\"name\":\"prototype_brief\",\"description\":\"Component or interaction and design goals\",\"required\":true}]"
+  outputs: "[{\"name\":\"prototype_choices\",\"description\":\"Distinct validated preview variants and selected direction\"}]"
   tags: '["ui","prototype","design","exploration"]'
-  related-skills: '[]'
+  related-skills: "[\"ux-first-design\",\"development-field-guide\",\"showcase-handoff\"]"
   source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
   source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/prototype"
 ---
+
 # Prototyping Variants
 
 ## Description
@@ -37,7 +38,7 @@ Divergence is not an excuse to drop the craft bar. Every variant individually me
 2. **Variants diverge on a named axis** — layout, density, personality, motion, interaction model. Before building, you must be able to state each variant's axis in a phrase. Sharing the project's tokens is not convergence; variants *should* feel native to the product.
 3. **Every variant fully works.** Real interactions, real motion, realistic content — actual product-shaped copy, plausible names and numbers. No lorem ipsum, no dead buttons, no "imagine this part".
 4. **The picker is chrome, not a contestant.** Its exact markup, styles, and behavior are specified in [PICKER.md](PICKER.md) — copy them verbatim. Its look is not a design decision and never adapts to the project.
-5. **Clean up after the choice.** When a winner is promoted, delete the prototype surface unless the user asks to keep it.
+5. **Clean up after the choice.** Preserve the prototype and review evidence unless cleanup of only newly generated prototype files is explicitly covered by the user’s request.
 
 ## Workflow
 
@@ -90,7 +91,7 @@ Close with where the picker is running (URL or file path) and the keys to flip.
 
 ### Phase 6 — Promote on selection
 
-When the user picks: integrate that variant where it belongs, following the project's existing conventions (file layout, naming, token usage), then delete the prototype surface per Hard Rule 5. If the user instead wants another round, keep the harness and run Phase 3 again, diverging *around* the direction they gravitated to.
+When the user picks: integrate that variant where it belongs, following the project's existing conventions (file layout, naming, token usage), then retain or explicitly scope cleanup of the prototype per Hard Rule 5. If the user instead wants another round, keep the harness and run Phase 3 again, diverging *around* the direction they gravitated to.
 
 ## Invocation Variants
 
@@ -99,7 +100,7 @@ When the user picks: integrate that variant where it belongs, following the proj
 | `<description>` | Full workflow: scope → recon → 3 variants → picker → wait for choice |
 | `<description> x5` | Same, with that many variants (capped at 5) |
 | `riff <variant>` | New round: keep the harness, generate a fresh set diverging around the named variant's direction |
-| `keep <variant>` | Promote that variant into the codebase and delete the prototype surface |
+| `keep <variant>` | Promote selected variant subject to project gates; preserve prototype unless cleanup authorized |
 | `keep <variant>, leave the picker` | Promote, but keep the prototype surface around |
 
 ## Tone

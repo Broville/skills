@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-spec-driven-development",
-  "version": "2.0.0",
-  "description": "Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exi...",
+  "version": "2.0.1",
+  "description": "Translate ambiguous requirements into an agreed, testable specification, plan and acceptance criteria before substantial implementation. Use for new features or major changes, not simple unambiguous fixes.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Spec Driven Development",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only spec-driven-development. Creates specs before coding. Use when starting a new project, feature, or significant change and no specification exi... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only spec-driven-development. Translate ambiguous requirements into an agreed, testable specification, plan and acceptance criteria before substantial implementation. Use for new features or major changes, not simple unambiguous fixes. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

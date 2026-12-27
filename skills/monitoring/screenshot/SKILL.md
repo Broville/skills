@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to take a screenshot or capture the screen\",\"User asks to verify what is displayed on screen\",\"Visual verification of a GUI application is needed\",\"User asks to document or record the current desktop state\"]"
   inputs: "[{\"name\":\"path\",\"description\":\"Output file path for the screenshot (defaults to auto-generated in ~/Pictures/Screenshots or /tmp)\",\"required\":false},{\"name\":\"region\",\"description\":\"Crop region as x,y,width,height in pixels\",\"required\":false},{\"name\":\"active_window\",\"description\":\"Capture only the currently focused window\",\"required\":false}]"
@@ -31,7 +31,7 @@ Capture desktop screenshots on Linux systems. Automatically detects whether the 
 
 ### X11 sessions
 
-Install at least one of:
+Use an installed approved tool. If missing, the following package-manager examples require explicit authorization and should run only in the appropriate isolated environment:
 
 ```bash
 # scrot (recommended — lightweight, supports regions and active window)
@@ -50,6 +50,8 @@ sudo pacman -S imagemagick            # Arch Linux
 ```
 
 ### Wayland sessions
+
+The same explicit installation authorization applies.
 
 ```bash
 # grim (standard Wayland screenshot tool)
@@ -202,3 +204,5 @@ file output/screen.png
 ## Cross-References
 
 - **pdf** (`productivity/pdf`) — For incorporating screenshots into PDF documents
+
+Confirm exact window or region and data audience before capture. Use the narrowest necessary scope; do not fall back to the entire display if a narrower capture fails. The helper writes a validated PNG to a new output path and refuses overwrites; choose an authorized location and check actual screenshot for unrelated sensitive content before sharing.

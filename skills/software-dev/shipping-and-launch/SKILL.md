@@ -1,15 +1,15 @@
 ---
 name: "shipping-and-launch"
-description: "Prepares production launches. Use when preparing to deploy to production. Use when you need a pre-launch checklist,..."
+description: "Prepare a verified release with exact candidate identity, pre-launch checks, staged rollout, monitoring, recovery and user acceptance. Use for deployment readiness and controlled production launch."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to deploy a feature to production\",\"User needs a pre-launch checklist or rollback plan\",\"User mentions staged rollout, canary, feature flags, or production monitoring\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"release_candidate\",\"description\":\"Exact candidate, environment, release gates and recovery plan\",\"required\":true}]"
+  outputs: "[{\"name\":\"launch_receipt\",\"description\":\"Verified readiness or precise remaining blockers\"}]"
   tags: "[\"deployment\",\"launch\",\"observability\",\"production\"]"
   related-skills: "[\"deployment-procedures\",\"verification-before-completion\"]"
   source: "addyosmani/agent-skills@main (MIT)"
@@ -272,7 +272,7 @@ Every deployment needs a rollback plan before it happens:
 3. Communicate: notify team of rollback
 
 ### Database Considerations
-- Migration [X] has a rollback: `npx prisma migrate rollback`
+- Migration [X] has a rollback: a verified, version-specific restore or forward-fix procedure; Prisma migrate resolve marks migration history and does not reverse SQL
 - Data inserted by new feature: [preserved / cleaned up]
 
 ### Time to Rollback
@@ -281,10 +281,10 @@ Every deployment needs a rollback plan before it happens:
 - Database rollback: < 15 minutes
 ```
 ## Cross-References
-- For the project-wide Definition of Done that every change must clear before this checklist, see `references/definition-of-done.md`
-- For security pre-launch checks, see `references/security-checklist.md`
-- For performance pre-launch checklist, see `references/performance-checklist.md`
-- For accessibility verification before launch, see `references/accessibility-checklist.md`
+- For the project-wide Definition of Done that every change must clear before this checklist, see the project’s actual Definition of Done and `verification-before-completion`
+- For security pre-launch checks, see `security-best-practices`
+- For performance pre-launch checklist, see `performance-optimization`
+- For accessibility verification before launch, see `web-accessibility`
 
 ## Common Rationalizations
 
@@ -325,6 +325,11 @@ After deploying:
 - [ ] Logs are flowing
 - [ ] Rollback tested or verified ready
 
+- [ ] All pre-launch checklist items are complete.
+- [ ] Feature flag is OFF at deploy time and rollout percentages are logged.
+- [ ] Rollback command or procedure is documented and tested.
+- [ ] Health checks, error rates, and latency are within thresholds 30 minutes after each rollout stage.
+
 ## Steps
 
 Follow the methodology and concrete checks laid out in the sections above.
@@ -335,14 +340,8 @@ Follow the methodology and concrete checks laid out in the sections above.
 - Skipping post-deploy monitoring before increasing rollout percentage.
 - Leaving feature flags in code after full rollout.
 
-## Verification
-
-- [ ] All pre-launch checklist items are complete.
-- [ ] Feature flag is OFF at deploy time and rollout percentages are logged.
-- [ ] Rollback command or procedure is documented and tested.
-- [ ] Health checks, error rates, and latency are within thresholds 30 minutes after each rollout stage.
-
 ## Cross-References
 
 See the related skills listed in the frontmatter.
 
+When applicable, track one actual selected issue and one scoped PR; preserve project gates and real evidence. Before calling a build ready, obtain exact revision/test receipts, verify the direct artifact or live version, use `showcase-handoff`, and keep user acceptance separate from technical completion. User-visible changes require the project’s actual Field Guide or documented limitation.

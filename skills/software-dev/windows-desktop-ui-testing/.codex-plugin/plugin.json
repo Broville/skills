@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-windows-desktop-ui-testing",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Create repeatable Windows UI Automation tests and visual evidence for packaged desktop applications, with an explicit framework-compatibility pilot.",
   "author": {
     "name": "Broville",

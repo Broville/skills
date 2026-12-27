@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-sentry",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Inspect Sentry issues and events, summarize production errors, and pull Sentry health data using the read-only Sentry CLI. Focus on understanding, not writing, production incidents.",
   "author": {
     "name": "Broville",

@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-documentation-and-adrs",
-  "version": "2.0.0",
-  "description": "Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features...",
+  "version": "2.0.1",
+  "description": "Write maintainable technical documentation, architectural decision records, API contracts and changelogs. Use when recording consequential design choices or shipping changes; avoid redundant comments.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Documentation And Adrs",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Writing & Documents: install only documentation-and-adrs. Records decisions and documentation. Use when making architectural decisions, changing public APIs, shipping features... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Writing & Documents: install only documentation-and-adrs. Write maintainable technical documentation, architectural decision records, API contracts and changelogs. Use when recording consequential design choices or shipping changes; avoid redundant comments. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Writing & Documents",
     "capabilities": []

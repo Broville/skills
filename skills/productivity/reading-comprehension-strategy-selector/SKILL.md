@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Select and sequence reading comprehension strategies matched to a specific text''s challenges and demands. Use when students struggle with a text or need targeted reading support."]'
   inputs: '[{"name": "text_description", "description": "A description of the text students will read — genre, topic, length, and key challenges", "required": true}, {"name": "reader_challenge", "description": "The specific comprehension difficulty students are likely to face with this text", "required": true}, {"name": "student_level", "description": "Age/year group and current reading competence", "required": true}, {"name": "reading_purpose", "description": "Why students are reading this text — e.g. to extract information, to analyse, to enjoy, to compare", "required": false}, {"name": "student_profiles", "description": "From context engine: reading levels, decoding ability, EAL status", "required": false}, {"name": "subject_area", "description": "The curriculum subject — strategy selection varies by discipline", "required": false}, {"name": "text_extract", "description": "A short extract from the actual text to enable more precise strategy recommendations", "required": false}]'
   outputs: '[{"name": "recommended_strategies", "description": "2–3 strategies selected for this text and reader challenge, with rationale"}, {"name": "implementation_guide", "description": "Step-by-step guide for teaching each strategy with this text — before, during, and after reading"}, {"name": "teacher_modelling_script", "description": "A brief think-aloud script showing the teacher modelling the primary strategy"}, {"name": "strategy_pitfalls", "description": "What can go wrong with strategy instruction and how to avoid it"}]'
   tags: '["homeschool", "education", "reading", "comprehension", "strategy-instruction", "reciprocal-teaching", "metacognition"]'
-  related-skills: '[]'
+  related-skills: "[\"disciplinary-writing-scaffold\",\"k12-lesson-prep\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/literacy-critical-thinking/reading-comprehension-strategy-selector/SKILL.md
   display-name: Reading Comprehension

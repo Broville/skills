@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville contributors"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: "[\"A written brief needs a strong visual direction before frontend implementation\",\"A landing page, portfolio, editorial page, or marketing surface looks generic or templated\",\"A redesign needs an intentional hierarchy, palette, typography, spacing, or motion language\"]"
   inputs: "[{\"name\":\"design_brief\",\"description\":\"Product, audience, brand, constraints, and desired visual character\",\"required\":true},{\"name\":\"existing_interface\",\"description\":\"Existing code, screenshots, tokens, or design system to preserve when applicable\",\"required\":false}]"
@@ -79,7 +79,7 @@ The full upstream taste playbook is vendored at `references/taste-playbook.md`. 
 ## Pitfalls
 
 - **Aesthetic before context:** A fashionable treatment can still be wrong for the audience, product, or trust level. Read the product first.
-- **Playbook literalism:** The upstream playbook contains React, Next.js, and Tailwind defaults. They do not authorize changing the repository's stack or dependencies.
+- **Playbook literalism:** The upstream playbook contains React, Next.js, and Tailwind defaults. They do not authorize changing the repository's stack or dependencies. Optional installation commands in the retained upstream playbook are examples only: use existing reviewed tools unless the user authorizes the specific dependency and destination; never copy credentials or placeholders into a real configuration.
 - **Erasing product identity:** A redesign should refine recognizable brand assets unless replacement is explicitly requested.
 - **Decorative complexity:** Asymmetry, motion, glass, and large type need a communicative purpose and accessible fallback.
 - **Static-only polish:** A beautiful success-state screenshot is incomplete when the real interface has loading, failure, focus, long-content, or empty states.

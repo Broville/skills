@@ -1,15 +1,15 @@
 ---
 name: "mobile-responsiveness"
-description: "Build responsive, mobile-first web applications. Use when implementing responsive layouts, touch interactions,..."
+description: "Make web interfaces usable across narrow and wide viewports, touch and keyboard input, safe areas and orientation changes. Use for responsive layout implementation and rendered mobile compatibility review."
 license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to make a web app responsive or mobile-first\",\"User mentions breakpoints, viewport, touch interactions, or safe areas\",\"User needs mobile navigation or fluid typography\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"responsive_scope\",\"description\":\"Interface and expected viewport/input profiles\",\"required\":true}]"
+  outputs: "[{\"name\":\"responsive_evidence\",\"description\":\"Measured layout and input behavior across supported sizes\"}]"
   tags: "[\"responsive\",\"mobile\",\"css\",\"frontend\"]"
   related-skills: "[\"verification-before-completion\"]"
   source: "hoodini/ai-agents-skills@master (MIT)"
@@ -269,4 +269,3 @@ Follow the methodology and concrete checks laid out in the sections above.
 ## Cross-References
 
 See the related skills listed in the frontmatter.
-

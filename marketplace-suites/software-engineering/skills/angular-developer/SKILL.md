@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville contributors"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: "[\"User asks to create, review, debug, test, or modernize an Angular application\",\"Work involves Angular components, Signals, forms, dependency injection, routing, SSR, styling, or CLI tooling\",\"An Angular change needs current framework-specific architecture or API guidance\"]"
   inputs: "[{\"name\":\"target\",\"description\":\"Angular workspace, application, library, route, component, or change set in scope\",\"required\":true},{\"name\":\"requested_outcome\",\"description\":\"Feature, defect, migration, review, or architecture outcome to deliver\",\"required\":true}]"
@@ -42,10 +42,10 @@ Build, review, test, and modernize Angular applications using task-routed guidan
 
 3. Define the behavior and compatibility boundary before implementation: affected application/library, browser and rendering mode, public component/service contract, data and error states, accessibility behavior, and migration impact.
 
-4. Use the workspace's installed Angular CLI and package manager for supported generators and migrations. For a user-requested new project, use an explicitly requested Angular version when given; otherwise use the current stable CLI without a global installation requirement.
+4. Use the workspace's installed Angular CLI and package manager for supported generators and migrations. For a user-requested new project, use an explicitly requested Angular version when given; otherwise resolve the compatible stable version from official release docs, record the exact release, and ask before installing it. Use the approved isolated package environment.
 
    ```bash
-   npx --yes @angular/cli@<requested-version-or-latest> new <app-name> --interactive=false
+   <approved-installed-angular-cli> new <app-name> --interactive=false
    ```
 
    Expected result: the CLI creates a buildable workspace using the selected version. Choose routing, SSR, styles, tests, and AI configuration from the user's requirements rather than adding every option.

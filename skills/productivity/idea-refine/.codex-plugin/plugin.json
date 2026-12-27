@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-idea-refine",
-  "version": "2.0.0",
-  "description": "Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an...",
+  "version": "2.0.1",
+  "description": "Turn a rough idea into a clear, testable concept through focused questions, contrasting alternatives, assumptions, trade-offs and a concise one-page recommendation. Use before implementation or when direction is uncertain.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -18,7 +18,7 @@
   "interface": {
     "displayName": "Idea Refine",
     "shortDescription": "Productivity · single skill",
-    "longDescription": "Productivity: install only idea-refine. Refines raw ideas into sharp, actionable concepts through structured divergent and convergent thinking. Use when an... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Productivity: install only idea-refine. Turn a rough idea into a clear, testable concept through focused questions, contrasting alternatives, assumptions, trade-offs and a concise one-page recommendation. Use before implementation or when direction is uncertain. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Productivity",
     "capabilities": []

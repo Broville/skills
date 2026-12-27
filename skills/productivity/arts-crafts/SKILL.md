@@ -5,13 +5,13 @@ license: MIT
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from Jellypod-Inc
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Plan age-calibrated craft projects for kids ages 2-10 — supply list, step-by-step instructions, safety notes, mess level, prep time, variations, cleanup, and learning connections. Use when the educator requests arts crafts."]'
   inputs: '[{"name": "activity-context", "description": "Theme, age band, available materials and adult supervision constraints.", "required": true}]'
   outputs: '[{"name": "craft-plan", "description": "Age-calibrated supply list, sequenced instructions, safety, cleanup and learning connections."}]'
   tags: '["homeschool", "education"]'
-  related-skills: '[]'
+  related-skills: "[\"k12-lesson-prep\"]"
   source: Jellypod-Inc/school-skills@cd484795e924e454caafd13ddc25c1ec76c48718
   source-url: https://github.com/Jellypod-Inc/school-skills/blob/cd484795e924e454caafd13ddc25c1ec76c48718/skills/arts-crafts/SKILL.md
 ---

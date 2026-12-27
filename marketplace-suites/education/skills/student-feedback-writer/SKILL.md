@@ -5,13 +5,13 @@ license: MIT
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from SkillMedev
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Write specific evidence-based feedback using Glow-Grow-Go. Use when an educator provides student work and requests comments, revision guidance or progress-report narratives."]'
   inputs: '[{"name": "student-work", "description": "Actual learner work or representative excerpts.", "required": true}, {"name": "assignment-criteria", "description": "Assignment prompt, learning objective or rubric used to judge the work.", "required": true}]'
   outputs: '[{"name": "feedback", "description": "Evidence-specific Glow-Grow-Go feedback with one improvement priority."}, {"name": "review-flags", "description": "Sensitive or uncertain comments needing educator review."}]'
   tags: '["homeschool", "education"]'
-  related-skills: '[]'
+  related-skills: "[\"error-analysis-protocol\",\"criterion-referenced-rubric-generator\"]"
   source: SkillMedev/educators-toolkit@82b4a73c6b4347cc1ce71dc6a6a050a9a6c37504
   source-url: https://github.com/SkillMedev/educators-toolkit/blob/82b4a73c6b4347cc1ce71dc6a6a050a9a6c37504/skills/student-feedback-writer/SKILL.md
   display-name: Student Feedback

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-k12-lesson-prep",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Prepare to teach an existing K-12 lesson by working its key task and anticipating student reasoning. Use when an educator asks to prepare for or understand a lesson; produce a short teacher-only prep note.",
   "author": {
     "name": "Broville",

@@ -22,6 +22,7 @@ import json
 import os
 import shutil
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -55,7 +56,7 @@ def timestamp() -> str:
 
 def default_output_path(mode: str) -> Path:
     if mode == "temp":
-        return Path(f"/tmp/screenshot-{timestamp()}.png")
+        return Path(tempfile.gettempdir()) / f"screenshot-{timestamp()}.png"
     # Default save location
     pictures = Path.home() / "Pictures" / "Screenshots"
     pictures.mkdir(parents=True, exist_ok=True)
@@ -198,6 +199,8 @@ def main() -> None:
         help="print detected display server type and exit",
     )
     args = parser.parse_args()
+    if args.active_window and args.region is not None:
+        parser.error("choose either active window or region, not both")
 
     display_server = detect_display_server()
 
@@ -218,26 +221,36 @@ def main() -> None:
         output = Path(args.path)
         if output.suffix == "":
             output = output.with_suffix(".png")
+        elif output.suffix.lower() != ".png":
+            parser.error("output must be a PNG path")
         output.parent.mkdir(parents=True, exist_ok=True)
     else:
         output = default_output_path(args.mode)
 
-    # Dispatch to display-server-specific capture
-    if display_server == "wayland":
-        capture_wayland(output, args)
-    elif display_server == "x11":
-        capture_x11(output, args)
-    else:
-        sys.exit(
-            "No display server detected. Set DISPLAY (X11) or WAYLAND_DISPLAY (Wayland) "
-            "environment variable, or use Xvfb for headless capture."
-        )
-
-    # Verify output
-    if output.exists() and output.stat().st_size > 0:
-        print(str(output))
-    else:
-        sys.exit(f"screenshot capture failed: {output} is empty or missing")
+    # Refuse an existing target (including broken symlinks). Capture into an
+    # owned temporary sibling; publish with exclusive hard-link creation.
+    if output.exists() or output.is_symlink():
+        sys.exit("output already exists; choose a new filename")
+    if display_server not in ("wayland", "x11"):
+        sys.exit("No supported display server detected")
+    with tempfile.TemporaryDirectory(prefix="capture-", dir=output.parent) as directory:
+        temporary = Path(directory) / "capture.png"
+        if display_server == "wayland":
+            capture_wayland(temporary, args)
+        else:
+            capture_x11(temporary, args)
+        if not temporary.is_file() or temporary.stat().st_size < 24:
+            sys.exit("screenshot capture failed: empty or missing output")
+        with temporary.open("rb") as handle:
+            if handle.read(8) != b"\x89PNG\r\n\x1a\n":
+                sys.exit("screenshot capture failed: invalid PNG signature")
+        try:
+            os.link(temporary, output)
+        except FileExistsError:
+            sys.exit("output appeared during capture; nothing overwritten")
+        except OSError as exc:
+            sys.exit(f"could not safely create screenshot at selected output: {exc}")
+    print(str(output))
 
 
 if __name__ == "__main__":

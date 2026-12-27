@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-mobile-responsiveness",
-  "version": "2.0.0",
-  "description": "Build responsive, mobile-first web applications. Use when implementing responsive layouts, touch interactions,...",
+  "version": "2.0.1",
+  "description": "Make web interfaces usable across narrow and wide viewports, touch and keyboard input, safe areas and orientation changes. Use for responsive layout implementation and rendered mobile compatibility review.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -20,7 +20,7 @@
   "interface": {
     "displayName": "Mobile Responsiveness",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Desktop & Mobile: install only mobile-responsiveness. Build responsive, mobile-first web applications. Use when implementing responsive layouts, touch interactions,... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Desktop & Mobile: install only mobile-responsiveness. Make web interfaces usable across narrow and wide viewports, touch and keyboard input, safe areas and orientation changes. Use for responsive layout implementation and rendered mobile compatibility review. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Desktop & Mobile",
     "capabilities": []

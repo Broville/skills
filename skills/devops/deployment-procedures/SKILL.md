@@ -5,11 +5,11 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"About to deploy code to any environment\",\"Setting up deployment pipelines or processes\",\"Planning rollback strategies\",\"Recovering from a failed deployment\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"release_candidate\",\"description\":\"Approved immutable candidate, target and environment-specific gates\",\"required\":true}]"
+  outputs: "[{\"name\":\"release_verification\",\"description\":\"Preflight, actual deployment evidence and rollback/health status\"}]"
   tags: "[\"deployment\",\"devops\",\"rollback\",\"verification\"]"
   related-skills: "[\"github-actions-templates\",\"verification-before-completion\"]"
 ---
@@ -23,6 +23,8 @@ Deployment principles and decision-making for safe production releases. This ski
 ## Steps
 
 Use the platform selection and five-phase process below in order. Treat every checkpoint as a gate and stop when its evidence does not pass.
+
+Confirm the selected candidate, digest/revision, destination environment and deployment/rollback authority. Do not implicitly promote Canary to Production, overwrite unrelated environments, or trigger a backup/migration without scoped authorization. Use approved project commands, validate the exact deployed artifacts and access, and separate technical verification from PM acceptance. If user testing is expected, use `showcase-handoff` for exact build/version/link and evidence; user-visible releases should use `development-field-guide`.
 
 ## Platform Selection
 
@@ -96,7 +98,7 @@ curl -s -o /dev/null -w "%{http_code}" https://app.example.com/api/status
 ### Rollback Principles
 1. **Speed over perfection** — Rollback first, debug later
 2. **Don't compound errors** — One rollback, not multiple changes
-3. **Communicate** — Tell team what happened
+3. **Communicate** — Report to the user; send external team communications only with authorization
 4. **Post-mortem** — Understand why after stable
 
 ## Pitfalls

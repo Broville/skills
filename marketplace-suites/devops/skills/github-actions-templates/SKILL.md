@@ -5,11 +5,11 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"Setting up CI/CD with GitHub Actions\",\"Creating automated testing workflows\",\"Building and pushing Docker images\",\"Deploying from GitHub Actions\",\"Running security scans in CI pipelines\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"pipeline_context\",\"description\":\"Repository stack, desired workflow and permissions\",\"required\":true}]"
+  outputs: "[{\"name\":\"workflow_template\",\"description\":\"Reviewed YAML template and validation evidence before enabling\"}]"
   tags: "[\"github-actions\",\"ci-cd\",\"workflow\",\"testing\",\"docker\",\"security\"]"
   related-skills: "[\"deployment-procedures\",\"code-review-checklist\"]"
 ---
@@ -22,7 +22,7 @@ Create secure, reusable GitHub Actions workflows for testing, building, scanning
 
 ## Security Note: Pin Action Versions
 
-**Always pin GitHub Actions to a specific version tag or commit SHA.** Never use `@master` or `@main`.
+**Always pin GitHub Actions to a verified full-length commit SHA.** Never use `@master` or `@main`.
 
 ```yaml
 # INCORRECT — vulnerable to supply chain attacks
@@ -132,7 +132,7 @@ jobs:
 
 1. Identify the workflow type — test, build, deploy, or scan
 2. Create the YAML file in `.github/workflows/`
-3. Pin all action versions — use specific `@vX` tags
+3. Pin all action versions — use verified full-length commit SHAs
 4. Set required secrets in repo Settings > Secrets
 5. Test on a feature branch first
 6. Review security — check permissions and secret handling
@@ -151,3 +151,7 @@ jobs:
 1. **Workflow syntax valid**: `actionlint .github/workflows/your-workflow.yml`
 2. **All actions pinned**: `grep -r '@master\|@main' .github/workflows/` returns nothing
 3. **Workflow runs**: `gh workflow run your-workflow.yml && gh run list --workflow=your-workflow.yml`
+
+### Safe Adoption
+
+These are templates for review, not enabled workflows. Resolve dependencies to exact verified immutable commits/images and review upstream security advisories (including [Trivy release notice](https://github.com/aquasecurity/trivy-action/releases)); the legacy Semgrep Action is archived, use an approved local/current Semgrep runtime and reviewed configuration. Provision required scanner/runtime explicitly on a disposable runner; do not assume hosted runners contain them. Avoid injecting GitHub expressions into shell source: use environment variables quoted at invocation. Restrict job permissions, no untrusted PR code with secrets or privileged self-hosted runners, and never upload SARIF or enable scheduled/active staging scans without destination and scope approval. Test generated templates via static syntax, local fixture, then a feature branch with actual applicable checks; do not claim readiness from YAML validity alone.

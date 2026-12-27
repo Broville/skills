@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks about production errors or error monitoring\",\"User asks to inspect Sentry issues, events, or projects\",\"User mentions Sentry, error tracking, or production incidents\",\"User asks to summarize recent errors or health data from Sentry\",\"User wants to understand what went wrong in production\"]"
   inputs: "[{\"name\":\"org\",\"description\":\"Sentry organization slug (auto-detected from DSN or config if not specified)\",\"required\":false},{\"name\":\"project\",\"description\":\"Sentry project slug (auto-detected from DSN or config if not specified)\",\"required\":false},{\"name\":\"time_range\",\"description\":\"Time window for queries (default: 24h)\",\"required\":false},{\"name\":\"environment\",\"description\":\"Environment filter (default: production)\",\"required\":false},{\"name\":\"query\",\"description\":\"Sentry search query (e.g., \\\"is:unresolved level:error\\\")\",\"required\":false}]"
@@ -24,23 +24,11 @@ Query Sentry for production error data using the read-only `sentry` CLI. This sk
 
 - Sentry CLI installed and authenticated
 
-If the CLI is not installed:
-
-```bash
-# Install the Sentry CLI
-curl https://cli.sentry.dev/install -fsS | bash
-
-# Authenticate (interactive flow)
-sentry auth login
-
-# Verify authentication
-sentry auth status
-# Expected: "Authenticated as <user>" or token details displayed
-```
+If the current official `sentry` CLI is unavailable, use an authorized connected tool or verify exact release and installation prerequisites from [Sentry Toolkit](https://github.com/getsentry/toolkit). Obtain permission before installing a dependency or signing in; never pipe a downloaded install script into a shell.
 
 Or set the `SENTRY_AUTH_TOKEN` environment variable for non-interactive auth. **Never paste the full token in chat.** Set it locally and confirm when ready.
 
-The CLI auto-detects org/project from DSNs in `.env` files, source code, config defaults, and directory names. Only specify `<org>/<project>` if auto-detection fails or picks the wrong target.
+The CLI auto-detects org/project from DSNs in `.env` files, source code, config defaults, and directory names. Always confirm the exact selected host, organization and project; explicitly scope queries rather than relying on ambiguous auto-detection. Do not redirect credentials to a new host on auth failure. Check installed CLI command help for compatibility (legacy sentry-cli syntax is different).
 
 ## Steps
 

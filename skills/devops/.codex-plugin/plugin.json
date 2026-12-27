@@ -1,6 +1,6 @@
 {
   "name": "broville-devops",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Deployment, infrastructure, operations, security scanning, and incident audit workflows.",
   "author": {
     "name": "Broville",

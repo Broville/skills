@@ -39,79 +39,40 @@ from youtube_transcript_api._errors import (
     VideoUnavailable,
 )
 
-# Regexes used as a fallback / sanity check for URL forms. The parser
-# prefers urllib.parse for watch/mobile URLs and falls back to these for
-# embed/shorts/legacy/short/raw forms. Keep in sync with
-# references/url-formats.md.
-URL_PATTERNS = [
-    # youtube.com/watch?v=ID (with or without www, any params around it)
-    r"(?:^|[^A-Za-z0-9_-])youtube\.com/watch\?.*?v=([A-Za-z0-9_-]{10,11})(?:[&#]|$)",
-    # youtu.be/ID
-    r"(?:^|[^A-Za-z0-9_-])youtu\.be/([A-Za-z0-9_-]{10,11})(?:[?&#]|$)",
-    # youtube.com/embed/ID
-    r"youtube\.com/embed/([A-Za-z0-9_-]{10,11})(?:[?&#]|$)",
-    # youtube.com/v/ID (legacy)
-    r"youtube\.com/v/([A-Za-z0-9_-]{10,11})(?:[?&#]|$)",
-    # youtube.com/shorts/ID
-    r"youtube\.com/shorts/([A-Za-z0-9_-]{10,11})(?:[?&#]|$)",
-    # bare video ID
-    r"^([A-Za-z0-9_-]{10,11})$",
-]
-
+# Exact supported URL forms; no regex substring fallback for lookalike hosts.
 YOUTUBE_DOMAINS = {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"}
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}\Z")
 
 
 def extract_video_id(raw: str) -> str:
-    """Return the 10-11 character video ID from a URL or raw ID string."""
+    """Return an exact video ID or reject malformed/unapproved hosts."""
     raw = raw.strip()
-    if not raw:
-        raise InvalidVideoId("Input is empty")
-
-    # Plain video ID (no scheme, no slash)
-    if re.match(r"^[A-Za-z0-9_-]{10,11}$", raw):
+    if VIDEO_ID.fullmatch(raw):
         return raw
-
+    if not raw:
+        raise ValueError("Input is empty")
+    if "://" not in raw:
+        if not re.match(r"^(?:www\.|m\.)?youtube\.com/|^youtu\.be/", raw, re.I):
+            raise ValueError("Expected YouTube URL or video ID")
+        raw = "https://" + raw
     parsed = urlparse(raw)
-
-    # www.youtube.com / m.youtube.com / youtube.com / youtu.be
-    netloc = parsed.netloc.lower().lstrip("www.")
-    if parsed.scheme not in {"http", "https", ""}:
-        raise InvalidVideoId(f"Unsupported URL scheme: {parsed.scheme}")
-
-    if netloc in {"youtube.com", "m.youtube.com"} or parsed.netloc == "youtu.be":
-        if parsed.path.lower().startswith("/watch"):
-            query = parse_qs(parsed.query)
-            video_ids = query.get("v", [])
-            if video_ids:
-                candidate = video_ids[0]
-                if re.match(r"^[A-Za-z0-9_-]{10,11}$", candidate):
-                    return candidate
-                raise InvalidVideoId(f"Invalid video ID in query parameter: {candidate}")
-        elif parsed.path.lower().startswith("/shorts/"):
-            candidate = parsed.path.split("/")[2].split("?")[0]
-            if re.match(r"^[A-Za-z0-9_-]{10,11}$", candidate):
-                return candidate
-        elif parsed.path.lower().startswith("/embed/"):
-            candidate = parsed.path.split("/")[2].split("?")[0]
-            if re.match(r"^[A-Za-z0-9_-]{10,11}$", candidate):
-                return candidate
-        elif parsed.path.lower().startswith("/v/"):
-            candidate = parsed.path.split("/")[2].split("?")[0]
-            if re.match(r"^[A-Za-z0-9_-]{10,11}$", candidate):
-                return candidate
-        elif parsed.netloc == "youtu.be":
-            candidate = parsed.path.lstrip("/").split("?")[0]
-            if re.match(r"^[A-Za-z0-9_-]{10,11}$", candidate):
-                return candidate
-
-    # Fallback: try the combined regex list (covers pasted text that might
-    # contain other surrounding characters).
-    for pattern in URL_PATTERNS:
-        match = re.search(pattern, raw)
-        if match:
-            return match.group(1)
-
-    raise InvalidVideoId(f"Could not extract a valid YouTube video ID from: {raw}")
+    try:
+        if (parsed.scheme not in {"http", "https"} or parsed.hostname not in YOUTUBE_DOMAINS
+                or parsed.username or parsed.password or parsed.port not in (None, 80, 443)):
+            raise ValueError("Unsupported YouTube URL")
+    except ValueError:
+        raise ValueError("Unsupported YouTube URL") from None
+    if parsed.hostname == "youtu.be":
+        candidate = parsed.path.removeprefix("/")
+    elif parsed.path == "/watch":
+        values = parse_qs(parsed.query).get("v", [])
+        candidate = values[0] if len(values) == 1 else ""
+    else:
+        match = re.fullmatch(r"/(?:shorts|embed|v)/([A-Za-z0-9_-]{11})/?", parsed.path)
+        candidate = match.group(1) if match else ""
+    if not VIDEO_ID.fullmatch(candidate):
+        raise ValueError("Invalid YouTube video ID")
+    return candidate
 
 
 def build_canonical_url(video_id: str) -> str:
@@ -211,17 +172,17 @@ def handle_exception(exc: Exception) -> None:
     if isinstance(exc, AgeRestricted):
         print_error(
             "AGE_RESTRICTED",
-            "This video is age-restricted. The library can't authenticate to bypass that right now (YouTube cookie auth is broken upstream).",
+            "This video is age-restricted. Caption access is unavailable; use permitted supplied text or stop.",
         )
     if isinstance(exc, (IpBlocked, RequestBlocked)):
         print_error(
             "RATE_LIMITED",
-            "YouTube is rate-limiting from this network. Wait a few minutes, or try from a different network.",
+            "YouTube blocked or rate-limited caption requests. Respect the restriction and report unavailable captions.",
         )
     if isinstance(exc, PoTokenRequired):
         print_error(
             "PO_TOKEN_REQUIRED",
-            "YouTube is asking for a verification token. Retry in a few hours; there's nothing we can do client-side.",
+            "YouTube requires verification; caption access is blocked and no bypass is attempted.",
         )
     if isinstance(exc, NotTranslatable):
         print_error(
@@ -273,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         video_id = extract_video_id(args.url_or_video_id)
-    except InvalidVideoId as exc:
+    except (InvalidVideoId, ValueError) as exc:
         print_error(
             "INVALID_VIDEO_ID",
             "That doesn't look like a valid YouTube video ID or URL. Double-check the link.",

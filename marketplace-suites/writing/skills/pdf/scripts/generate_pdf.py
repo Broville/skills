@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+from xml.sax.saxutils import escape
 from pathlib import Path
 
 from reportlab.lib.pagesizes import letter
@@ -34,8 +35,13 @@ def main() -> None:
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
+    # Open a new file exclusively; existing files and symlinks are preserved.
+    try:
+        output_handle = output_path.open("xb")
+    except FileExistsError:
+        parser.exit(1, "Output already exists. Choose a new path.\n")
     doc = SimpleDocTemplate(
-        str(output_path),
+        output_handle,
         pagesize=letter,
         topMargin=0.75 * inch,
         bottomMargin=0.75 * inch,
@@ -49,11 +55,14 @@ def main() -> None:
     title_style = styles["Title"]
     body_style = styles["Normal"]
 
-    story.append(Paragraph(args.title, title_style))
+    story.append(Paragraph(escape(args.title), title_style))
     story.append(Spacer(1, 0.5 * inch))
-    story.append(Paragraph(args.body, body_style))
+    story.append(Paragraph(escape(args.body), body_style))
 
-    doc.build(story)
+    try:
+        doc.build(story)
+    finally:
+        output_handle.close()
     print(output_path)
 
 

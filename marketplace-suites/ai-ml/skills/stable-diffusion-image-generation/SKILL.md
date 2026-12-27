@@ -5,12 +5,12 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\"]"
   triggers: "[\"User asks to generate an image from a text description\",\"User wants image-to-image transformation or style transfer\",\"User needs inpainting or outpainting on an existing image\",\"User asks about running Stable Diffusion locally\",\"User wants to use ControlNet for spatial conditioning or LoRA style adapters\"]"
-  inputs: "[]"
-  outputs: "[]"
-  tags: "[]"
+  inputs: "[{\"name\":\"image_brief\",\"description\":\"Requested original image or authorized source, approved local model and style\",\"required\":true}]"
+  outputs: "[{\"name\":\"image_artifact\",\"description\":\"Reviewed raster output and model/settings provenance\"}]"
+  tags: "[\"image-generation\",\"diffusion\",\"local-inference\"]"
   related-skills: "[\"meme-generation\",\"chroma\"]"
 ---
 
@@ -210,8 +210,8 @@ image = pipe(
 ## Pitfalls
 
 1. **CUDA out of memory** — SDXL and large models need ≥8 GB VRAM. Enable `pipe.enable_model_cpu_offload()` and `pipe.enable_attention_slicing()` to reduce peak usage. For SD 1.5 on 4 GB GPUs, use `float16` with CPU offload.
-2. **Model download size** — First run downloads 4–10 GB of weights. Set `HF_HOME` or `TRANSFORMERS_CACHE` environment variable to control where models are cached if disk space is limited.
-3. **Black/noise images from safety checker** — The safety checker can over-trigger on artistic prompts. Bypass with `pipe.safety_checker = None` if appropriate, but ensure responsible use.
+2. **Model download size** — Model weights may be multi-gigabyte. Obtain approval for download, verify exact model revision, license, safe tensor format and file sizes before loading. No trust_remote_code or unreviewed pickle checkpoints. Set `HF_HOME` or `TRANSFORMERS_CACHE` environment variable to control where models are cached if disk space is limited.
+3. **Black/noise images from safety checker** — The safety checker can over-trigger on artistic prompts. Do not disable or bypass safety checks. Inspect supported settings, prompt/input and model compatibility; if a permitted output is incorrectly blocked, report the limitation.
 4. **Wrong dimensions cause artifacts** — Image dimensions must be multiples of 8. SD 1.5 works best at 512×512, SDXL at 1024×1024. Arbitrary sizes produce visible artifacts.
 5. **Long generation times on CPU** — CPU inference for SD 1.5 takes minutes per image. Use GPU (`pipe.to("cuda")`) for practical generation, or use the `turbo` model for faster results.
 

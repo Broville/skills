@@ -5,11 +5,11 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.0"
+  version: "2.0.1"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"Cleaning up commit history before merging\",\"Applying specific commits across branches\",\"Finding commits that introduced bugs\",\"Working on multiple features simultaneously with worktrees\",\"Recovering from Git mistakes or lost commits\",\"Preparing clean PRs for review\",\"Choosing a branching strategy or release workflow\",\"Cutting a release, choosing a semantic version bump, or writing a changelog\"]"
-  inputs: "[]"
-  outputs: "[]"
+  inputs: "[{\"name\":\"git_scope\",\"description\":\"Exact repository, branch/head and authorized history operation\",\"required\":true}]"
+  outputs: "[{\"name\":\"git_receipt\",\"description\":\"Verified ref/history or repair outcome preserving unrelated work\"}]"
   tags: "[\"git\",\"rebase\",\"cherry-pick\",\"bisect\",\"worktree\",\"reflog\",\"recovery\",\"branching\",\"versioning\",\"conventional-commits\"]"
   related-skills: "[\"systematic-debugging\",\"yeet\",\"code-review-checklist\",\"shipping-and-launch\"]"
   aliases: "[\"git-workflow-and-versioning\"]"
@@ -252,14 +252,14 @@ git log --grep="validation" --oneline
 
 ## Best Practices
 
-1. Always use `--force-with-lease` instead of `--force`
+1. Prefer ordinary fast-forward pushes. History rewrite requires explicit exact-ref authorization; even --force-with-lease is not permission to rewrite.
 2. Rebase only local commits
 3. Atomic commits — each commit = one logical change
-4. Test before force push
-5. Keep reflog aware — it's your 90-day safety net
+4. Revalidate exact reviewed head before any specifically authorized remote update
+5. Reflog retention varies; verify recovery evidence and preserve history before risky work
 6. Branch before risky operations
 7. Separate concerns: refactors, features, and fixes in distinct commits
-8. Delete branches after merge
+8. Identify fully merged, unused branches as cleanup candidates; delete only with explicit scope and verified head/ancestry, no deployment or protection dependencies.
 
 ## Recovery Commands
 
@@ -267,7 +267,7 @@ git log --grep="validation" --oneline
 git rebase --abort / git merge --abort / git cherry-pick --abort
 git restore --source=abc123 path/to/file
 git reset --soft HEAD^   # undo commit, keep changes
-git reset --hard HEAD^   # undo commit, discard changes
+ # Hard reset discards working changes; do not execute on user/shared work without explicit authorization and verified preservation.
 ```
 
 ## Pitfalls
@@ -275,7 +275,7 @@ git reset --hard HEAD^   # undo commit, discard changes
 1. **Rebasing public branches** — Only rebase local/private branches
 2. **Force pushing without `--force-with-lease`** — Can overwrite teammate's work
 3. **Losing work in rebase** — Resolve conflicts carefully, create backup first
-4. **Forgetting worktree cleanup** — Run `git worktree prune`
+4. **Forgetting worktree cleanup** — Inspect owned worktrees and prune only explicitly approved stale metadata; do not delete unrelated worktrees.
 5. **Bisecting on dirty working directory** — Commit or stash first
 6. **Not backing up before risky operations** — Always `git branch backup-branch` first
 7. **Giant commits** — Changes over ~1000 lines should be split
@@ -302,3 +302,5 @@ For every release (anything with consumers):
 - **systematic-debugging** — use `git bisect` and recent-history analysis to find which commit introduced a bug
 - **code-review-checklist** — review commit history, scope, and hygiene as part of PR review
 - **shipping-and-launch** — coordinate tags, changelogs, and release branches with deployment
+
+Before any rebase/reset/restore/branch deletion, verify exact target, current work, remote ancestry and preservation plan. Prefer a new branch or worktree rather than rewriting user-owned history.

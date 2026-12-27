@@ -1,6 +1,6 @@
 {
   "name": "broville-mlops",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Speech, image generation, and vector database workflows.",
   "author": {
     "name": "Broville",

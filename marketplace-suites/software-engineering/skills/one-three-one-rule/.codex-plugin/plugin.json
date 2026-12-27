@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-one-three-one-rule",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Structured decision-making framework for technical proposals and trade-off analysis — one problem statement, three options with pros/cons, and one recommendation with definition of done and implementation plan.",
   "author": {
     "name": "Broville",

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-desktop-filesystem-safety",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Design and verify safe cross-platform desktop file workflows across local, removable, network, and cloud-backed storage.",
   "author": {
     "name": "Broville",

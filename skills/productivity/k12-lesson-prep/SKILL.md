@@ -5,13 +5,13 @@ license: Apache-2.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from learning-commons-org
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Prepare to teach an existing K-12 lesson by working its key task and anticipating student reasoning. Use when an educator asks to prepare for or understand a lesson; produce a short teacher-only prep note."]'
   inputs: '[{"name": "lesson", "description": "The actual existing lesson and key student task, not a topic summary.", "required": true}]'
   outputs: '[{"name": "prep-note", "description": "A 200\u2013300 word teacher-only note organized in the lesson teaching order."}]'
   tags: '["homeschool", "education"]'
-  related-skills: '[]'
+  related-skills: "[\"backwards-design-unit-planner\",\"k12-check-for-understanding\"]"
   source: learning-commons-org/agent-skills@8b0599c244696d9a8e6978dd58a426f475f37c45
   source-url: https://github.com/learning-commons-org/agent-skills/blob/8b0599c244696d9a8e6978dd58a426f475f37c45/skills/k12-lesson-prep/SKILL.md
 ---

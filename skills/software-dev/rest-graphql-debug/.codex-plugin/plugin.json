@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-rest-graphql-debug",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Debug REST and GraphQL APIs through layered diagnosis — connectivity, timeouts, TLS, auth, request format, response parsing, and semantics. Isolate the failing layer before guessing at the fix.",
   "author": {
     "name": "Broville",

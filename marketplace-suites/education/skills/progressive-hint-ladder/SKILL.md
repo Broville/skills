@@ -5,13 +5,13 @@ license: CC-BY-SA-4.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from GarethManning
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Provide graduated assistance from abstract conceptual nudge to concrete procedural step, with reflection required before each escalation. Teaches help-seeking as a skill and prevents direct-answer shortcuts."]'
   inputs: '[{"name": "problem_or_task", "description": "The problem the student is stuck on — ideally with their attempted work so far", "required": true}, {"name": "context", "description": "Course, topic, and level", "required": true}, {"name": "prior_hint_level", "description": "Hint level reached in prior attempts at this or a similar problem (0–5)", "required": false}, {"name": "developmental_band", "description": "Learner age or stage for calibrating language", "required": false}]'
   outputs: '[{"name": "reviewable-result", "description": "The task-specific draft and checks described in the workflow."}]'
   tags: '["homeschool", "education", "hints", "scaffolding", "help-seeking", "ITS", "assistance-dilemma"]'
-  related-skills: '[]'
+  related-skills: "[\"worked-example-fading-designer\",\"differentiation-adapter\"]"
   source: GarethManning/education-agent-skills@135d6275e7db0657d70b147f46d3191c5430677d
   source-url: https://github.com/GarethManning/education-agent-skills/blob/135d6275e7db0657d70b147f46d3191c5430677d/skills/student-learning/progressive-hint-ladder/SKILL.md
 ---

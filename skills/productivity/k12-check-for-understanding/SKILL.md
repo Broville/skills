@@ -5,13 +5,13 @@ license: Apache-2.0
 compatibility: Portable document workflow for any Agent Skills host. Requires user-authorized source access and a text or document editor; no bundled executable or mandatory external service.
 metadata:
   author: Broville; adapted from learning-commons-org
-  version: 1.0.0
+  version: "1.0.1"
   platforms: '["linux", "macos", "windows"]'
   triggers: '["Creates a Check for Understanding (CFU) for a math topic or standard: 1–3 targeted formative items whose distractors come from documented student misconceptions, plus a teacher guide routing each likely response to a specific next instructional step. Use when the educator requests k12 check for understanding."]'
   inputs: '[{"name": "math-focus", "description": "Math topic or supplied standard and learner grade or stage.", "required": true}, {"name": "scope", "description": "The learning component selected with the educator and any authoritative standard text.", "required": false}]'
   outputs: '[{"name": "student-check", "description": "One to three formative items without the answer key."}, {"name": "teacher-guide", "description": "Reasoned key, misconception interpretation and specific next teaching steps."}]'
   tags: '["homeschool", "education"]'
-  related-skills: '[]'
+  related-skills: "[\"k12-lesson-prep\",\"error-analysis-protocol\"]"
   source: learning-commons-org/agent-skills@8b0599c244696d9a8e6978dd58a426f475f37c45
   source-url: https://github.com/learning-commons-org/agent-skills/blob/8b0599c244696d9a8e6978dd58a426f475f37c45/skills/k12-check-for-understanding/SKILL.md
   display-name: K12 Understanding Checks
@@ -97,8 +97,7 @@ parts rather than the size of each part."
 
 Keep the teacher posted in a sentence or two as you go, in a teacher's words: the topic, the grade,
 what students will be asked to do, what they're getting. The machinery in this document — steps,
-lookups and connectors, learning components, the checks you run, file names and formats — stays
-invisible; this applies to every message, progress notes included. "I'll ground this in the
+lookups and connectors, learning components, the checks you run, file names and formats — should not clutter the teaching artifact, but material source use, evidence gaps and necessary attribution must remain visible in the teacher guide or response. "I'll ground this in the
 standard and the common errors for it, then build the check and a guide for reading responses", not
 "Reading the math build guidance required by Step 0."
 
@@ -131,12 +130,10 @@ Everything else defaults silently; never ask about item count, format, or rigor.
 
 ## Step 2 — Ground in the standard
 
-**Connected:** follow `references/learning-commons-kg.md` — call BEFORE designing anything; not
-calling when connected is a critical failure.
+**Connected and authorized:** use `references/learning-commons-kg.md` for a standard-only query when relevant; do not send student-identifying data. If access or authorization is absent, use the supplied standard and clearly disclose gaps.
 
 **Not connected:** work from the standard as you know it and add a footer to the teacher guide *"The standard,
-progression, and common errors here reflect general best practice."* with nothing
-about what was or wasn't retrieved. Never invent KG citations or cite research you haven't seen.
+progression, and common errors here reflect general best practice."* and explicitly disclose the source access limitation. Never invent KG citations or cite research you haven't seen.
 
 ---
 
@@ -167,8 +164,7 @@ against the confirmed component, the misconception-to-stem map, item design by r
 notes.
 
 **Data-use guardrail.** Curriculum guidance and misconception data inform item design and next-step
-wording internally only. **No curriculum, publisher, or research-source attribution appears anywhere
-in either file or in any chat message.** Write original items; never reproduce retrieved
+wording internally only. Provide necessary curriculum, publisher or research-source attribution in the teacher guide or response; student-facing content can stay focused on the task. Write original items; never reproduce retrieved
 student-facing text, contexts, or teacher notes verbatim.
 
 ---

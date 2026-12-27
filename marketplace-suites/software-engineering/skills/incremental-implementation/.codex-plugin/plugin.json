@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-incremental-implementation",
-  "version": "2.0.0",
-  "description": "Delivers changes incrementally. Use when implementing any feature or change that touches more than one file. Use when...",
+  "version": "2.0.1",
+  "description": "Implement multi-step software changes in small independently verifiable increments with explicit checkpoints, rollback and acceptance evidence. Use when a feature or fix spans components or carries integration risk.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Incremental Implementation",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only incremental-implementation. Delivers changes incrementally. Use when implementing any feature or change that touches more than one file. Use when... Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only incremental-implementation. Implement multi-step software changes in small independently verifiable increments with explicit checkpoints, rollback and acceptance evidence. Use when a feature or fix spans components or carries integration risk. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []
