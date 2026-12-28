@@ -2,6 +2,8 @@
 import copy,json,tempfile,unittest,shutil
 from pathlib import Path
 from validate_catalog import validate,check_guide_revision,validate_hit_roles
+from example_coverage import fixture_contract
+from release_coverage import capture_ids, identity, resolve_release
 ROOT=Path(__file__).resolve().parents[1]/'templates'/'guide'
 class CatalogTests(unittest.TestCase):
  def setUp(self):
@@ -27,10 +29,10 @@ class CatalogTests(unittest.TestCase):
   self.valid();self.i["sets"][0]["fullViews"]["HM000"].append(self.i["sets"][0]["fullViews"]["HM000"][0]);self.invalid()
  def test_guide_revision(self):
   old=copy.deepcopy(self.i);self.i['guideVersion']='1.2.3';check_guide_revision(old,self.i)
-  self.i['sets'][1]['version']='1.3.0';self.valid();check_guide_revision(old,self.i)
+  self.i['sets'][1]['version']='1.3.0';fixture_contract(self.c,self.i);self.valid();check_guide_revision(old,self.i)
   self.i['guideVersion']='1.2.2';self.assertRaises(ValueError,check_guide_revision,old,self.i)
   self.i['guideVersion']='1.3.0';self.invalid()
-  self.i['sets'][0]['version']='1.3.0';self.valid();check_guide_revision(old,self.i)
+  self.i['sets'][0]['version']='1.3.0';fixture_contract(self.c,self.i);self.valid();check_guide_revision(old,self.i)
   self.i['guideVersion']='1.3.1';self.assertRaises(ValueError,check_guide_revision,old,self.i)
  def test_missing_size(self):
   self.i['assetSizes']={};self.invalid()
@@ -86,7 +88,7 @@ class CatalogTests(unittest.TestCase):
   view=self.i["sets"][0]["profileOrientationViews"]["Tablet"];view["portrait"]=copy.deepcopy(view["landscape"]);self.invalid()
  def test_orientation_unavailable_documented(self):
   for b in self.i["sets"][:2]:b["profileOrientationViews"]["Mobile"].pop("portrait");b.setdefault("profileOrientationUnavailable",{}).setdefault("Mobile",{})["portrait"]={"HM007":"Native orientation locked"}
-  self.valid();self.i["sets"][0]["profileOrientationUnavailable"]["Mobile"]["portrait"]={};self.invalid()
+  fixture_contract(self.c,self.i);self.valid();self.i["sets"][0]["profileOrientationUnavailable"]["Mobile"]["portrait"]={};self.invalid()
  def test_profile_page_order(self):
   view=self.i["sets"][0]["profileOrientationViews"]["Tablet"]["landscape"]["HM007"];view["pages"].reverse();self.invalid()
  def test_profile_page_orientation_mismatch(self):
@@ -94,7 +96,7 @@ class CatalogTests(unittest.TestCase):
  def test_equal_image_bytes_distinct_capture_ids(self):
   v=self.i["sets"][0]["profileOrientationViews"]["Tablet"]["landscape"]["HM007"];newid="CAP-distinct-semantic-page"
   self.i["captures"][newid]=copy.deepcopy(self.i["captures"][v["id"]])
-  v["pages"].append({"id":newid,"label":"Distinct semantic page with identical pixels"});self.valid()
+  v["pages"].append({"id":newid,"label":"Distinct semantic page with identical pixels"});fixture_contract(self.c,self.i);self.valid()
   v["pages"][-1]["id"]=v["id"];self.invalid()
  def test_nearest_semantic_ancestor(self):
   cap=self.i["captures"][self.i["sets"][0]["profileOrientationViews"]["Mobile"]["portrait"]["HM007"]["id"]]

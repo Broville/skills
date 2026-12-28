@@ -14,7 +14,7 @@ The active template uses `reference-catalog.json` (schemaVersion 1) and `guide.j
 - Index: project, audience (local/private/public; public explicitly authorized), defaultSet, currentSets, sets, captures; optional configured IANA timezone. Every release stores its unique id, environment, actual version and label, detail, note, sections, captures map (screen ID→capture ID), plus verified sourceCommit and commitTime if available. Store actual commit timezone-qualified timestamp, not deployment/capture time, use configured/browser timezone and preserve full UTC/hash in disclosure. Missing legacy identity is not invented. Capture and release verification notes, gates, observed identity and coverage gaps should remain available in provenance and note.
 - A capture record stores screen, asset (file, alt, caption, sha256, privacyReview, viewport width/height/input, kind, provenance and optional actual fixture/capture-time/crop metadata), placements by stable reference ID, order, geometryAudit. Real assets must be local relative PNG/JPEG/WebP with reviewed privacy and rights. SVG is allowed for explicitly illustrative local examples only. For each rectangle store normalized bounds [left, top, width, height], verified boolean and actual geometryEvidence; if unknown, verified=false (legend-only; no outline/leader). Only verified rectangles participate in reverse selection. Order top-level regions in reading order and each parent before recursively ordered children. Record parent IDs and independent exact visible boundary evidence. Blue ordinals may change; persistent IDs remain.
 - Release records may use baseSet plus explicit changed capture map, removeScreens, revalidatedScreens and substantive revalidationNote. Validate all inherited unchanged screens were revalidated; don't borrow capture or commit metadata dishonestly. Retain every prior capture/release without alteration; allocate new captures by unique ID. A one-view change shouldn't rewrite unchanged IDs or assets. Validated append-only catalog keeps prior entries and aliases.
-- Use scripts/validate_catalog.py and the optional prior catalog/index diff to enforce scope and asset integrity. The former v1 validator files are retained solely for migration/reference; active assembler and browser renderer use the schema above.
+- Use scripts/validate_catalog.py and prior catalog/index diff (required for updates) to enforce scope and asset integrity. The former v1 validator files are retained solely for migration/reference; active assembler and browser renderer use the schema above.
 
 ## Interaction pattern
 
@@ -90,3 +90,68 @@ Review distinct facts/topics (including capabilities, scope, provenance, limitat
 An app and its Field Guide have separate version identities. If only guide chrome, legend or release-note presentation changes, retain the previously verified app version and native capture provenance and advance the guide version alone. If app state or its environment gates change, collect or explicitly revalidate the affected captures. A chosen project release-numbering alignment never substitutes for actual version evidence. Publish a guide only within the appropriate audience/gate and keep legacy notes and captures intact.
 
 For workflow screenshots, capture actual state transitions and annotate the evidence state (requested/queued, acknowledged, waiting for another reviewer, owner decision, unresolved, completed) without inferring backend or worker behavior. If a sample uses fixtures, preserve that provenance. Show a single scoped reference and do not duplicate an underlying approval identity; approval requires the product's authorized review workflow, not guide interaction. The intro, Release Provenance and Release Notes should communicate each fact once. Short visual success feedback is a separately verified state; capture before/after on the actual viewport when relevant and test that its dismissal does not shift the layout or remove required recovery.
+
+
+### Mandatory Complete Current Release
+
+The selected Current releases must match a separate, reviewed stable screen/state and
+category inventory, **not** a count reconstructed from the proposed capture delta.
+A completely captured Production cannot excuse a partial Canary. Designate the
+intended current environments independently; each must have exactly one complete
+current set. An unavailable environment must not be silently dropped or relabeled;
+stop publication and report the blocker.
+
+Add releaseCoverage: {version: 1, currentEnvironments: [...], releases: {...}} to
+the index. Each full release record is keyed by its stable release set ID:
+
+- reviewEvidence: actual independently reviewed inventory evidence (native
+  journey/route audit and prior verified reference), not a claim inferred from the
+  images already supplied.
+- screens: map stable logical screen/state IDs to {section, views, unavailable}.
+  The IDs and exact category membership must equal the resolved capture map
+  and navigation sections. Count equality is insufficient. The five view keys are
+  Full, Tablet.landscape, Tablet.portrait, Mobile.landscape, Mobile.portrait.
+  views explicitly lists measured applicable views (Full required, including
+  paired logical states); unavailable maps every remaining view to its genuine
+  unavailable/not-applicable reason. Also preserve native profile restriction
+  evidence in existing profile omission fields; never stretch/rotate a capture.
+- baselineSet: prior independently reviewed same-environment full inventory.
+  On an update this is the previous complete current set; do not overwrite its
+  inventory. On initial adoption of an existing incomplete guide, recover the
+  last independently verified complete baseline from the archived set and record
+  actual source/capture evidence. For a new project, review the entire
+  applicable initial inventory before captures. reviewedChanges maps every
+  added/removed stable ID or changed view-applicability record to its explicit
+  approved/reviewed reason; a capture-only delta has an empty map. Preserve original
+  historic screen, reference and capture records even if no longer applicable.
+- captureEvidence: every resolved primary, Full, capture variant and device
+  continuation capture ID has kind (captured or revalidated), targetIdentity
+  (environment, version, immutable exact source/build plus available
+  sourceCommit/artifactDigest/buildId/featureGates), verifiedAt (zoned timestamp)
+  and evidence. A revalidated capture additionally needs fromSet, exact
+  fromIdentity and unchangedRenderPath describing actual checked equivalence,
+  not mere equal bytes or commit similarity. Preserve original capture file,
+  hash, capture time and provenance. Viewer discloses revalidation separately.
+  Unknown/changed paths require fresh actual captures.
+
+A baseSet delta resolves primary and continuation/profile pages for unchanged
+screens; changed screens supply actual new pages. Independent inventory remains
+full and exact source-bound evidence covers every inherited/newly captured asset.
+For any update publication, pass both previous catalog/index paths to validator
+AND assembler. Missing independent contract blocks Current publication.
+Validation is structural: it cannot authenticate human review or prove stated
+render equivalence; native/source verification remains mandatory.
+
+A targeted local/private status: preview record requires explicit previewScope
+and a label containing Preview. It is accessible only via the separate Limited
+QA Preview selector, never Current or Legacy, never a public guide set or a
+complete baseline. Keep the complete current release selected by default.
+
+Acceptance: exercise all current environments in native representative desktop/
+tablet/mobile; verify categories, Full and actual profiles, screen index, search
+for a stable reference on a middle Full continuation page, confirm exact page
+and forward outline geometry, reverse-hit the same reference, and copy original
+capture/page identity. Negative fixtures reject delta-only, equal-count
+substitution/duplicate mapping, hidden category, partial second environment,
+unproven reuse and missing reviewed changes. The example_coverage.py helper is
+synthetic test-only, never a way to mint real inventory or approval.

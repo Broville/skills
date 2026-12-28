@@ -4,7 +4,15 @@ import argparse,json,re,sys,math,struct
 from pathlib import Path
 from datetime import datetime
 from validate_guide import capture_asset,sha,require,when
-def load(p): return json.loads(Path(p).read_text())
+from release_coverage import resolve_release,validate_coverage
+def load(p):
+ def pairs(items):
+  result={}
+  for key,value in items:
+   require(key not in result,'duplicate JSON key: '+key)
+   result[key]=value
+  return result
+ return json.loads(Path(p).read_text(),object_pairs_hook=pairs)
 def guide_version(index):
  value=index.get('guideVersion','');require(isinstance(value,str) and re.fullmatch(r'\d+\.\d+\.\d+',value) is not None,'guideVersion must be independent numeric semver')
  parts=tuple(map(int,value.split('.')))
@@ -129,7 +137,7 @@ def validate(cpath,ipath,example=False,previous_catalog=None,previous_index=None
  require(set(refs)==set(screens)|{r for s in screens.values() for r in s['references']},'orphan reference')
  for cid,cap in i['captures'].items():
   require(cap['screen'] in screens,'capture screen')
-  a=cap['asset'];ex=a.get('kind')=='example';require(not ex or example,'example capture requires explicit flag')
+  a=cap['asset'];ex=a.get('kind')=='example';require(not ex or example and i['audience']=='local','example capture requires explicit local illustrative flag')
   require(a.get('privacyReview')=='passed' and all(a.get(k) for k in ['alt','caption','kind','provenance','sha256','viewport']),'capture evidence/privacy')
   v=a['viewport'];require(v['width']>0 and v['height']>0 and bool(v['input']),'viewport provenance')
   path=capture_asset(Path(ipath).parent,a['file'],ex);require(sha(path)==a['sha256'],'asset digest mismatch')
@@ -146,25 +154,21 @@ def validate(cpath,ipath,example=False,previous_catalog=None,previous_index=None
    for q in t.get('segments',[]):require(len(q)==4 and all(isinstance(x,(int,float)) and math.isfinite(x) for x in q) and min(q[:2])>=0 and min(q[2:])>0 and q[0]+q[2]<=100.05 and q[1]+q[3]<=100.05,'invalid exact rendered text fragment')
    if t.get('parent'):require(t['parent'] in placements and order.index(t['parent'])<order.index(rid),'parent must precede child')
  sets={s['id']:s for s in i['sets']};require(len(sets)==len(i['sets']) and i['defaultSet'] in i['currentSets'] and set(i['currentSets']).issubset(sets),'release selection')
- def release(sid,seen=frozenset()):
-  require(sid not in seen and sid in sets,'release cycle/unknown base');s=sets[sid]
+ resolved={sid:resolve_release(sets,sid) for sid in sets}
+ for sid,s in resolved.items():
   require(all(s.get(k) for k in ['environment','version','label','detail','note','sections']),'release metadata')
+  require(set(s['sections'])<={ch['id'] for ch in c['chapters']},'unknown category')
   if 'releaseNotes' in s:
    notes=s['releaseNotes'];require(isinstance(notes,list) and bool(notes) and all(isinstance(n,str) and bool(n.strip()) for n in notes),'releaseNotes must be a nonempty array of meaningful strings')
    require(len({n.strip() for n in notes})==len(notes),'duplicate releaseNotes')
   if 'criticalWarning' in s:require(isinstance(s['criticalWarning'],str) and bool(s['criticalWarning'].strip()),'critical warning must be explicit meaningful text')
   require(example or s.get('status')!='example','example release requires flag')
   if s.get('commitTime'):require(re.fullmatch('[0-9a-f]{40,64}',s.get('sourceCommit','')) is not None,'commit time requires exact full hash');when(s,'commitTime',sid)
-  inherited=release(s['baseSet'],seen|{sid}) if 'baseSet' in s else {}
-  for rem in s.get('removeScreens',[]): inherited.pop(rem,None)
-  changed=s['captures']
-  if 'baseSet' in s:require(bool(s.get('revalidationNote')) and set(inherited)-set(changed)<=set(s.get('revalidatedScreens',[])),'delta missing explicit revalidation')
-  out={**inherited,**changed}
-  for k,v in out.items():require(v in i['captures'] and i['captures'][v]['screen']==k,'capture mapping mismatch')
-  return out
+  for k,v in s['captures'].items():require(v in i['captures'] and i['captures'][v]['screen']==k,'capture mapping mismatch')
+ validate_coverage(c,i,sets,resolved,load(previous_index) if previous_index else None)
  checked_hit_caps=set()
  for sid in sets:
-  mapping=release(sid); b=sets[sid]
+  b=resolved[sid]; mapping=b['captures']
   for screen,views in b.get("captureViews",{}).items():
    require(len(views)>=2 and views[0]["id"]==mapping.get(screen),"default capture view must come first")
    require(len({v["id"] for v in views})==len(views) and len({v["label"] for v in views})==len(views),"duplicate capture view")

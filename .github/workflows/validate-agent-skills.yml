@@ -51,5 +51,8 @@ jobs:
       - name: Test offline two-gate workflow contract
         run: python -B skills/software-dev/showcase-handoff/references/two-gate-fixture.py
 
+      - name: Test complete current-release guide inventory
+        run: python -B skills/software-dev/development-field-guide/scripts/test_release_coverage.py
+
       - name: Test P2S offline security boundaries
         run: python -B skills/monitoring/bambu-p2s/scripts/test_plugin.py

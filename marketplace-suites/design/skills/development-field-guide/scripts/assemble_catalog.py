@@ -3,8 +3,8 @@
 import argparse,shutil,hashlib,re
 from pathlib import Path
 from validate_catalog import validate
-p=argparse.ArgumentParser(description=__doc__);p.add_argument('catalog',type=Path);p.add_argument('index',type=Path);p.add_argument('output',type=Path);p.add_argument('--allow-example',action='store_true');a=p.parse_args()
-c,i=validate(a.catalog,a.index,a.allow_example)
+p=argparse.ArgumentParser(description=__doc__);p.add_argument('catalog',type=Path);p.add_argument('index',type=Path);p.add_argument('output',type=Path);p.add_argument('--allow-example',action='store_true');p.add_argument('--previous-catalog',type=Path);p.add_argument('--previous-index',type=Path);a=p.parse_args()
+c,i=validate(a.catalog,a.index,a.allow_example,a.previous_catalog,a.previous_index)
 runtime=Path(__file__).resolve().parents[1]/'templates'/'guide'
 files={'index.html','guide.css','guide.js','catalog-resolver.js','reference-catalog.json','guide.json','.nojekyll'}
 assets={v['asset']['file'] for v in i['captures'].values()}

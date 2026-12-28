@@ -90,3 +90,21 @@ Review distinct facts/topics (including capabilities, scope, provenance, limitat
 ### Independent Version Handoff And Transient States
 
 Verify and hand off the guide separately from the actual app/build. Test the loaded guide version badge and actual captured app identity, including a guide-only patch with unchanged app version. In workflow examples use actual or clearly isolated synthetic states, not inferred worker activity. Test a transient confirmation notification's visible/faded states and stable geometry, including keyboard/touch recovery when available; never claim queued and acknowledged actions are interchangeable. A guide capture or handoff is not authorization to approve a project release.
+
+
+## Complete Current-Release Acceptance
+
+Assemble the local illustrative complete baseline + delta + isolated preview:
+
+    python3 scripts/test_release_coverage.py
+    python3 scripts/assemble_completeness_fixture.py example-complete
+    python3 -m http.server 8765 --bind 127.0.0.1 --directory example-complete
+    node scripts/test_completeness_browser.mjs http://127.0.0.1:8765/
+
+Use the actual installed browser or set CHROMIUM_PATH/PLAYWRIGHT_MODULE as already
+documented. This is synthetic renderer QA, not evidence of the real application.
+For real releases validate and assemble against the prior full catalog/index,
+inspect each designated environment's independent stable inventory and actual
+native views. Verify the middle Full page search, exact ID/geometry/clipboard,
+and ensure a partial QA preview is separate from Current and Legacy. Report
+actual coverage and blockers rather than calling targeted evidence complete.
