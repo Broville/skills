@@ -13,9 +13,9 @@
       "id": "prod-1-2-0",
       "environment": "Production",
       "version": "1.2.0",
-      "label": "Production · 1.2.0 · EXAMPLE",
+      "label": "Production \u00b7 1.2.0 \u00b7 EXAMPLE",
       "detail": "Hypothetical illustrative release; no actual source commit or time.",
-      "note": "ILLUSTRATIVE EXAMPLE ONLY — the authored fixture is not a real project capture.",
+      "note": "ILLUSTRATIVE EXAMPLE ONLY \u2014 the authored fixture is not a real project capture.",
       "status": "example",
       "sections": [
         "home"
@@ -97,7 +97,7 @@
                 },
                 {
                   "id": "CAP-065c62ef3aafea1a51ac6daa",
-                  "label": "Tablet Landscape · Scrolled lower"
+                  "label": "Tablet Landscape \u00b7 Scrolled lower"
                 }
               ]
             }
@@ -127,21 +127,22 @@
                 },
                 {
                   "id": "CAP-f32b6c1287a210b5e6bf750b",
-                  "label": "Mobile Portrait · Scrolled lower"
+                  "label": "Mobile Portrait \u00b7 Scrolled lower"
                 }
               ]
             }
           }
         }
-      }
+      },
+      "buildId": "illustrative-prod-1-2-0"
     },
     {
       "id": "canary-1-2-0",
       "environment": "Canary",
       "version": "1.2.0",
-      "label": "Canary · 1.2.0 · EXAMPLE",
+      "label": "Canary \u00b7 1.2.0 \u00b7 EXAMPLE",
       "detail": "Hypothetical illustrative release; no actual source commit or time.",
-      "note": "ILLUSTRATIVE EXAMPLE ONLY — the authored fixture is not a real project capture.",
+      "note": "ILLUSTRATIVE EXAMPLE ONLY \u2014 the authored fixture is not a real project capture.",
       "status": "example",
       "sections": [
         "home"
@@ -223,7 +224,7 @@
                 },
                 {
                   "id": "CAP-065c62ef3aafea1a51ac6daa",
-                  "label": "Tablet Landscape · Scrolled lower"
+                  "label": "Tablet Landscape \u00b7 Scrolled lower"
                 }
               ]
             }
@@ -253,21 +254,22 @@
                 },
                 {
                   "id": "CAP-f32b6c1287a210b5e6bf750b",
-                  "label": "Mobile Portrait · Scrolled lower"
+                  "label": "Mobile Portrait \u00b7 Scrolled lower"
                 }
               ]
             }
           }
         }
-      }
+      },
+      "buildId": "illustrative-canary-1-2-0"
     },
     {
       "id": "legacy-1-1-0",
       "environment": "Production",
       "version": "1.1.0",
-      "label": "Production · 1.1.0 · EXAMPLE",
+      "label": "Production \u00b7 1.1.0 \u00b7 EXAMPLE",
       "detail": "Hypothetical illustrative release; no actual source commit or time.",
-      "note": "ILLUSTRATIVE EXAMPLE ONLY — the authored fixture is not a real project capture.",
+      "note": "ILLUSTRATIVE EXAMPLE ONLY \u2014 the authored fixture is not a real project capture.",
       "status": "example",
       "sections": [
         "home"
@@ -286,7 +288,8 @@
             "label": "Scrolled lower"
           }
         ]
-      }
+      },
+      "buildId": "illustrative-legacy-1-1-0"
     }
   ],
   "captures": {
@@ -295,7 +298,7 @@
       "asset": {
         "file": "example-screen.svg",
         "alt": "Illustrative workspace fixture, not an app capture",
-        "caption": "Illustrative example only — no actual release, application, or capture. Authored SVG, 1280×800.",
+        "caption": "Illustrative example only \u2014 no actual release, application, or capture. Authored SVG, 1280\u00d7800.",
         "sha256": "5edc27429b22ebc6f86b9afec9725253037af1fdd5eb50435b8b1c7745ef8a4e",
         "privacyReview": "passed",
         "viewport": {
@@ -386,7 +389,7 @@
       "asset": {
         "file": "example-screen-lower.svg",
         "alt": "Illustrative workspace fixture, not an app capture",
-        "caption": "Illustrative scrolled lower view only — no actual release or capture.",
+        "caption": "Illustrative scrolled lower view only \u2014 no actual release or capture.",
         "sha256": "2e3bb5c982cfd4c6d683e82d95a2ffcb383e3cd59f4d9b22f8973d192d307e3c",
         "privacyReview": "passed",
         "viewport": {
@@ -483,7 +486,7 @@
       "asset": {
         "file": "example-screen-mobile.svg",
         "alt": "Illustrative mobile example, not actual product screenshot",
-        "caption": "Illustrative fixture only, authored SVG 844×390",
+        "caption": "Illustrative fixture only, authored SVG 844\u00d7390",
         "kind": "example",
         "provenance": "Original illustrative SVG, exact geometry",
         "privacyReview": "passed",
@@ -1146,5 +1149,344 @@
     "Tablet",
     "Mobile"
   ],
-  "defaultView": "Full"
+  "defaultView": "Full",
+  "releaseCoverage": {
+    "version": 1,
+    "currentEnvironments": [
+      "Production",
+      "Canary"
+    ],
+    "releases": {
+      "prod-1-2-0": {
+        "reviewEvidence": "Independent authored fixture screen/state inventory, not real app verification.",
+        "screens": {
+          "HM000": {
+            "section": "home",
+            "views": [
+              "Full"
+            ],
+            "unavailable": {
+              "Mobile.landscape": "Illustrative fixture intentionally has no separate native Mobile.landscape state for this screen.",
+              "Mobile.portrait": "Illustrative fixture intentionally has no separate native Mobile.portrait state for this screen.",
+              "Tablet.landscape": "Illustrative fixture intentionally has no separate native Tablet.landscape state for this screen.",
+              "Tablet.portrait": "Illustrative fixture intentionally has no separate native Tablet.portrait state for this screen."
+            }
+          },
+          "HM007": {
+            "section": "home",
+            "views": [
+              "Full",
+              "Mobile.landscape",
+              "Mobile.portrait",
+              "Tablet.landscape",
+              "Tablet.portrait"
+            ],
+            "unavailable": {}
+          }
+        },
+        "captureEvidence": {
+          "CAP-065c62ef3aafea1a51ac6daa": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-49b1081cee2b531059825c72": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-64f0bf6c93c65c490725135b": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-827580ebe9d98d2799cc8a2f": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-8fb76bcb4618e80ed24d242e": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-9a52c5d380ce41ee8280cde2": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-9b46d416f9bbf65cb2e76e3e": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-9ee04849fe1d257f5251ead6": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          },
+          "CAP-f32b6c1287a210b5e6bf750b": {
+            "targetIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "captured"
+          }
+        }
+      },
+      "canary-1-2-0": {
+        "reviewEvidence": "Independent authored fixture screen/state inventory, not real app verification.",
+        "screens": {
+          "HM000": {
+            "section": "home",
+            "views": [
+              "Full"
+            ],
+            "unavailable": {
+              "Mobile.landscape": "Illustrative fixture intentionally has no separate native Mobile.landscape state for this screen.",
+              "Mobile.portrait": "Illustrative fixture intentionally has no separate native Mobile.portrait state for this screen.",
+              "Tablet.landscape": "Illustrative fixture intentionally has no separate native Tablet.landscape state for this screen.",
+              "Tablet.portrait": "Illustrative fixture intentionally has no separate native Tablet.portrait state for this screen."
+            }
+          },
+          "HM007": {
+            "section": "home",
+            "views": [
+              "Full",
+              "Mobile.landscape",
+              "Mobile.portrait",
+              "Tablet.landscape",
+              "Tablet.portrait"
+            ],
+            "unavailable": {}
+          }
+        },
+        "captureEvidence": {
+          "CAP-065c62ef3aafea1a51ac6daa": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-49b1081cee2b531059825c72": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-64f0bf6c93c65c490725135b": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-827580ebe9d98d2799cc8a2f": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-8fb76bcb4618e80ed24d242e": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-9a52c5d380ce41ee8280cde2": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-9b46d416f9bbf65cb2e76e3e": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-9ee04849fe1d257f5251ead6": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          },
+          "CAP-f32b6c1287a210b5e6bf750b": {
+            "targetIdentity": {
+              "environment": "Canary",
+              "version": "1.2.0",
+              "immutable": "illustrative-canary-1-2-0",
+              "buildId": "illustrative-canary-1-2-0"
+            },
+            "verifiedAt": "2026-01-01T00:00:00Z",
+            "evidence": "Synthetic example only: authored test fixture.",
+            "kind": "revalidated",
+            "fromSet": "prod-1-2-0",
+            "fromIdentity": {
+              "environment": "Production",
+              "version": "1.2.0",
+              "immutable": "illustrative-prod-1-2-0",
+              "buildId": "illustrative-prod-1-2-0"
+            },
+            "unchangedRenderPath": "Synthetic fixture intentionally uses identical authored visual path."
+          }
+        }
+      }
+    }
+  }
 }
