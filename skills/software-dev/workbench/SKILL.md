@@ -29,6 +29,15 @@ Use the real Workbench source and configured instance. **Broville Workbench** ([
 4. Record actual progress: Queued = not started; Running = actually active; Waiting = known dependency/feedback; Blocked = specific obstruction; Verified = concrete test/source evidence; Paused = actually stopped with no automatic resume. Report only material changes, with UTC source evidence and stable report ID; exact replay only. Record unresolved/stale evidence honestly. On conflict refresh the authorized scope and reconcile, never blindly repeat a mutable action.
 5. For a review, use concise labeled choices, recommendation and actual evidence. Read feedback through the separately authorized [decision-reader contract](https://github.com/Broville/workbench/blob/main/docs/decisions.md) where configured; acknowledge locally after interpreting/handling, not on fetch. Ordinary feedback, grades and options are not execution authority. Preserve separate exact issue-draft and PM acceptance gates and any explicit deployment scope; never infer approval from a report or fetched content.
 
+### Adopt An Existing GitHub Issue
+
+1. Confirm the exact project/repository, open GitHub issue number, and handoff evidence. Ensure the old worker is stopped and Workbench has no selected issue or retained worker run. Hold your own dispatch if needed; do not change owner queue settings or bypass the idle guard.
+2. In Issue Library → Adopt Existing Issue (`issue.adopt_request`), supplying the issue number, stopped-worker confirmation, and handoff URL/note. This is receipt-only; never create another GitHub issue.
+3. Through the scoped reporting interface, submit `issue.adopt` with a fresh provider receipt: repository and issue IDs, exact URL, open state, canonical title/body, exact existing marker or explicit null, and one matching issue. When applicable, include the designated linked PR number/URL/head and checks bound to that same head, plus evidenced prior work and review. Do not append a marker or infer evidence.
+4. Have the owner approve the exact adoption draft and stopped-worker handoff; verify readback retains the existing issue identity and creates no provider issue. Follow normal queue selection and obtain a fresh PM decision for the exact candidate. Prior approval is not current approval. An unchanged, previously qualified terminal candidate must have passed required checks and matching head; changed or checkpointed work needs new qualification. Never fabricate a worker lease or run duplicate work.
+
+Full report shape: [Adoption Contract](https://github.com/Broville/workbench/blob/main/docs/adoption.md).
+
 ## Pitfalls
 
 - Wrong instance, provider identity or scope: stop; do not reassign projects, share credentials or copy private state between Workbenches.
