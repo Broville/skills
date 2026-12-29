@@ -5,15 +5,15 @@ license: MIT
 compatibility: Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Follow the project's existing frontend or Swift toolchain; no provider-specific agent tools are required.
 metadata:
   author: Broville
-  version: "1.0.1"
+  version: "1.1.0"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: '["Building or fixing drag, swipe, sheet, drawer, pull-to-refresh, reorder, or hold interactions","A gesture feels laggy, disconnected, jumps on release, or cannot be interrupted"]'
   inputs: "[{\"name\":\"gesture_target\",\"description\":\"Interaction, device/input mode and desired gesture behavior\",\"required\":true}]"
   outputs: "[{\"name\":\"gesture_evidence\",\"description\":\"Gesture implementation/review and actual interaction checks\"}]"
   tags: '["ui","gestures","motion","touch"]'
   related-skills: "[\"mobile-native\",\"mobile-responsiveness\",\"review-animations\"]"
-  source: "Adapted from Emil Kowalski's skills repository at commit 715c1807e08c497cfd1dc4feb450a2a3300ef2a9; MIT licensed."
-  source-url: "https://github.com/emilkowalski/skills/tree/715c1807e08c497cfd1dc4feb450a2a3300ef2a9/skills/gestures"
+  source: "Adapted from Emil Kowalski's MIT-licensed gestures skill; initial revision 715c1807e08c497cfd1dc4feb450a2a3300ef2a9, cancellation and interruption safeguards reviewed at 3ee2f065beba5b627beba0217d79d17b9c2a8423."
+  source-url: "https://github.com/emilkowalski/skills/tree/3ee2f065beba5b627beba0217d79d17b9c2a8423/skills/gestures"
 ---
 # Gesture-Driven UI
 
@@ -50,13 +50,15 @@ Is the pointer currently down?
 ### Release phase rules
 
 - **Finish with a spring, seeded with the gesture's velocity.** The element should leave the finger at the speed it was moving. A fixed-duration ease here makes every fling land identically, which reads as fake.
-- **Dismiss on distance OR velocity.** Passing a distance threshold (~40–50% of travel) dismisses, but so does a fast flick over a short distance. In Motion, read both from `onDragEnd`'s `info.offset` and `info.velocity`. Distance-only thresholds make flicks feel ignored.
+- **Cancel before testing dismissal.** A browser can send `pointercancel` when it takes over touch scrolling; Motion may report this through `onDragEnd`. Cancellation returns to rest, with no dismissal or carried fling velocity, even past a threshold. Treat lost pointer capture during an unfinished drag the same way; ignore normal capture loss after release.
+- **Dismiss on intentional release by distance OR outward velocity.** A downward sheet can use ~40–50% of its travel or a quick outward flick. Measure the last actual pointer movement and set velocity to zero after ~50ms of rest; a fast reversal toward rest overrides the distance threshold. Do not let averaged velocity turn a reversal into dismissal.
+- **Dismiss beyond the visible viewport.** Calculate the exit displacement from the currently rendered edge and the viewport edge (plus a small margin), not the element width or height alone. Unmount or hide only after the exit actually clears the viewport.
 - **Bounce belongs only at the end of a drag.** A drag applies force — like throwing a ball at a wall — so a slight bounce on release feels physical. The same element closed by a button press gets **zero** bounce: no force was applied. Keep the value small, and remember bounce scales inversely with element size (smaller elements need more bounce to read the same).
 - **Snap-back is fast.** If the gesture doesn't pass the threshold, return quickly with the spring — a slow snap-back feels like the UI is disagreeing with the user in slow motion.
 
 ## Interruptibility is non-negotiable
 
-The user must be able to catch a sheet mid-close and drag it back. Springs allow this: when retargeted mid-flight they keep their current velocity, so the redirect is seamless. CSS `@keyframes` restart from zero and cannot be caught — this is why Sonner's early CSS enter animation made toasts jump when a second toast arrived. **Never use a keyframe animation on anything a gesture can touch.** CSS transitions and springs only.
+The user must be able to catch a sheet mid-close and drag it back. Springs allow this: when retargeted mid-flight they keep their current velocity, so the redirect is seamless. CSS `@keyframes` restart from zero and cannot be caught — this is why Sonner's early CSS enter animation made toasts jump when a second toast arrived. **Never use a keyframe animation on anything a gesture can touch.** CSS transitions and springs only. On a new pointerdown, sample the actual rendered position before stopping the old animation (e.g. a Motion value or the translation from `getComputedStyle(element).transform` on a dedicated translation wrapper). Reset the pointer origin and last-move velocity to that snapshot. Do not start from the previous animation target; a catch must not jump. Ignore stale exit callbacks after interruption.
 
 ## Linked values
 
@@ -69,20 +71,17 @@ const overlayOpacity = useTransform(y, [0, drawerHeight], [1, 0]);
 
 One source of truth means the overlay is always exactly as faded as the drawer is dismissed — including mid-gesture, including when the user reverses. Two separate animations drift apart the moment a gesture is interrupted.
 
-## Motion drag props
+## Release and interruption policy
 
-```jsx
-<motion.div
-  drag="y"
-  dragConstraints={{ top: 0 }}
-  dragElastic={0.2}
-  onDragEnd={(e, info) => {
-    if (info.offset.y > threshold || info.velocity.y > 500) dismiss();
-  }}
-/>
-```
+For a custom downward swipe, keep motion in a value or direct transform, not React state per event. Use the [small reference policy](references/gesture-policy.mjs) or adapt its steps to the existing toolkit:
 
-`dragMomentum` is on by default — right for a flung card, wrong for a simple reposition; disable it when the element should stop where the finger stops. `dragConstraints` takes a ref or bounds object.
+1. On pointerdown, sample the rendered translation, cancel any in-flight animation and reset tracking. Stop the tracking transition during drag.
+2. On each real move, update the translation by the pointer delta. Use the latest directional movement for release velocity.
+3. On pointercancel or unexpected lost capture, restore rest without evaluating dismiss thresholds. On pointerup, evaluate distance/velocity and reversal once.
+4. For a deliberate exit, measure the current bounding rect against the visible viewport and animate the translation beyond its edge. A keyboard/button close uses the same exit target with no bounce or fling; restore focus using the component's dismissal convention.
+5. For reduced motion, track input directly and settle without momentum or bounce. Leave native scroll available on non-drag content; attach drag handlers to an appropriate handle and exclude interactive children.
+
+Motion's `dragMomentum` defaults to on; disable it if your own release policy selects a spring or exit, so two animations do not fight. Do not depend on `info.velocity` alone for last-direction intent. On an actual app, test real touch and verify that capture, focus, linked opacity and interrupted exit behave correctly.
 
 ## Sheets without springs: the Vaul curve
 
@@ -111,7 +110,7 @@ Run through this for every gesture you ship:
 
 - **Test on a real phone** — hit the dev server by local IP. Trackpad simulation lies about touch, and a 60Hz desktop monitor hides opacity-transition roughness that a 120Hz phone shows.
 - **Hit targets ≥ 44×44px.** Enlarge small visual targets with an invisible `::before` hitbox instead of growing the layout.
-- **`touch-action`** on the drag axis (`touch-action: pan-x` for a vertical drag, etc.) so the browser doesn't fight the gesture with native scrolling.
+- **`touch-action`** on an intentional drag handle (`touch-action: pan-x` for a vertical drag, etc.) to reserve its drag axis while allowing perpendicular native scrolling. Keep scrollable content scrollable; never disable touch scrolling for the whole sheet just to avoid cancellation.
 - **Gate hover effects** behind `@media (hover: hover) and (pointer: fine)` — touch fires phantom hovers on tap.
 
 ## Reduced motion
@@ -133,10 +132,11 @@ A "weird" spring is usually fixed by increasing `damping`. A gesture that stutte
 
 1. Apply the relevant workflow without changing unrelated files.
 2. Run the project's available formatter, type checker, tests, or build.
-3. Exercise the behavior at its stated boundaries (including reduced motion, touch, empty/error states, or concurrency as applicable).
-4. Report what was verified and identify anything requiring real hardware, credentials, or a running app.
+3. For custom downward gestures, run the offline policy fixture from this skill directory: `node scripts/test-gesture-policy.mjs` (Node 18+; no packages to install). Expect all assertions to pass. It tests cancellation, rapid interruption, reversal, resting velocity, viewport clearance and non-bouncy close; it does not replace actual browser/phone checks.
+4. Exercise the behavior at its stated boundaries (including reduced motion, touch scrolling, keyboard close/focus restoration and interruption as applicable).
+5. Report what was verified and identify anything requiring real hardware, credentials, or a running app.
 
 ## Cross-References
 
-- Provenance: adapted from Emil Kowalski's `emilkowalski/skills` repository at commit `715c1807e08c497cfd1dc4feb450a2a3300ef2a9`.
+- Provenance: adapted from Emil Kowalski's `emilkowalski/skills` repository at commits `715c1807e08c497cfd1dc4feb450a2a3300ef2a9` and `3ee2f065beba5b627beba0217d79d17b9c2a8423`. See [provenance](references/PROVENANCE.md).
 - License: MIT; retain the upstream MIT attribution when redistributing this adapted material.

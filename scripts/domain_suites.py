@@ -28,7 +28,7 @@ SUITES = (
     Suite("game-development", "Game Development", "Voxel engines, physics, world generation, navigation, animation, assets and visual polish."),
     Suite("software-engineering", "Software Development", "Architecture, APIs, implementation, testing, debugging, review and delivery.", version="1.1.5"),
     Suite("devops", "DevOps", "Deployment, CI, infrastructure, Git workflows, observability and service operations.", version="1.0.1"),
-    Suite("design", "Design & Creative", "UI and design systems, visual design, animation, accessibility and interface quality.", version="1.1.4"),
+    Suite("design", "Design & Creative", "UI and design systems, visual design, animation, accessibility and interface quality.", version="1.1.5"),
     Suite("desktop-mobile", "Desktop & Mobile", "Native app engineering, responsiveness, packaging, release and desktop testing.", version="1.0.1"),
     Suite("writing", "Writing & Documents", "Document production, technical communication, diagrams and architecture records.", version="1.0.1"),
     Suite("audio-media", "Audio & Media", "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included.", version="1.0.1"),

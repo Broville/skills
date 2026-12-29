@@ -67,3 +67,6 @@ jobs:
 
       - name: Test Workbench Sites deployment bundle
         run: python -B skills/software-dev/workbench/scripts/test_check_sites_bundle.py
+
+      - name: Test deterministic gesture release policy
+        run: node skills/creative/gestures/scripts/test-gesture-policy.mjs
