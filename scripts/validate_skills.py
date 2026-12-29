@@ -17,7 +17,7 @@ try:
 except ImportError as exc:  # pragma: no cover - exercised by a missing dependency
     raise SystemExit(
         "PyYAML is required. Install validation dependencies with "
-        "`python -m pip install PyYAML skills-ref`."
+        "`python -m pip install --require-hashes --only-binary=:all: -r requirements-validation.txt`."
     ) from exc
 
 
@@ -241,7 +241,7 @@ def run_official_validator(skill_paths: list[Path], result: Validation) -> None:
     if executable is None:
         result.error(
             Path("scripts/validate_skills.py"),
-            "official validator not found; install the skills-ref package",
+            "official validator not found; install requirements-validation.txt",
         )
         return
     for skill_path in skill_paths:
