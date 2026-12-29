@@ -2285,6 +2285,18 @@
       "category": "Desktop & Mobile"
     },
     {
+      "name": "broville-skill-workbench",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/workbench"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-write-swift",
       "source": {
         "source": "local",

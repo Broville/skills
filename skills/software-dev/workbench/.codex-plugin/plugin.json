@@ -1,0 +1,27 @@
+{
+  "name": "broville-skill-workbench",
+  "version": "1.0.0",
+  "description": "Deploy the real Broville Workbench to an authorized private host, or report verified project work and receive scoped owner feedback in an existing Workbench instance.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "software-engineering",
+    "workbench",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Workbench",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only workbench. Deploy the real Broville Workbench to an authorized private host, or report verified project work and receive scoped owner feedback in an existing Workbench instance. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}
