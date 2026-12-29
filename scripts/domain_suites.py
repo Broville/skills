@@ -26,7 +26,7 @@ class Suite:
 SUITES = (
     Suite("security", "Security", "OWASP, API and application security, threat modeling, security scanning, dependency and incident review.", version="1.0.1"),
     Suite("game-development", "Game Development", "Voxel engines, physics, world generation, navigation, animation, assets and visual polish."),
-    Suite("software-engineering", "Software Development", "Architecture, APIs, implementation, testing, debugging, review and delivery.", version="1.1.5"),
+    Suite("software-engineering", "Software Development", "Architecture, APIs, implementation, testing, debugging, review and delivery.", version="1.1.6"),
     Suite("devops", "DevOps", "Deployment, CI, infrastructure, Git workflows, observability and service operations.", version="1.0.1"),
     Suite("design", "Design & Creative", "UI and design systems, visual design, animation, accessibility and interface quality.", version="1.1.5"),
     Suite("desktop-mobile", "Desktop & Mobile", "Native app engineering, responsiveness, packaging, release and desktop testing.", version="1.0.1"),
@@ -35,7 +35,7 @@ SUITES = (
     Suite("education", "Education & Homeschool", "Curriculum, lesson planning, teaching, assessment and homeschool records.", version="1.0.1"),
     Suite("bible-study", "Bible Study", "Scripture study, facilitation, Bible data and Bible-study applications."),
     Suite("data-analytics", "Data & Analytics", "Databases and computational notebooks.", version="1.0.1"),
-    Suite("ai-ml", "AI & Machine Learning", "Embedding search, image generation and agent skill quality.", version="1.0.1"),
+    Suite("ai-ml", "AI & Machine Learning", "Embedding search, image generation and agent skill quality.", version="1.0.2"),
     Suite("research", "Research", "Evidence-based investigations, public-source research, domain intelligence and retrieval.", version="1.0.1"),
     Suite("productivity", "Productivity", "Idea refinement, discovery conversations and personal workflow integration.", version="1.0.1"),
     Suite("hardware-monitoring", "Hardware & Monitoring", "Printer preparation and monitoring workflows. Local device tools require separate individual plugin setup."),

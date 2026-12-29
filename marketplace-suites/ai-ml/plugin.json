@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "broville-suite-ai-ml",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Embedding search, image generation and agent skill quality.",
   "author": {
     "name": "Broville",

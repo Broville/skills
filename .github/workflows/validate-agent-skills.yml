@@ -70,3 +70,8 @@ jobs:
 
       - name: Test deterministic gesture release policy
         run: node skills/creative/gestures/scripts/test-gesture-policy.mjs
+
+      - name: Test restart receipt and performance reference fixtures
+        run: |
+          python -B skills/software-dev/context-engineering/scripts/test_restart_receipt.py
+          python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py
