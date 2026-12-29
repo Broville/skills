@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-context-engineering",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Select trustworthy project context, resolve conflicting requirements, and keep engineering tasks grounded in relevant specs, source and current error evidence. Use when context is missing, stale, noisy or conflicting.",
   "author": {
     "name": "Broville",

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-performance-optimization",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Measure and improve application performance across frontend, backend and data layers. Use when slow, resource-heavy or unreliable behavior has a representative baseline; keep changes only when correctness and measured impact support them.",
   "author": {
     "name": "Broville",

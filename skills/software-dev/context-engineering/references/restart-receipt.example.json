@@ -1,0 +1,51 @@
+{
+  "fixture_only": true,
+  "accepted_scope": {
+    "reference": "synthetic-decision-17-revision-1",
+    "summary": "Implement and verify scoped email validation only.",
+    "allowed_actions": [
+      "implement",
+      "verify"
+    ]
+  },
+  "checkpoint": "completed",
+  "completed_task": "Add agreed email format validation and tests.",
+  "next_task": {
+    "description": "Verify the endpoint integration against the approved contract.",
+    "action": "verify"
+  },
+  "source": {
+    "repository": "example.invalid/synthetic-repository",
+    "branch": "fix/synthetic-email-validation",
+    "head": "1111111111111111111111111111111111111111",
+    "tree": "2222222222222222222222222222222222222222",
+    "git_status": [
+      " M src/auth.ts",
+      " M tests/auth.test.ts"
+    ],
+    "changed_files": [
+      "src/auth.ts",
+      "tests/auth.test.ts"
+    ],
+    "content_evidence": {
+      "unstaged_diff_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    }
+  },
+  "verification": [
+    {
+      "command": "example-local-test --auth",
+      "outcome": "passed",
+      "evidence": "synthetic-local-result-1",
+      "source_head": "1111111111111111111111111111111111111111",
+      "source_tree": "2222222222222222222222222222222222222222",
+      "content_evidence": {
+        "unstaged_diff_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    }
+  ],
+  "unresolved_approvals": [
+    "merge",
+    "deploy"
+  ],
+  "risk": "Integration remains to verify; no merge or deployment approval."
+}
