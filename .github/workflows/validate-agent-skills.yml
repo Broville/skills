@@ -11,15 +11,10 @@ permissions:
 
 jobs:
   validate:
-    name: ${{ matrix.os }}
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - macos-latest
-          - windows-latest
+    # Skills is a package library, not an OS-specific app. Preserve the
+    # existing Linux check context and execute every validation step.
+    name: ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
       - name: Check out repository
@@ -75,3 +70,6 @@ jobs:
         run: |
           python -B skills/software-dev/context-engineering/scripts/test_restart_receipt.py
           python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py
+
+      - name: Test Skills library CI qualification policy
+        run: python -B scripts/test_ci_policy.py

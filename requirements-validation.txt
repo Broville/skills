@@ -1,4 +1,4 @@
-# Python 3.12 validator dependencies (all current CI platforms).
+# Python 3.12 validator dependencies (Linux CI; retained reviewed portable wheels).
 # Exact versions from the successful GH74 baseline validation; hashes are
 # published PyPI wheel SHA-256 values. No source builds or floating inputs.
 # All six packages apply to each OS; Click 8.5.1 has no platform-only dependency.

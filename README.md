@@ -29,7 +29,7 @@ Broville/skills/
 │           └── assets/     → Static assets (images, diagrams)
 └── .github/
     ├── ISSUE_TEMPLATE/     → Issue templates for this repo
-    └── workflows/          → Linux, macOS, and Windows validation
+    └── workflows/          → Linux-only package validation
 ```
 
 ## Skill Categories
@@ -310,14 +310,48 @@ python scripts/test_marketplace.py
 
 The CI workflow creates an isolated environment, installs the same hash-locked
 requirements and logs `pip check` and the resolved version list before running
-these checks on Linux, macOS, and Windows. They combine the official Agent Skills validator with repository policy. Marketplace validation checks JSON,
+the complete validation suite on one standard public GitHub-hosted Linux runner. They combine the official Agent Skills validator with repository policy. Marketplace validation checks JSON,
 identities, versions, contained paths, listing metadata, and complete skill
 coverage without installing or executing a plugin. Package checks archive and
 extract every catalog choice, verify skill/supporting file bytes, exercise invalid
 catalogs and metadata regeneration, and check distinct paths for overlapping
 bundle/individual copies. They simulate packaging; they do not certify desktop
 runtime loading. Desktop installation and
-runtime behavior require a separate host smoke test.
+runtime behavior require a separate relevant host smoke test, not an automatic OS compatibility matrix.
+
+### CI Qualification And Runner Failures
+
+Broville Skills is a library/marketplace of portable skill packages, not a
+platform-specific application. **Routine hosted CI is Linux-only**, with
+the existing `ubuntu-latest` check name, all installer adapters, generated
+package parity, validation and every applicable fixture retained. The tests
+exercise discovery paths and packaging; they do not assert native execution
+on any untested host. Keep reviewed wheel hashes for supported local
+validation environments, including macOS and Windows. An actual project or
+native runtime requirement may justify an independently authorized targeted
+host smoke test; do not start a Mac/Windows compatibility matrix for normal
+skill content or package changes.
+
+| Situation | Required behavior |
+|---|---|
+| PR (including docs-only or a collaborator's change) | Run the complete single Linux job on that actual candidate; no path filters that suppress required checks. |
+| Merge or direct push to main | Run the complete single Linux job on actual current main. A qualified PR tree is useful reference evidence, not a replacement for the provider's separate current-main check. Changed source or workflow inputs always need fresh checks. |
+| Same exact source, workflow/test inputs and event context already succeeded | Reuse the existing result; do not manually rerun it. Different candidate, PR, event context, or stale/missing evidence cannot be reported green. |
+| Failed validation or uncertain interruption | Record actual result, inspect evidence and fix/reconcile. No silent success or blind retry. |
+| Runner cancelled before assignment or test execution | Unqualified infrastructure/no-execution result, not a source test failure or pass. Do not repeatedly retry blindly. Select an authorized eligible alternative only if the exact scope calls for one; preserve the hosted outcome and disclose native location/results. |
+| Provider-required context not satisfied | Stop at the actual requirement. Never skip, substitute or fabricate the provider check or change protections as a shortcut. |
+
+The Linux job runs at PR and main because the provider reports separate
+check contexts; the ordinary token and runner savings come from removing
+the unnecessary OS matrix. No status is fabricated from an equal tree,
+and no additional Actions permissions or provider API bookkeeping are
+introduced to suppress main checks. No paid runners, credentials,
+notification settings or historical runs are changed. Earlier runs retain
+their actual outcomes. A previously triggered old-workflow run can finish
+under its old matrix; this change does not retroactively rewrite it.
+Run `python -B scripts/test_ci_policy.py` for the offline workflow contract
+and evidence-decision fixtures. The fixtures do not query providers or
+create check statuses.
 
 ### Refresh Validation Dependencies
 
@@ -327,14 +361,14 @@ Intentionally refresh via a reviewed PR, not during ordinary validation:
    the PyPI version metadata (`https://pypi.org/pypi/<name>/<version>/json`)
    for all direct and transitive dependencies, including platform markers.
 2. Update each changed requirement to its exact version and official SHA-256
-   wheel hashes for Python 3.12 on Linux, macOS, and Windows. Include universal
+   wheel hashes for Python 3.12 for routine Linux CI and retained reviewed local validation platforms. Include universal
    wheels where applicable; retain any necessary platform markers. Do not add
    unreviewed or source-distribution hashes. An absent compatible wheel should
    fail closed rather than fall back to an unpinned build.
 3. Install the updated lock in a fresh environment using the command above,
    run the complete validation checklist, and verify that the same locked
    versions (plus any explicit platform-specific requirements) resolve in
-   all three hosted CI jobs before PM approval. Keep catalog/package output
+   the actual Linux hosted CI job before PM approval. Keep catalog/package output
    unchanged unless a separate approved scope changes it.
 
 For action pin updates, verify the official release, its immutable commit's

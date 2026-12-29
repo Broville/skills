@@ -39,6 +39,15 @@ sensitive filenames are rejected; do not stage local environment or credential
 files. Review/stage any new generated manifests before running the drift check.
 Use `--prune-suites` only for verified stale generated files after reviewing scope.
 
+### Skills Library CI
+
+Ordinary skill and marketplace qualification uses one standard hosted Linux
+job, not an app OS matrix. Preserve all current validation commands and
+required provider gates; do not use stale results or fake a pass. The project
+may explicitly authorize a targeted native host smoke test when actual runtime
+behavior requires it. See [CI Qualification And Runner Failures](README.md#ci-qualification-and-runner-failures)
+for exact-source evidence reuse, PR/main contexts, and runner-outage handling.
+
 ### PM Approval Gate
 
 The normal issue pipeline has exactly **two routine owner gates**. Mandatory action-time confirmations and separate consequential Production, release or access scope still apply; they are not routine duplicative gates.
