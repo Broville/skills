@@ -294,8 +294,13 @@ without introducing plugin namespaces into those copies.
 
 ## Validate
 
+Use Python 3.12 in a fresh virtual environment (activate it for your OS).
+The validation dependencies and every transitive dependency are pinned to
+reviewed wheel hashes in [`requirements-validation.txt`](requirements-validation.txt).
+
 ```bash
-python -m pip install PyYAML skills-ref
+python -m pip install --require-hashes --only-binary=:all: -r requirements-validation.txt
+python -m pip check
 python scripts/validate_skills.py
 python scripts/test_install_skills.py
 python scripts/validate_marketplace.py
@@ -303,7 +308,9 @@ python scripts/build_marketplace.py --check
 python scripts/test_marketplace.py
 ```
 
-The CI workflow runs these checks on Linux, macOS, and Windows. They combine the official Agent Skills validator with repository policy. Marketplace validation checks JSON,
+The CI workflow creates an isolated environment, installs the same hash-locked
+requirements and logs `pip check` and the resolved version list before running
+these checks on Linux, macOS, and Windows. They combine the official Agent Skills validator with repository policy. Marketplace validation checks JSON,
 identities, versions, contained paths, listing metadata, and complete skill
 coverage without installing or executing a plugin. Package checks archive and
 extract every catalog choice, verify skill/supporting file bytes, exercise invalid
@@ -311,6 +318,28 @@ catalogs and metadata regeneration, and check distinct paths for overlapping
 bundle/individual copies. They simulate packaging; they do not certify desktop
 runtime loading. Desktop installation and
 runtime behavior require a separate host smoke test.
+
+### Refresh Validation Dependencies
+
+Intentionally refresh via a reviewed PR, not during ordinary validation:
+
+1. Review the validator release notes and Python 3.12 compatibility, and inspect
+   the PyPI version metadata (`https://pypi.org/pypi/<name>/<version>/json`)
+   for all direct and transitive dependencies, including platform markers.
+2. Update each changed requirement to its exact version and official SHA-256
+   wheel hashes for Python 3.12 on Linux, macOS, and Windows. Include universal
+   wheels where applicable; retain any necessary platform markers. Do not add
+   unreviewed or source-distribution hashes. An absent compatible wheel should
+   fail closed rather than fall back to an unpinned build.
+3. Install the updated lock in a fresh environment using the command above,
+   run the complete validation checklist, and verify that the same locked
+   versions (plus any explicit platform-specific requirements) resolve in
+   all three hosted CI jobs before PM approval. Keep catalog/package output
+   unchanged unless a separate approved scope changes it.
+
+For action pin updates, verify the official release, its immutable commit's
+`action.yml` runtime and minimum supported runner version, then retain full
+commit SHAs in the workflow.
 
 ## Adding a New Skill
 
