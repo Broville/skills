@@ -12,7 +12,7 @@ metadata:
   outputs: '[{"name":"verified_receipt","description":"Verified deployment, scoped report or decision receipt; concrete blocker if unavailable"}]'
   tags: '["workbench","project-workflow","deployment","sites","cloudflare","reporting","review"]'
   related-skills: '["deployment-procedures","cloudflare-deploy","showcase-handoff","development-field-guide","verification-before-completion"]'
-  source: "Broville Workbench reporting protocol and verified standalone hosting adapter."
+  source: "Broville Workbench pipeline, reporting, adoption and verified standalone hosting contracts."
   source-url: "https://github.com/Broville/workbench"
 ---
 # Workbench
@@ -32,7 +32,7 @@ Use the real Workbench source and configured instance. **Workbench** ([Broville 
 ### Operate The Delivery Pipeline
 
 1. In the authenticated owner interface, register the project with its exact stable provider ID and repository URL; grant Agent Access only for the authorized project. Discover the connector and its supported scopes. Keep shelved work idle and old workspaces non-dispatching; do not widen credentials to compensate for missing tools.
-2. Capture the owner's voice, chat or UI request in an authenticated intake (`intake.request`); keep its immutable source ID and exact text, and prepare the draft automatically using [Actionable Issue Drafts](references/issue-drafts.md). Inspect revision, title/body, provider identity and actionable acceptance criteria. Request explicit draft approval before the external issue is created.
+2. Save a note in Capture with optional project linkage; convert its exact ID and unchanged text into an issue only when requested. Capture the owner's voice, chat or UI request in an authenticated intake (`intake.request`); keep its immutable source ID and exact text, and prepare the draft automatically using [Actionable Issue Drafts](references/issue-drafts.md). Inspect revision, title/body, provider identity and actionable acceptance criteria. Request explicit draft approval before the external issue is created.
 3. Use an independently authorized provider adapter with a fresh `issue.adapter reserve` response granting exactly one create permit. Perform one provider write using the approved body and marker. Confirm canonical receipt or reconcile via fresh lookup; after uncertain responses never repeat creation. Verify queue membership and honor separate Auto-Order and Auto-Implementation settings.
 4. Work only on the selected root through its exact project, task, workstream, run and generation. Record actual start, fresh heartbeat at least once per minute, checkpoints and terminal evidence; selection is not execution. Respect retained leases, pause/resume/cancel acknowledgements, and owner shelf controls. Pause your own next dispatch for a strategic checkpoint instead of toggling owner preferences.
 5. Build and verify approved scope, seal private evidence through an authorized attachment path, and present a required [PM Testing Showcase And Seeded Canary](references/pm-showcase.md) with exact PR/head, review revision, change/test instructions, check receipts and known limitations. Use `pm.showcase` or the supported authenticated owner publishing path. Obtain explicit PM acceptance; feedback, grades, stale evidence and ordinary responses are not approval. Changes to the candidate need fresh evidence and acceptance.
@@ -50,9 +50,9 @@ Read the current [Pipeline](https://github.com/Broville/workbench/blob/main/docs
 ### Adopt An Existing GitHub Issue
 
 1. Confirm the exact project/repository, open GitHub issue number, and handoff evidence. Ensure the old worker is stopped and Workbench has no selected issue or retained worker run. Hold your own dispatch if needed; do not change owner queue settings or bypass the idle guard.
-2. In Issue Library → Adopt Existing Issue (`issue.adopt_request`), supplying the issue number, stopped-worker confirmation, and handoff URL/note. This is receipt-only; never create another GitHub issue.
+2. In Issue Library → Adopt Existing Issue (`issue.adopt_request`), supply the issue number, stopped-worker confirmation, and handoff URL/note. This is receipt-only; never create another GitHub issue.
 3. Through the scoped reporting interface, submit `issue.adopt` with a fresh provider receipt: repository and issue IDs, exact URL, open state, canonical title/body, exact existing marker or explicit null, and one matching issue. When applicable, include the designated linked PR number/URL/head and checks bound to that same head, plus evidenced prior work and review. Do not append a marker or infer evidence.
-4. Have the owner approve the exact adoption draft and stopped-worker handoff; verify readback retains the existing issue identity and creates no provider issue. Follow normal queue selection and obtain a fresh PM decision for the exact candidate. Prior approval is not current approval. An unchanged, previously qualified terminal candidate must have passed required checks and matching head; changed or checkpointed work needs new qualification. Never fabricate a worker lease or run duplicate work.
+4. Have the owner approve the exact adoption draft and stopped-worker handoff while the provider receipt remains current (refresh if older than 15 minutes); verify readback retains the existing issue identity and creates no provider issue. Follow normal queue selection and obtain a fresh PM decision for the exact candidate. Prior approval is not current approval. An unchanged, previously qualified terminal candidate must have passed required checks and matching head; changed or checkpointed work needs new qualification. Never fabricate a worker lease or run duplicate work.
 
 Full report shape: [Adoption Contract](https://github.com/Broville/workbench/blob/main/docs/adoption.md).
 
