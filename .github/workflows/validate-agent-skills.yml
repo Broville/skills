@@ -56,3 +56,6 @@ jobs:
 
       - name: Test P2S offline security boundaries
         run: python -B skills/monitoring/bambu-p2s/scripts/test_plugin.py
+
+      - name: Test Workbench Sites deployment bundle
+        run: python -B skills/software-dev/workbench/scripts/test_check_sites_bundle.py
