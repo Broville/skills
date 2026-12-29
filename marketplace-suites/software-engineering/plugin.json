@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "broville-suite-software-engineering",
-  "version": "1.1.9",
+  "version": "1.1.10",
   "description": "Architecture, APIs, implementation, testing, debugging, review and delivery.",
   "author": {
     "name": "Broville",
