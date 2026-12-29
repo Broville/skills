@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-gestures",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Build responsive, interruptible drag, swipe, sheet, and hold interactions that track input directly and settle with appropriate physics.",
   "author": {
     "name": "Broville",
