@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-workbench",
-  "version": "1.0.0",
-  "description": "Deploy the real Broville Workbench to an authorized private host, or report verified project work and receive scoped owner feedback in an existing Workbench instance.",
+  "version": "1.1.0",
+  "description": "Deploy, operate, and maintain Workbench from the Broville source repository, including scoped issue intake, verified project work, owner approvals, and release handoff.",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Workbench",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only workbench. Deploy the real Broville Workbench to an authorized private host, or report verified project work and receive scoped owner feedback in an existing Workbench instance. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only workbench. Deploy, operate, and maintain Workbench from the Broville source repository, including scoped issue intake, verified project work, owner approvals, and release handoff. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []

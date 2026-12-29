@@ -5,7 +5,7 @@ license: MIT
 compatibility: Open Agent Skills format. Broville Workbench deployment requires the selected host's authorized deployment tools, Node.js >=22.16, npm and Python 3.10+ for the bundle check.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.1.0"
   platforms: '["linux","macos","windows"]'
   triggers: '["Deploy, verify or operate a private Workbench instance","Record assigned project progress, evidence, review requests or worker lifecycle in Workbench","Manage explicitly authorized Workbench issue and review workflows"]'
   inputs: '[{"name":"workbench_target","description":"Exact authorized instance, source revision and operation or assigned project/workstream scope","required":true}]'

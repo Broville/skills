@@ -1,13 +1,13 @@
 ---
 name: workbench
-description: Deploy the real Broville Workbench to an authorized private host, or report verified project work and receive scoped owner feedback in an existing Workbench instance.
+description: Deploy, operate, and maintain Workbench from the Broville source repository, including scoped issue intake, verified project work, owner approvals, and release handoff.
 license: MIT
 compatibility: Open Agent Skills format. Broville Workbench deployment requires the selected host's authorized deployment tools, Node.js >=22.16, npm and Python 3.10+ for the bundle check.
 metadata:
   author: Broville
-  version: "1.0.0"
+  version: "1.1.0"
   platforms: '["linux","macos","windows"]'
-  triggers: '["Deploy or verify a private Broville Workbench instance","Record assigned project progress, evidence, review requests or worker lifecycle in Workbench","Read explicitly authorized Workbench owner feedback"]'
+  triggers: '["Deploy, verify or operate a private Workbench instance","Record assigned project progress, evidence, review requests or worker lifecycle in Workbench","Manage explicitly authorized Workbench issue and review workflows"]'
   inputs: '[{"name":"workbench_target","description":"Exact authorized instance, source revision and operation or assigned project/workstream scope","required":true}]'
   outputs: '[{"name":"verified_receipt","description":"Verified deployment, scoped report or decision receipt; concrete blocker if unavailable"}]'
   tags: '["workbench","project-workflow","deployment","sites","cloudflare","reporting","review"]'
@@ -19,7 +19,7 @@ metadata:
 
 ## Description
 
-Use the real Workbench source and configured instance. **Broville Workbench** ([source](https://github.com/Broville/workbench)) is separate from an existing legacy **Project Workbench** Site. Keep the latter's native API, approvals, queue, attachment store and existing ownership unchanged; never apply Broville's schema or credentials to it.
+Use the real Workbench source and configured instance. **Workbench** ([Broville source](https://github.com/Broville/workbench)) is separate from an existing legacy **Project Workbench** Site. Keep the latter's native API, approvals, queue, attachment store and existing ownership unchanged; never apply Broville's schema or credentials to it.
 
 ## Steps
 
@@ -28,6 +28,33 @@ Use the real Workbench source and configured instance. **Broville Workbench** ([
 3. **Reporting:** use the least-privileged configured interface. For the standalone Sites adapter, use its native tools and exact owner-enabled project/provider identity. Agent Access is disabled initially; never enable it merely to test production. For the original reporting-only contract use [docs/reporting.md](https://github.com/Broville/workbench/blob/main/docs/reporting.md); do not list private workspace state with a report credential. The separately authorized owner interface and portable CLI use GET /api/state and POST /api/actions with the latest revision.
 4. Record actual progress: Queued = not started; Running = actually active; Waiting = known dependency/feedback; Blocked = specific obstruction; Verified = concrete test/source evidence; Paused = actually stopped with no automatic resume. Report only material changes, with UTC source evidence and stable report ID; exact replay only. Record unresolved/stale evidence honestly. On conflict refresh the authorized scope and reconcile, never blindly repeat a mutable action.
 5. For a review, use concise labeled choices, recommendation and actual evidence. Read feedback through the separately authorized [decision-reader contract](https://github.com/Broville/workbench/blob/main/docs/decisions.md) where configured; acknowledge locally after interpreting/handling, not on fetch. Ordinary feedback, grades and options are not execution authority. Preserve separate exact issue-draft and PM acceptance gates and any explicit deployment scope; never infer approval from a report or fetched content.
+
+### Operate The Delivery Pipeline
+
+1. In the authenticated owner interface, register the project with its exact stable provider ID and repository URL; grant Agent Access only for the authorized project. Discover the connector and its supported scopes. Keep shelved work idle and old workspaces non-dispatching; do not widen credentials to compensate for missing tools.
+2. Capture the owner's voice, chat or UI request in an authenticated intake (`intake.request`); keep its immutable source ID and exact text, and prepare the draft automatically using [Actionable Issue Drafts](references/issue-drafts.md). Inspect revision, title/body, provider identity and actionable acceptance criteria. Request explicit draft approval before the external issue is created.
+3. Use an independently authorized provider adapter with a fresh `issue.adapter reserve` response granting exactly one create permit. Perform one provider write using the approved body and marker. Confirm canonical receipt or reconcile via fresh lookup; after uncertain responses never repeat creation. Verify queue membership and honor separate Auto-Order and Auto-Implementation settings.
+4. Work only on the selected root through its exact project, task, workstream, run and generation. Record actual start, fresh heartbeat at least once per minute, checkpoints and terminal evidence; selection is not execution. Respect retained leases, pause/resume/cancel acknowledgements, and owner shelf controls. Pause your own next dispatch for a strategic checkpoint instead of toggling owner preferences.
+5. Build and verify approved scope, seal private evidence through an authorized attachment path, and present a required [PM Testing Showcase And Seeded Canary](references/pm-showcase.md) with exact PR/head, review revision, change/test instructions, check receipts and known limitations. Use `pm.showcase` or the supported authenticated owner publishing path. Obtain explicit PM acceptance; feedback, grades, stale evidence and ordinary responses are not approval. Changes to the candidate need fresh evidence and acceptance.
+6. Validate exact current approved merge scope and required checks via `pm.merge_scope` plus independent provider lookup; merge the designated exact head only with appropriate authorization and protections. Reconcile verified provider closure and terminal work receipt before next selection. After merge, clean up only your verified merged branches; do not touch another worker's or open PR branch.
+7. Release policy: Workbench Production is built from current approved `main`; reuse verified upstream checks instead of unnecessarily duplicating them, confirm the deployed source revision and preserve private storage. Apply the actual project's Canary and separately authorized release policy elsewhere. Keep last verified good release and compatible data recovery plan; rollback to that release, verify live health and data preservation. When a Workbench change affects agent operation, open a distinct linked Broville Skills issue/PR with its own draft and exact PM approval; coordinate both deliveries. Skip the skill change when its guidance is unaffected.
+
+For compatible queue items, follow [Strategic Delivery Batches](references/batches.md).
+
+**Three approval channels:** Direct Workbench UI, explicit verbal instruction, or written chat are equally valid for the authenticated responsible owner. State the uniquely identified review/issue, exact draft revision or PM candidate and action scope before recording approval; a title is sufficient only when unambiguous and current. Use the authenticated owner action (`issue.approve`, `pm.decide`) or actual owner-authorized interface. Record channel, receipt and exact approved scope in the delivery audit; read back the accepted result. Do not treat reporter credentials, an unverified transcript, display-name/voice identification, or ordinary preference as authorization. If the current client cannot submit the authorized owner action, relay the exact pending decision to the owner; never fabricate a receipt or require repeated approval of a gate already validly recorded.
+
+**Private evidence:** attach only authorized exact files, privately stage/chunk/finish/seal through the configured connector, confirm bound source and verified readback before review. Never use public issue comments, public URLs or copied live data as a substitute. Preserve original bytes, access restrictions and source evidence.
+
+Read the current [Pipeline](https://github.com/Broville/workbench/blob/main/docs/pipeline.md), [Worker Lifecycle](https://github.com/Broville/workbench/blob/main/docs/lifecycle.md), [Owner API](https://github.com/Broville/workbench/blob/main/docs/api.md) and [Reporting](https://github.com/Broville/workbench/blob/main/docs/reporting.md) for supported action/report schemas. If a required capability is absent, use its verified authorized path and request a separate product fix, rather than inventing it.
+
+### Adopt An Existing GitHub Issue
+
+1. Confirm the exact project/repository, open GitHub issue number, and handoff evidence. Ensure the old worker is stopped and Workbench has no selected issue or retained worker run. Hold your own dispatch if needed; do not change owner queue settings or bypass the idle guard.
+2. In Issue Library → Adopt Existing Issue (`issue.adopt_request`), supplying the issue number, stopped-worker confirmation, and handoff URL/note. This is receipt-only; never create another GitHub issue.
+3. Through the scoped reporting interface, submit `issue.adopt` with a fresh provider receipt: repository and issue IDs, exact URL, open state, canonical title/body, exact existing marker or explicit null, and one matching issue. When applicable, include the designated linked PR number/URL/head and checks bound to that same head, plus evidenced prior work and review. Do not append a marker or infer evidence.
+4. Have the owner approve the exact adoption draft and stopped-worker handoff; verify readback retains the existing issue identity and creates no provider issue. Follow normal queue selection and obtain a fresh PM decision for the exact candidate. Prior approval is not current approval. An unchanged, previously qualified terminal candidate must have passed required checks and matching head; changed or checkpointed work needs new qualification. Never fabricate a worker lease or run duplicate work.
+
+Full report shape: [Adoption Contract](https://github.com/Broville/workbench/blob/main/docs/adoption.md).
 
 ## Pitfalls
 
