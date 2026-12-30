@@ -10,6 +10,7 @@ GENERATED = ROOT / "marketplace-suites/software-engineering/skills/workbench"
 # New fixtures require an explicit inventory update, so they cannot silently
 # escape this check (or be inadvertently executed simply by adding a file).
 REVIEWED_FIXTURES = (
+    "test_capture_notes_history_contract.py",
     "test_check_sites_bundle.py",
     "test_ci_monitoring_contract.py",
     "test_ci_routing_contract.py",
