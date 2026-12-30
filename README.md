@@ -332,6 +332,8 @@ native runtime requirement may justify an independently authorized targeted
 host smoke test; do not start a Mac/Windows compatibility matrix for normal
 skill content or package changes.
 
+The standard Linux job runs every reviewed offline Workbench contract fixture in the canonical source, generated suite, and isolated clean Codex-installed package. The explicit fixture inventory fails on missing or unreviewed additions, package byte drift, or any failed fixture; update the inventory alongside a new reviewed fixture. It retains the Sites bundle test and performs no actual Site, provider, or network execution. Run the exact suite locally with `python -B scripts/test_workbench_contract_runner.py` and `python -B scripts/run_workbench_contract_fixtures.py`.
+
 | Situation | Required behavior |
 |---|---|
 | PR (including docs-only or a collaborator's change) | Run the complete single Linux job on that actual candidate; no path filters that suppress required checks. |
