@@ -39,7 +39,7 @@ With an existing exact project-scoped `release.record` grant, use current actual
 - `merged` + `merge`: actual repository/PR/candidate/tree, current merge/main SHA/tree and two parent SHAs, evidence URL, exact `branch` for established external/source-only plans. Fields historically named main refer to this established release branch.
 - `qualified` + `qualification`: same main/tree, actual passed status and source-bound qualification URL.
 - `prepared` + `preparation`: exact reviewed Site/origin, previous private and canonical SHAs, rollback version/ACL, intended canonical release/tree, tracked bytes digest, private overlay preservation and evidence URL.
-- `publishing` + `publication`: actual returned new private SHA (different from prior private and canonical release), archive digest, saved version/deployment IDs, exact Site and canonical source, receipt link. Display Deploying, not Completed.
+- `publishing` + `publication`: actual returned new private SHA (different from prior private and canonical release), archive digest, saved version/deployment IDs, exact Site and canonical source, receipt link. Display Deploying, not Closed; exact verified closure is required.
 - `verified` + `verification`: matching version/deployment/private source, actual canonical source/tree, target origin, owner-only health/ACL/data preservation, rollback and evidence URL. Then reconcile actual provider closure before next root.
 - `blocked` + `blocker`: actual kind `platform_confirmation`, `platform_contract`, `provider` or `verification`, specific reason and evidence URL. Retain prior stages; no repeated identical blocker or alternate publication attempt. Resume only with actual verified next-stage evidence.
 

@@ -5,6 +5,8 @@
 3. Deliver **one required actionable Showcase** for the exact candidate: test URL or accessible evidence, PR/head and covered issue IDs; explain each change, what to test, expected outcome, checks/evidence and limitations. For eligible read-only GitHub work, follow [Evidence-Only PM Review](evidence-only.md): no PR, build or Canary is required, but actual evidence and exact owner PM approval are required. PM Testing starts only when the owner can use these materials; no invented tests or extra routine approval.
 4. For source-changing work, apply owner feedback to the same PR; a new head needs renewed acceptance of the revised candidate. After explicit PM acceptance and applicable checks, merge exact approved head and follow [Exact Post-PM Release](post-pm-release.md) to complete normal delivery automatically along the established project release policy. New code-bearing GitHub showcases require an exact established Production or verified source-only `releasePlan` before the final PM gate; do not infer a target. Verify deployed source and health, preserve last-known-good and data, and clean up only authorized disposable preview artifacts and verified merged branches.
 
+Use the supported [Plain-English Owner Reviews](owner-facing-reviews.md) contract for the optional structured summary and exact Technical Details, with per-member understandable outcomes and full combined evidence.
+
 ## Showcase
 
 ```markdown
