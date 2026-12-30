@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-code-simplification",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Simplify working code without changing observable behavior. Use for bounded readability refactors with baseline tests, project conventions, incremental edits and regression evidence.",
   "author": {
     "name": "Broville",

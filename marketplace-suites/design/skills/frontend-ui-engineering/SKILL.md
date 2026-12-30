@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.1"
+  version: "2.0.2"
   platforms: "[\"linux\",\"macos\",\"windows\"]"
   triggers: "[\"User asks to build or modify a user interface\",\"User mentions components, design systems, responsive layouts, or accessibility\",\"User asks to implement a page or frontend feature\"]"
   inputs: "[{\"name\":\"ui_scope\",\"description\":\"Existing interface, framework and approved expected behavior\",\"required\":true}]"
@@ -13,6 +13,7 @@ metadata:
   tags: "[\"frontend\",\"ui\",\"accessibility\"]"
   related-skills: "[\"playwright\",\"adversarial-ux-test\",\"design-taste-frontend\",\"design-system-engineering\",\"web-accessibility\",\"web-design-guidelines\",\"react-composition-patterns\",\"react-best-practices\"]"
   source: "addyosmani/agent-skills@1c760d643497e9da289300e5eb2f5aca861503f7 (MIT)"
+  example-correction-source: "addyosmani/agent-skills@abeb209c43eb9fff62ab078d48c16d8d11d6257c (MIT; scoped examples only)"
   source-url: "https://github.com/addyosmani/agent-skills/tree/1c760d643497e9da289300e5eb2f5aca861503f7/skills/frontend-ui-engineering"
 ---
 
@@ -241,10 +242,12 @@ function useToggleTask() {
     mutationFn: toggleTask,
     onMutate: async (taskId) => {
       await queryClient.cancelQueries({ queryKey: ['tasks'] });
-      const previous = queryClient.getQueryData(['tasks']);
+      const previous = queryClient.getQueryData<Task[]>(['tasks']);
 
-      queryClient.setQueryData(['tasks'], (old: Task[]) =>
-        old.map(t => t.id === taskId ? { ...t, done: !t.done } : t)
+      // The cache might not exist before the initial query resolves.
+      // Returning undefined preserves the missing cache and does not abort mutation.
+      queryClient.setQueryData(['tasks'], (old?: Task[]) =>
+        old?.map(t => t.id === taskId ? { ...t, done: !t.done } : t)
       );
 
       return { previous };
@@ -252,6 +255,8 @@ function useToggleTask() {
     onError: (_err, _taskId, context) => {
       queryClient.setQueryData(['tasks'], context?.previous);
     },
+    // Refetch after settlement so the server, not the optimistic guess, wins.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ['tasks'] }),
   });
 }
 ```

@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.1"
+  version: "2.0.2"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to implement logic, fix a bug, or change behavior\",\"User asks to prove that code works with a test\",\"User mentions writing tests before implementation\"]"
   inputs: "[{\"name\":\"behavior_contract\",\"description\":\"Intended observable behavior and existing test stack\",\"required\":true}]"
@@ -13,6 +13,7 @@ metadata:
   tags: "[\"testing\",\"tdd\",\"methodology\"]"
   related-skills: "[\"verification-before-completion\",\"code-review-checklist\",\"systematic-debugging\"]"
   source: "addyosmani/agent-skills@main (MIT)"
+  example-correction-source: "addyosmani/agent-skills@abeb209c43eb9fff62ab078d48c16d8d11d6257c (MIT; scoped examples only)"
   source-url: "https://github.com/addyosmani/agent-skills/tree/main/skills/test-driven-development"
 ---
 
@@ -230,18 +231,20 @@ it('calls db.query with ORDER BY created_at DESC', async () => {
 
 ### DAMP Over DRY in Tests
 
+For asynchronous APIs, use async test callbacks, await the result, and await the rejection assertion (not a synchronous `toThrow`).
+
 In production code, DRY (Don't Repeat Yourself) is usually right. In tests, **DAMP (Descriptive And Meaningful Phrases)** is better. A test should read like a specification — each test should tell a complete story without requiring the reader to trace through shared helpers.
 
 ```typescript
 // DAMP: Each test is self-contained and readable
-it('rejects tasks with empty titles', () => {
+it('rejects tasks with empty titles', async () => {
   const input = { title: '', assignee: 'user-1' };
-  expect(() => createTask(input)).toThrow('Title is required');
+  await expect(createTask(input)).rejects.toThrow('Title is required');
 });
 
-it('trims whitespace from titles', () => {
+it('trims whitespace from titles', async () => {
   const input = { title: '  Buy groceries  ', assignee: 'user-1' };
-  const task = createTask(input);
+  const task = await createTask(input);
   expect(task.title).toBe('Buy groceries');
 });
 
@@ -268,9 +271,9 @@ Preference order (most to least preferred):
 ### Use the Arrange-Act-Assert Pattern
 
 ```typescript
-it('marks overdue tasks when deadline has passed', () => {
+it('marks overdue tasks when deadline has passed', async () => {
   // Arrange: Set up the test scenario
-  const task = createTask({
+  const task = await createTask({
     title: 'Test',
     deadline: new Date('2025-01-01'),
   });
@@ -287,15 +290,15 @@ it('marks overdue tasks when deadline has passed', () => {
 
 ```typescript
 // Good: Each test verifies one behavior
-it('rejects empty titles', () => { ... });
-it('trims whitespace from titles', () => { ... });
-it('enforces maximum title length', () => { ... });
+it('rejects empty titles', async () => { ... });
+it('trims whitespace from titles', async () => { ... });
+it('enforces maximum title length', async () => { ... });
 
 // Bad: Everything in one test
-it('validates titles correctly', () => {
-  expect(() => createTask({ title: '' })).toThrow();
-  expect(createTask({ title: '  hello  ' }).title).toBe('hello');
-  expect(() => createTask({ title: 'a'.repeat(256) })).toThrow();
+it('validates titles correctly', async () => {
+  await expect(createTask({ title: '' })).rejects.toThrow();
+  expect((await createTask({ title: '  hello  ' })).title).toBe('hello');
+  await expect(createTask({ title: 'a'.repeat(256) })).rejects.toThrow();
 });
 ```
 
