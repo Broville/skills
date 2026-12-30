@@ -8,6 +8,8 @@ Follow the verified Workbench CI policy contract delivered by [Workbench PR 55](
 4. **Plan only missing checks; keep present proof.** Reuse exact verified passing evidence for the scope and provider context that actually qualified; if already running or queued, wait without duplicate execution. Changes in source, relevant inputs, commands, required context or execution environment invalidate affected proof. Investigate actual executed test failures, fix and requalify; do not recast failed or uncertain interrupted tests as infrastructure unavailability. On verified no-execution cancellation, retain successful results and qualify only missing checks on an enabled authorized alternate. If no runner qualifies, report the concrete blocker and hold/checkpoint; raise a native owner question only for a genuine owner-required decision.
 5. **Record and verify.** Preserve actual OS, runner kind/ID/location, relevant toolchain/dependency versions, exact command/head/tree, UTC times, outcome and evidence URL/logs. Distinguish local proof from actual hosted provider success; never fabricate or override check status. Independently verify results, required provider checks and PM/release authority. Use the standard Workbench proof and exact PM Showcase guidelines; never waive required checks or duplicate successful tests merely because of preference.
 
+For ongoing CI discovery, durable failure triage and current closure guards, follow [CI Monitoring And Remediation](ci-monitoring.md). The planner does not run a monitor or change provider status.
+
 ## Optional Advisory Planner
 
 Use only the current Workbench repository's read-only advisory script, from the actual source checkout:
