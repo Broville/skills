@@ -26,7 +26,7 @@ class Suite:
 SUITES = (
     Suite("security", "Security", "OWASP, API and application security, threat modeling, security scanning, dependency and incident review.", version="1.0.1"),
     Suite("game-development", "Game Development", "Voxel engines, physics, world generation, navigation, animation, assets and visual polish."),
-    Suite("software-engineering", "Software Development", "Architecture, APIs, implementation, testing, debugging, review and delivery.", version="1.1.21"),
+    Suite("software-engineering", "Software Development", "Architecture, APIs, implementation, testing, debugging, review and delivery.", version="1.1.22"),
     Suite("devops", "DevOps", "Deployment, CI, infrastructure, Git workflows, observability and service operations.", version="1.0.1"),
     Suite("design", "Design & Creative", "UI and design systems, visual design, animation, accessibility and interface quality.", version="1.1.6"),
     Suite("desktop-mobile", "Desktop & Mobile", "Native app engineering, responsiveness, packaging, release and desktop testing.", version="1.0.1"),
