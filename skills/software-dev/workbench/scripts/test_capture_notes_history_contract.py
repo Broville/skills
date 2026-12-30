@@ -34,7 +34,7 @@ def note_intake_matches(note, source_id, text, project):
 
 
 def review_destination(record, active_ids):
-    if record["id"] in active_ids:
+    if not record.get("historical_reference") and record["id"] in active_ids:
         return "reviews", record["id"]
     if record.get("retained"):
         return "activity", f'history:{record["kind"]}:{record["id"]}:{record["revision"]}'
@@ -92,13 +92,22 @@ class NotesReviewHistoryContract(unittest.TestCase):
         self.assertEqual(review_destination(record,set()),("activity","history:pm_testing:pm:fictional:1:1"))
         self.assertEqual(review_destination({**record,"retained":False},set()),("unavailable",record["id"]))
 
+    def test_exact_old_revision_stays_read_only_when_revised_draft_is_pending(self):
+        prior={"id":"draft:fictional","kind":"issue_draft","revision":1,
+               "retained":True,"historical_reference":True}
+        pending={**prior,"revision":2,"historical_reference":False}
+        self.assertEqual(review_destination(prior,{prior["id"]}),
+                         ("activity","history:issue_draft:draft:fictional:1"))
+        self.assertEqual(review_destination(pending,{prior["id"]}),("reviews",prior["id"]))
+
     def test_actual_guidance_keeps_source_and_authority_boundaries(self):
         ref=(ROOT/"references/capture-notes-review-history.md").read_text()
         for term in ("capture.create","capture.edit","capture.archive","capture.restore","capture.delete",
                      "confirmDelete:true","noteRevision","capture:<id>","capture_note","list_notes",
                      "no separate Capture navigation tab","Archive instead","owner-authenticated",
                      "history:<kind>:<recordId>:<revision>","GET /api/review-history/",
-                     "exact retained","no extra routine gates","not fabricate missing historical content"):
+                     "exact retained","no extra routine gates","not fabricate missing historical content",
+                     "Issue Library to Revise Draft","new exact pending revision returns to Review Studio"):
             with self.subTest(term=term):
                 self.assertIn(term.lower(),ref.lower())
         self.assertIn("references/capture-notes-review-history.md",(ROOT/"SKILL.md").read_text())
