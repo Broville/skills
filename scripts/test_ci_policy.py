@@ -26,10 +26,12 @@ REQUIRED_COMMANDS = (
     "python -B skills/software-dev/showcase-handoff/references/two-gate-fixture.py",
     "python -B skills/software-dev/development-field-guide/scripts/test_release_coverage.py",
     "python -B skills/monitoring/bambu-p2s/scripts/test_plugin.py",
-    "python -B skills/software-dev/workbench/scripts/test_check_sites_bundle.py",
+    "python -B scripts/test_workbench_contract_runner.py",
+    "python -B scripts/run_workbench_contract_fixtures.py",
     "node skills/creative/gestures/scripts/test-gesture-policy.mjs",
     "python -B skills/software-dev/context-engineering/scripts/test_restart_receipt.py",
     "python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py",
+    "node --test scripts/test_coding_examples.mjs",
     "python -B scripts/test_ci_policy.py",
 )
 
@@ -143,6 +145,14 @@ class QualificationFixture(unittest.TestCase):
         self.assertEqual(qualification_decision(self.current, no_execution), "unqualified_no_execution")
         self.assertEqual(qualification_decision(self.current, failed), "failed_inspect_actual_evidence")
         self.assertEqual(qualification_decision(self.current, uncertain), "unqualified_incomplete")
+
+    def test_missing_complete_workbench_fixture_runner_cannot_pass(self):
+        for command in ("python -B scripts/test_workbench_contract_runner.py",
+                        "python -B scripts/run_workbench_contract_fixtures.py"):
+            with self.subTest(command=command):
+                partial = deepcopy(self.receipt)
+                partial["successful_commands"].remove(command)
+                self.assertEqual(qualification_decision(self.current, partial), "unqualified_incomplete")
 
     def test_pending_or_missing_commands_and_provider_context_cannot_pass(self):
         self.assertEqual(qualification_decision(self.current, dict(self.receipt, state="in_progress")),

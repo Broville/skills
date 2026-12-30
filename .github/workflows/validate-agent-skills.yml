@@ -60,8 +60,10 @@ jobs:
       - name: Test P2S offline security boundaries
         run: python -B skills/monitoring/bambu-p2s/scripts/test_plugin.py
 
-      - name: Test Workbench Sites deployment bundle
-        run: python -B skills/software-dev/workbench/scripts/test_check_sites_bundle.py
+      - name: Test complete Workbench contract packages
+        run: |
+          python -B scripts/test_workbench_contract_runner.py
+          python -B scripts/run_workbench_contract_fixtures.py
 
       - name: Test deterministic gesture release policy
         run: node skills/creative/gestures/scripts/test-gesture-policy.mjs
@@ -70,6 +72,9 @@ jobs:
         run: |
           python -B skills/software-dev/context-engineering/scripts/test_restart_receipt.py
           python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py
+
+      - name: Test corrected asynchronous coding examples
+        run: node --test scripts/test_coding_examples.mjs
 
       - name: Test Skills library CI qualification policy
         run: python -B scripts/test_ci_policy.py

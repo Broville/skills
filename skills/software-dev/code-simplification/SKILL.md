@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.1"
+  version: "2.0.2"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to refactor or simplify code without changing behavior\",\"Code review flags readability or complexity issues\",\"User mentions technical debt, deep nesting, or long functions\"]"
   inputs: "[{\"name\":\"refactor_scope\",\"description\":\"Working implementation and observable behavior to preserve\",\"required\":true}]"
@@ -13,6 +13,7 @@ metadata:
   tags: "[\"refactoring\",\"readability\",\"complexity\",\"code-quality\"]"
   related-skills: "[\"code-review-checklist\",\"verification-before-completion\"]"
   source: "addyosmani/agent-skills@main (MIT)"
+  example-correction-source: "addyosmani/agent-skills@abeb209c43eb9fff62ab078d48c16d8d11d6257c (MIT; scoped examples only)"
   source-url: "https://github.com/addyosmani/agent-skills/tree/main/skills/code-simplification"
 ---
 
@@ -205,14 +206,16 @@ If the "simplified" version is harder to understand or review, revert. Not every
 
 ### TypeScript / JavaScript
 
+Only remove a redundant `await` when catch/finally behavior and relevant error or stack semantics are preserved. Keep `async` when a synchronous exception must become a rejected Promise.
+
 ```typescript
-// SIMPLIFY: Unnecessary async wrapper
+// SIMPLIFY: Redundant await without changing the Promise rejection contract
 // Before
 async function getUser(id: string): Promise<User> {
   return await userService.findById(id);
 }
-// After
-function getUser(id: string): Promise<User> {
+// After (keep async: a synchronous throw in findById must reject the Promise)
+async function getUser(id: string): Promise<User> {
   return userService.findById(id);
 }
 

@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-test-driven-development",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Use failing-first regression tests and focused implementation to verify logic and observable behavior. Apply to feature behavior, bugs and refactors; choose realistic fixtures and avoid unneeded test repetitions.",
   "author": {
     "name": "Broville",
