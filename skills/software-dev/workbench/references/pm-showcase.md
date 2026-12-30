@@ -3,12 +3,13 @@
 1. Pin the exact approved candidate branch, PR/head and issue scope. If hands-on testing is applicable, build and publish the real candidate to an authorized private temporary Canary separate from Production; follow [Private Sites Deployment](sites-deploy.md) for Workbench hosting, using its own D1 and ACL. Do not use Production data, secrets, grants or provider write credentials. For standalone applications choose the actual supported isolated test environment.
 2. For Workbench Sites, configure private `.openai/workbench-site.json` with the exact public candidate `sourceCommit`, authorized owner and `canary: {"mode":"disposable","siteProjectId":"<exact QA Site ID>","initialProjectIds":[]}`. For an existing verified synthetic-only QA Site, use its exact registered project IDs; no real IDs or records. Host manifest must match the QA Site, and Production must omit the entire canary object. Build/package/publish by the private Sites procedure. The first authenticated API read initializes deterministic synthetic projects, status variants, issues, reviews, notes and verified private raster attachments. Check private provenance for exact source, ready seed generation and disabled agent/provider execution; read back sample records/attachments across reload. A new candidate resets only the separate disposable fixture; the same immutable candidate preserves owner testing/feedback. Do not reseed during PM; active grants or mismatched initial registry stop reset. For other apps use their verified synthetic procedure; report any unsupported path rather than pretend to have seeded.
 3. Deliver **one required actionable Showcase** for the exact candidate: test URL or accessible evidence, PR/head and covered issue IDs; explain each change, what to test, expected outcome, checks/evidence and limitations. For eligible read-only GitHub work, follow [Evidence-Only PM Review](evidence-only.md): no PR, build or Canary is required, but actual evidence and exact owner PM approval are required. PM Testing starts only when the owner can use these materials; no invented tests or extra routine approval.
-4. For source-changing work, apply owner feedback to the same PR; a new head needs renewed acceptance of the revised candidate. After explicit PM acceptance and applicable checks, merge exact approved head and follow [Exact Post-PM Release](post-pm-release.md) when the project explicitly authorizes the normal current-main release policy; otherwise follow its separately authorized release policy. Verify deployed source and health, preserve last-known-good and data, and clean up only authorized disposable preview artifacts and verified merged branches.
+4. For source-changing work, apply owner feedback to the same PR; a new head needs renewed acceptance of the revised candidate. After explicit PM acceptance and applicable checks, merge exact approved head and follow [Exact Post-PM Release](post-pm-release.md) to complete normal delivery automatically along the established project release policy. New code-bearing GitHub showcases require an exact established Production or verified source-only `releasePlan` before the final PM gate; do not infer a target. Verify deployed source and health, preserve last-known-good and data, and clean up only authorized disposable preview artifacts and verified merged branches.
 
 ## Showcase
 
 ```markdown
 ## PM Testing
+- Summary: <plain-language purpose and user-visible benefit>
 - Candidate: <PR URL, exact full HEAD, intended base>
 - Issues: <all approved IDs and titles>
 - Test: <private Canary URL or exact accessible evidence>
@@ -18,7 +19,7 @@
 - Checks: <required check name, actual outcome, exact evidence link>
 - Evidence: <private sealed attachments, screenshots or verified source/package>
 - Limitations: <actual unresolved, skipped or unavailable cases, or none verified>
-- Release plan: <only where explicitly authorized: exact reviewed tree, policy, target, prior private source, canonical rollback, ACL revision>
+- Release plan: <required for new code-bearing GitHub: exact tree, established branch/target and rollback or verified source-only path; private Site plan includes distinct previous private source and ACL revision>
 - Decision: approve this exact candidate or request specific changes
 ```
 
