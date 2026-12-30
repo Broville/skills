@@ -5,7 +5,7 @@ license: MIT
 compatibility: Open Agent Skills format. Broville Workbench deployment requires the selected host's authorized deployment tools, Node.js >=22.16, npm and Python 3.10+ for the bundle check.
 metadata:
   author: Broville
-  version: "1.18.0"
+  version: "1.19.0"
   platforms: '["linux","macos","windows"]'
   triggers: '["Deploy, verify or operate a private Workbench instance","Record assigned project progress, evidence, review requests or worker lifecycle in Workbench","Manage explicitly authorized Workbench issue and review workflows"]'
   inputs: '[{"name":"workbench_target","description":"Exact authorized instance, source revision and operation or assigned project/workstream scope","required":true}]'
@@ -43,7 +43,7 @@ For compatible queue items, follow [Strategic Delivery Batches](references/batch
 
 **Three approval channels:** Direct Workbench UI, explicit verbal instruction, or written chat are equally valid for the authenticated responsible owner when supported by an authenticated owner-action path. Keep the same exact Workbench record as the source of truth; see [Workbench-First Durable Owner Decisions](references/owner-decisions.md). State the uniquely identified review/issue, exact draft revision or PM candidate and action scope before recording approval; a title is sufficient only when unambiguous and current. Use the authenticated owner action (`issue.approve`, `pm.decide`) or actual owner-authorized interface. Record channel, receipt and exact approved scope in the delivery audit; read back the accepted result. Do not treat reporter credentials, an unverified transcript, display-name/voice identification, or ordinary preference as authorization. If the current client cannot submit the authorized owner action, relay the exact pending decision to the owner; never fabricate a receipt or require repeated approval of a gate already validly recorded.
 
-**Field Guide:** maintain one Guide per project; use [Verified Existing Field Guide Adoption](references/guide-adoption.md) to link the existing canonical Guide or handle verified absence; follow [Agent-Managed Field Guide Inventory](references/guide-inventory.md) for actual designated environments, complete measured evidence and historical releases.
+**Field Guide:** maintain one Guide per project; use [Verified Existing Field Guide Adoption](references/guide-adoption.md) to link the existing canonical Guide or handle verified absence; follow [Agent-Managed Field Guide Inventory](references/guide-inventory.md) for actual designated environments, complete measured evidence and historical releases. Load the canonical development-field-guide skill and its release lifecycle recipe at each applicable PR creation, before exact PM and after verified Production; use one complete candidate Guide for a batch, with explicit evidence-based source-only/no-visible-change exceptions.
 
 **Private evidence:** attach only authorized exact files, privately stage/chunk/finish/seal through the configured connector, confirm bound source and verified readback before review. Never use public issue comments, public URLs or copied live data as a substitute. Preserve original bytes, access restrictions and source evidence.
 

@@ -24,7 +24,7 @@ REQUIRED_COMMANDS = (
     "python scripts/build_marketplace.py --check",
     "python scripts/test_marketplace.py",
     "python -B skills/software-dev/showcase-handoff/references/two-gate-fixture.py",
-    "python -B skills/software-dev/development-field-guide/scripts/test_release_coverage.py",
+    "python -B scripts/run_field_guide_contract_fixtures.py",
     "python -B skills/monitoring/bambu-p2s/scripts/test_plugin.py",
     "python -B scripts/test_workbench_contract_runner.py",
     "python -B scripts/run_workbench_contract_fixtures.py",
@@ -81,6 +81,11 @@ class LinuxWorkflowFixture(unittest.TestCase):
         self.assertNotIn("if", job)
         self.assertNotIn("continue-on-error", job)
         self.assertNotIn("concurrency", self.workflow)
+
+    def test_field_guide_wrapper_preserves_existing_fixture(self):
+        from run_field_guide_contract_fixtures import FIXTURES
+        self.assertIn("test_release_coverage.py", FIXTURES)
+        self.assertIn("test_release_lifecycle.py", FIXTURES)
 
     def test_pins_least_privilege_and_every_existing_check(self):
         self.assertEqual(self.workflow["permissions"], {"contents": "read"})

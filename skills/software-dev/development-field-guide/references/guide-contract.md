@@ -155,3 +155,7 @@ capture/page identity. Negative fixtures reject delta-only, equal-count
 substitution/duplicate mapping, hidden category, partial second environment,
 unproven reuse and missing reviewed changes. The example_coverage.py helper is
 synthetic test-only, never a way to mint real inventory or approval.
+
+## Navigation Discoverability Qualification
+
+The independent actual panel/tab/state navigation inventory and rendered Guide browser traversal must agree. See [navigation hierarchy gate](navigation-hierarchy.md) and its offline receipt validator. Existing archived manifests remain immutable; use the additional receipt for each new complete current release, not as invented retroactive history.
