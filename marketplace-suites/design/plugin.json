@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "broville-suite-design",
-  "version": "1.1.7",
+  "version": "1.1.8",
   "description": "UI and design systems, visual design, animation, accessibility and interface quality.",
   "author": {
     "name": "Broville",
