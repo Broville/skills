@@ -8,7 +8,7 @@ from run_workbench_contract_fixtures import package_bytes
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = ROOT / "skills/software-dev/development-field-guide"
 GENERATED = ROOT / "marketplace-suites/design/skills/development-field-guide"
-FIXTURES = ("test_release_coverage.py", "test_release_lifecycle.py")
+FIXTURES = ("test_release_coverage.py", "test_release_lifecycle.py", "test_navigation_hierarchy.py")
 
 
 def main():
