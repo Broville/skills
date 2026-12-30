@@ -1,6 +1,6 @@
 # Verified Existing Field Guide Adoption
 
-One canonical Development Field Guide per project, encompassing actual current environments and retained historical/preview releases. Use the product's [Guide-link reducer](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/guide-link.mjs), [guide-link fixtures](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/tests/guide-link.test.mjs) and existing [Guide inventory and coverage](guide-inventory.md). Do not recreate the project Guide simply to expose it.
+One canonical Development Field Guide per project, encompassing actual current environments and retained historical/preview releases. Use the product's [Guide-link reducer](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/guide-link.mjs), [guide-link fixtures](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/tests/guide-link.test.mjs) and existing [Guide inventory and coverage](guide-inventory.md). Do not recreate the project Guide simply to expose it.
 
 ## Discover And Link
 

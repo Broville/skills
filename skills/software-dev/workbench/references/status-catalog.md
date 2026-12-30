@@ -1,6 +1,6 @@
 # Unified Workbench Status Catalog
 
-Use the server-projected `presentationStatus:{key,label,tone,reason?}` from the actual registered project, issue/batch, linked workstream, review and activity records. The shared [status reducer](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/status-catalog.mjs) and [fixtures](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/tests/status-catalog.test.mjs) define the product contract. Use exactly these eleven owner-facing labels; raw technical facts are retained separately, not overwritten or used as new user labels.
+Use the server-projected `presentationStatus:{key,label,tone,reason?}` from the actual registered project, issue/batch, linked workstream, review and activity records. The shared [status reducer](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/status-catalog.mjs) and [fixtures](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/tests/status-catalog.test.mjs) define the product contract. Use exactly these eleven owner-facing labels; raw technical facts are retained separately, not overwritten or used as new user labels.
 
 | Shared Project And Issue/Batch Status | Meaning |
 |---|---|

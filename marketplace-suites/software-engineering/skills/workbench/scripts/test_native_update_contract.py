@@ -13,6 +13,9 @@ def offer(trusted_installed, signed_manifest, build, current, compatible, unchan
         return "current"
     return "available" if compatible else "unavailable"
 
+def architecture_compatible(artifact, native):
+    return native in ("arm64", "x86_64") and artifact in (native, "universal")
+
 def install(offer_status, clicked, archive_valid, bundle_valid, writable, relaunch):
     if offer_status != "available" or not clicked:
         return "unchanged"
@@ -31,6 +34,12 @@ class NativeUpdateExamples(unittest.TestCase):
         self.assertEqual(offer(True, False, 12, 11, True),"reject")
         self.assertEqual(offer(True, True, 12, 11, True, False),"reject")
         self.assertEqual(offer(True, True, 12, 11, False),"unavailable")
+
+    def test_universal_allowlist_single_architecture_mismatch(self):
+        self.assertTrue(architecture_compatible("universal", "arm64"))
+        self.assertTrue(architecture_compatible("universal", "x86_64"))
+        self.assertFalse(architecture_compatible("universal", "unknown"))
+        self.assertFalse(architecture_compatible("arm64", "x86_64"))
 
     def test_explicit_update_invalid_artifact_and_rollback(self):
         self.assertEqual(install("available",False,True,True,True,True),"unchanged")

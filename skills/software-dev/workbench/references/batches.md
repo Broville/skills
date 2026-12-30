@@ -1,6 +1,6 @@
 # Strategic Delivery Batches
 
-Use the actual [pipeline reducer](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/pipeline.mjs) and [batch fixtures](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/tests/batch.test.mjs). Group closely related approved changes in one repository when they share dependencies, verification or deployment cost and remain separately traceable/reversible. Keep each original approval and acceptance, actual provider identity, one active issue/batch per project, and two routine gates. Structural eligibility does not itself prove semantic compatibility; verify dependencies and release policy.
+Use the actual [pipeline reducer](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/pipeline.mjs) and [batch fixtures](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/tests/batch.test.mjs). Group closely related approved changes in one repository when they share dependencies, verification or deployment cost and remain separately traceable/reversible. Keep each original approval and acceptance, actual provider identity, one active issue/batch per project, and two routine gates. Structural eligibility does not itself prove semantic compatibility; verify dependencies and release policy.
 
 ## Plan Future Work Without Preemption
 

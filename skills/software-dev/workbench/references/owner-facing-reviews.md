@@ -1,6 +1,6 @@
 # Plain-English Owner Reviews
 
-Use the exact [owner summary reducer](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/owner-summary.mjs), [pipeline](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/pipeline.mjs) and [PM review](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/pm-review.mjs). The owner sees Summary, What To Test, Important Limitations and links as available, with complete Technical Details separately accessible. Summary does not replace the exact implementation scope, evidence or approval.
+Use the exact [owner summary reducer](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/owner-summary.mjs), [pipeline](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/pipeline.mjs) and [PM review](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/pm-review.mjs). The owner sees Summary, What To Test, Important Limitations and links as available, with complete Technical Details separately accessible. Summary does not replace the exact implementation scope, evidence or approval.
 
 ## Create Readable Content Without Losing Technical Evidence
 

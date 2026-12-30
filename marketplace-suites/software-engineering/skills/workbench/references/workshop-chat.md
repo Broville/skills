@@ -1,6 +1,6 @@
 # Project Workshop Chat
 
-Workshops is a standalone tab for durable project-specific conversations, not Review Studio or selected implementation work. Use the actual [chat reducer](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/core/workshop-chat.mjs) and [persistent scope/replay fixtures](https://github.com/Broville/workbench/blob/ac6657b7785f9485a98d53c4e54ec1a026640e93/tests/workshop-chat.test.mjs). Verify actual external agent polling/dispatch availability; the product stores and claims work but does not itself implement a chat model or provision an agent scheduler.
+Workshops is a standalone tab for durable project-specific conversations, not Review Studio or selected implementation work. Use the actual [chat reducer](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/core/workshop-chat.mjs) and [persistent scope/replay fixtures](https://github.com/Broville/workbench/blob/f990dfecd9eda3339458282617ff9f3ec2d326e8/tests/workshop-chat.test.mjs). Verify actual external agent polling/dispatch availability; the product stores and claims work but does not itself implement a chat model or provision an agent scheduler.
 
 ## Conversation And Actual Agent Replies
 
