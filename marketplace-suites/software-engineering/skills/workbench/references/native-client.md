@@ -14,6 +14,8 @@ The managed Site UI disables manual token and Cloudflare sign-in controls for kn
 
 ## Install Or Update The Native App
 
+Use [Trusted Native Release And Update](native-update.md) for the owner-initiated in-app updater only when the actual existing trusted distribution prerequisites are met. Ordinary ad-hoc source build is a separate explicit authorized path; it cannot enable the secure updater merely by changing a plist.
+
 1. Confirm authorized macOS 14+ host, Xcode command-line tools, exact approved canonical main SHA/tree, existing known-good app path and configured authoritative service. Do not upgrade on an unrelated PM candidate or unsupported release. The new app should retain the existing user preferences and same server records. No implicit OS update, credential or service installation.
 2. In an isolated approved source checkout (not a mutable existing bundle), run the documented build and actual local checks:
 
