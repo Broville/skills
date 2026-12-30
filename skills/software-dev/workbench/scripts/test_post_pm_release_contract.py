@@ -60,5 +60,52 @@ class ReleaseExamples(unittest.TestCase):
                      "productionAuthorized:false", "actual provider closure", "last-known-good rollback"):
             self.assertIn(term, ref)
 
+def normal_path(policy, approved, exact_candidate, exact_branch, required_checks,
+                explicit_restriction=False, mandatory_blocker=False):
+    if not approved or not exact_candidate or not exact_branch or not required_checks:
+        return "reconcile"
+    if explicit_restriction:
+        return "promotion-restricted"
+    if mandatory_blocker:
+        return "release-blocked"
+    if policy == "source-only-after-pm":
+        return "merged-qualified-verified"
+    if policy in ("current-main-after-pm", "existing-production-after-pm"):
+        return "merged-qualified-prepared-publishing-verified"
+    return "verify-target"
+
+
+class UniversalFinalPMExamples(unittest.TestCase):
+    def test_halo_style_existing_branch_and_workbench_site(self):
+        for policy in ("existing-production-after-pm", "current-main-after-pm"):
+            self.assertEqual(normal_path(policy, True, True, True, True),
+                             "merged-qualified-prepared-publishing-verified")
+        self.assertEqual(normal_path("existing-production-after-pm", True, True, False, True),
+                         "reconcile")
+
+    def test_skills_source_only_has_no_production_stage(self):
+        self.assertEqual(normal_path("source-only-after-pm", True, True, True, True),
+                         "merged-qualified-verified")
+
+    def test_actual_exception_not_extra_gate(self):
+        self.assertEqual(normal_path("existing-production-after-pm", True, True, True, True,
+                                     explicit_restriction=True), "promotion-restricted")
+        self.assertEqual(normal_path("existing-production-after-pm", True, True, True, True,
+                                     mandatory_blocker=True), "release-blocked")
+        self.assertEqual(normal_path("existing-production-after-pm", True, False, True, True),
+                         "reconcile")
+        self.assertEqual(normal_path("existing-production-after-pm", True, True, True, False),
+                         "reconcile")
+        self.assertEqual(normal_path("unknown", True, True, True, True), "verify-target")
+
+    def test_typed_plan_and_receipt_guidance(self):
+        ref = (ROOT / "references/post-pm-release.md").read_text()
+        for term in ("final routine decision for every project", "existing-production-after-pm",
+                     "source-only-after-pm", "normalDeliveryAuthorized:true",
+                     "promotionRestricted:true", "distributionVerified:true",
+                     "exact branch", "artifactDigest", "accessPreserved",
+                     "legacy false/missing", "failed deployment", "no fake completion"):
+            self.assertIn(term, ref)
+
 if __name__ == "__main__":
     unittest.main()
