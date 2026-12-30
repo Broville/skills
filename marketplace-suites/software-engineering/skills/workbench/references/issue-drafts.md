@@ -1,14 +1,23 @@
 # Actionable GitHub Issue Drafts
 
-Use only sections relevant to the scale of the request. Preserve the original owner intake; distinguish observed facts from requirements and unresolved questions. Title the action, not a vague topic. Include exactly one **Acceptance Criteria** section with independently testable tasks. Link only authorized source, mockups or evidence. Never include private data or credentials; privately attach evidence if required. Approve the exact draft revision before provider creation.
+Use only sections relevant to the scale of the request. Preserve the original owner intake; distinguish observed facts from requirements and unresolved questions. Title the action, not a vague topic. Include exactly one **Acceptance Criteria** section with independently testable tasks. Link only authorized source, mockups or evidence. Never include private data or credentials; privately attach evidence if required. Approve the exact draft revision before provider creation. Follow [Plain-English Owner Reviews](owner-facing-reviews.md) for the owner-facing Summary, What To Test and Important Limitations with full separate technical scope; use the actual supported `ownerSummary` or explicit Markdown fallback.
 
 ## Template
 
 ```markdown
 # <Action-oriented title>
 
+## Summary
+<Plain-English desired outcome, why it matters, and what draft approval means.>
+
+## What To Test
+- <Concrete action and expected visible outcome.>
+
+## Limitations
+<Real unknowns or constraints, or omit if none.>
+
 ## Goal
-<Desired outcome and why it matters.>
+<Full implementation objective, dependencies and preserved behavior.>
 
 ## Current Behavior
 <Verified baseline or explicit unknown; for a bug, include environment,
