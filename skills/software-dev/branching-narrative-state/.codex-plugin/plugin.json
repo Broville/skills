@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-branching-narrative-state",
+  "version": "1.0.0",
+  "description": "Model and verify conditional world-state consequences, remembered choices and relationships across scenes, replay and persistence, with stable graph IDs and meaningful outcomes.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "game-development",
+    "Game Development",
+    "branching-narrative-state",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Branching Narrative State",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Game Development: install only branching-narrative-state. Model and verify conditional world-state consequences, remembered choices and relationships across scenes, replay and persistence, with stable graph IDs and meaningful outcomes. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Game Development",
+    "capabilities": []
+  }
+}

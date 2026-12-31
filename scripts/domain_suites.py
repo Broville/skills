@@ -25,7 +25,7 @@ class Suite:
 # Primary listing order is deliberate. Finance and Health reuse exact-match legacy bundles.
 SUITES = (
     Suite("security", "Security", "OWASP, API and application security, threat modeling, security scanning, dependency and incident review.", version="1.0.1"),
-    Suite("game-development", "Game Development", "Voxel engines, physics, world generation, navigation, animation, assets and visual polish."),
+    Suite("game-development", "Game Development", "Game production direction, prototyping, gameplay testing, narrative state, art/audio direction, voxel engines, physics, world generation, animation and visual polish.", version="1.1.0"),
     Suite("software-engineering", "Software Development", "Architecture, APIs, implementation, testing, debugging, review and delivery.", version="1.1.31"),
     Suite("devops", "DevOps", "Deployment, CI, infrastructure, Git workflows, observability and service operations.", version="1.0.1"),
     Suite("design", "Design & Creative", "UI and design systems, visual design, animation, accessibility and interface quality.", version="1.1.8"),
@@ -71,6 +71,8 @@ OVERRIDES_BY_DOMAIN = {
         "fastnoise2", "godot-voxel", "jolt-physics", "material-maker", "meshoptimizer",
         "ozz-animation", "recast-navigation", "sculta-3d-modeling", "terrain3d", "the-forge",
         "game-visual-polish", "luanti", "voxelibre", "terasology", "sprite-asset-production",
+        "game-production-direction", "game-vertical-slice-prototyping", "game-combat-feel-lab",
+        "game-playtesting", "branching-narrative-state", "game-art-audio-direction",
     ),
     "devops": ("sentry", "gh-fix-ci", "git-advanced-workflows", "yeet"),
     "design": (
