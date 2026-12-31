@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-workbench",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "description": "Deploy, operate, and maintain Workbench from the Broville source repository, including scoped issue intake, verified project work, owner approvals, and release handoff.",
   "author": {
     "name": "Broville",
