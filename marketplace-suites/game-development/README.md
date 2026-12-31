@@ -1,6 +1,6 @@
 # Game Development suite
 
-Voxel engines, physics, world generation, navigation, animation, assets and visual polish.
+Game production direction, prototyping, gameplay testing, narrative state, art/audio direction, voxel engines, physics, world generation, animation and visual polish.
 
 Generated distribution snapshot. Edit only the canonical Broville skill packages and regenerate.
 The root MIT license covers original packaging; each included skill retains its own license.
@@ -10,7 +10,13 @@ No nested service is activated by installing the suite. Install individual servi
 | Included skill | Canonical source in Broville/skills | License |
 |---|---|---|
 | [sprite-asset-production](skills/sprite-asset-production/SKILL.md) | `skills/creative/sprite-asset-production` | MIT |
+| [branching-narrative-state](skills/branching-narrative-state/SKILL.md) | `skills/software-dev/branching-narrative-state` | MIT |
 | [fastnoise2](skills/fastnoise2/SKILL.md) | `skills/software-dev/fastnoise2` | MIT |
+| [game-art-audio-direction](skills/game-art-audio-direction/SKILL.md) | `skills/software-dev/game-art-audio-direction` | MIT |
+| [game-combat-feel-lab](skills/game-combat-feel-lab/SKILL.md) | `skills/software-dev/game-combat-feel-lab` | MIT |
+| [game-playtesting](skills/game-playtesting/SKILL.md) | `skills/software-dev/game-playtesting` | MIT |
+| [game-production-direction](skills/game-production-direction/SKILL.md) | `skills/software-dev/game-production-direction` | MIT |
+| [game-vertical-slice-prototyping](skills/game-vertical-slice-prototyping/SKILL.md) | `skills/software-dev/game-vertical-slice-prototyping` | MIT |
 | [game-visual-polish](skills/game-visual-polish/SKILL.md) | `skills/software-dev/game-visual-polish` | MIT |
 | [godot-voxel](skills/godot-voxel/SKILL.md) | `skills/software-dev/godot-voxel` | MIT |
 | [jolt-physics](skills/jolt-physics/SKILL.md) | `skills/software-dev/jolt-physics` | MIT |

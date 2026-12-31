@@ -99,6 +99,10 @@ def main() -> int:
         assert domain_names == {p.parent.name for p in ROOT.glob("skills/*/*/SKILL.md")}
         assert "owasp-security" in inventories["broville-suite-security"]
         assert "jolt-physics" in inventories["broville-suite-game-development"]
+        assert {
+            "game-production-direction", "game-vertical-slice-prototyping", "game-combat-feel-lab",
+            "game-playtesting", "branching-narrative-state", "game-art-audio-direction",
+        } <= set(inventories["broville-suite-game-development"])
         assert "whisper" in inventories["broville-suite-audio-media"]
 
         # Nested individual manifests are metadata inside bundles, with no new skill copies.
