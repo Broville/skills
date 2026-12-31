@@ -33,12 +33,17 @@ def note_intake_matches(note, source_id, text, project):
             and note["text"] == text and note["projectId"] in (None, project))
 
 
-def review_destination(record, active_ids):
+def review_destination(record, active_ids, *, origin="reviews"):
+    """Illustrative expected detail, not an implementation of product routing."""
     if not record.get("historical_reference") and record["id"] in active_ids:
-        return "reviews", record["id"]
+        return origin, "actionable", record["id"]
     if record.get("retained"):
-        return "activity", f'history:{record["kind"]}:{record["id"]}:{record["revision"]}'
-    return "unavailable", record["id"]
+        return origin, "readonly", f'history:{record["kind"]}:{record["id"]}:{record["revision"]}'
+    return origin, "unavailable", record["id"]
+
+
+def resolve_detail(origin, detail, *, actual_decision):
+    return (origin, None if actual_decision and detail == "actionable" else detail)
 
 
 class NotesReviewHistoryContract(unittest.TestCase):
@@ -88,17 +93,38 @@ class NotesReviewHistoryContract(unittest.TestCase):
 
     def test_pending_and_exact_history_are_distinct(self):
         record={"id":"pm:fictional:1","kind":"pm_testing","revision":1,"retained":True}
-        self.assertEqual(review_destination(record,{record["id"]}),("reviews",record["id"]))
-        self.assertEqual(review_destination(record,set()),("activity","history:pm_testing:pm:fictional:1:1"))
-        self.assertEqual(review_destination({**record,"retained":False},set()),("unavailable",record["id"]))
+        self.assertEqual(review_destination(record,{record["id"]}),("reviews","actionable",record["id"]))
+        self.assertEqual(review_destination(record,set()),("reviews","readonly","history:pm_testing:pm:fictional:1:1"))
+        self.assertEqual(review_destination({**record,"retained":False},set()),("reviews","unavailable",record["id"]))
 
     def test_exact_old_revision_stays_read_only_when_revised_draft_is_pending(self):
         prior={"id":"draft:fictional","kind":"issue_draft","revision":1,
                "retained":True,"historical_reference":True}
         pending={**prior,"revision":2,"historical_reference":False}
         self.assertEqual(review_destination(prior,{prior["id"]}),
-                         ("activity","history:issue_draft:draft:fictional:1"))
-        self.assertEqual(review_destination(pending,{prior["id"]}),("reviews",prior["id"]))
+                         ("reviews","readonly","history:issue_draft:draft:fictional:1"))
+        self.assertEqual(review_destination(pending,{prior["id"]}),("reviews","actionable",prior["id"]))
+
+    def test_internal_detail_and_resolution_preserve_origin(self):
+        record={"id":"pm:fictional:1","kind":"pm_testing","revision":1,"retained":True}
+        for origin in ("today","projects","issues","reviews","workshops","activity"):
+            with self.subTest(origin=origin):
+                self.assertEqual(review_destination(record,{record["id"]},origin=origin),
+                                 (origin,"actionable",record["id"]))
+                self.assertEqual(review_destination(record,set(),origin=origin),
+                                 (origin,"readonly","history:pm_testing:pm:fictional:1:1"))
+                self.assertEqual(resolve_detail(origin,"actionable",actual_decision=True),(origin,None))
+                self.assertEqual(resolve_detail(origin,"actionable",actual_decision=False),(origin,"actionable"))
+                self.assertEqual(resolve_detail(origin,"readonly",actual_decision=True),(origin,"readonly"))
+
+    def test_guidance_distinguishes_in_place_deep_link_and_external(self):
+        ref=(ROOT/"references/capture-notes-review-history.md").read_text()
+        for term in ("active main tab", "#<origin>/detail/<kind>/<encoded-id>",
+                     "#reviews/<encoded-id>", "read-only", "typed internal detail stack",
+                     "external links", "Do not automatically navigate to Activity",
+                     "two routine gates", "actual configured target"):
+            self.assertIn(term.lower(),ref.lower())
+        self.assertNotIn("route to the corresponding Activity entry",ref)
 
     def test_actual_guidance_keeps_source_and_authority_boundaries(self):
         ref=(ROOT/"references/capture-notes-review-history.md").read_text()
@@ -107,7 +133,7 @@ class NotesReviewHistoryContract(unittest.TestCase):
                      "no separate Capture navigation tab","Archive instead","owner-authenticated",
                      "history:<kind>:<recordId>:<revision>","GET /api/review-history/",
                      "exact retained","no extra routine gates","not fabricate missing historical content",
-                     "Issue Library to Revise Draft","new exact pending revision returns to Review Studio"):
+                     "Issue Library to Revise Draft","new exact pending revision is actionable"):
             with self.subTest(term=term):
                 self.assertIn(term.lower(),ref.lower())
         self.assertIn("references/capture-notes-review-history.md",(ROOT/"SKILL.md").read_text())
