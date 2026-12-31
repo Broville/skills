@@ -102,7 +102,7 @@ def main() -> int:
         assert {
             "game-production-direction", "game-vertical-slice-prototyping", "game-combat-feel-lab",
             "game-playtesting", "branching-narrative-state", "game-art-audio-direction",
-        } <= inventories["broville-suite-game-development"]
+        } <= set(inventories["broville-suite-game-development"])
         assert "whisper" in inventories["broville-suite-audio-media"]
 
         # Nested individual manifests are metadata inside bundles, with no new skill copies.
