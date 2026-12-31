@@ -1,0 +1,66 @@
+"""Offline conservative grouping guidance; no live queue operations or permits."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def decision(*, auto_batch, auto_implementation, auto_order, native_supported=True,
+             active=False, manual=False, owner_priority=True, same_repo=True,
+             approved=True, materialized=True, current=True, own_work=True,
+             distinct=True, compatible=True, safe_dependencies=True,
+             permission_sensitive_unrelated=False, preserves_order=True):
+    if active:
+        return "preserve_root", False
+    if manual:
+        return "manual_group", auto_implementation
+    eligible = all((native_supported, owner_priority, same_repo, approved,
+                    materialized, current, own_work, distinct, compatible,
+                    safe_dependencies, preserves_order or auto_order))
+    if auto_batch and eligible and not permission_sensitive_unrelated:
+        return "propose_native_group", auto_implementation
+    return "standalone", auto_implementation
+
+
+def choose(**overrides):
+    fields = dict(auto_batch=True, auto_implementation=True, auto_order=False)
+    fields.update(overrides)
+    return decision(**fields)
+
+
+class AutoBatchExamples(unittest.TestCase):
+    def test_three_toggles_independent(self):
+        self.assertEqual(choose(), ("propose_native_group", True))
+        self.assertEqual(choose(auto_batch=False, auto_order=True), ("standalone", True))
+        self.assertEqual(choose(auto_implementation=False), ("propose_native_group", False))
+        self.assertEqual(choose(auto_order=False, preserves_order=False), ("standalone", True))
+        self.assertEqual(choose(auto_order=True, preserves_order=False), ("propose_native_group", True))
+
+    def test_manual_and_active_preserved(self):
+        self.assertEqual(choose(auto_batch=False, manual=True), ("manual_group", True))
+        self.assertEqual(choose(active=True, manual=True), ("preserve_root", False))
+        self.assertEqual(choose(active=True), ("preserve_root", False))
+
+    def test_ineligible_or_uncertain_keeps_standalone(self):
+        for field in ("native_supported", "owner_priority", "same_repo", "approved",
+                      "materialized", "current", "own_work", "distinct", "compatible",
+                      "safe_dependencies"):
+            self.assertEqual(choose(**{field: False}), ("standalone", True), field)
+        self.assertEqual(choose(permission_sensitive_unrelated=True), ("standalone", True))
+
+    def test_exact_member_change_stops_and_refreshes(self):
+        self.assertEqual(choose(current=True)[0], "propose_native_group")
+        self.assertEqual(choose(current=False)[0], "standalone")
+
+    def test_guidance_covers_actual_workflow(self):
+        s = (ROOT/"references/auto-batch.md").read_text()
+        for term in ("Auto-Batch", "Auto-Implementation", "Auto-Order", "owner-approved",
+                     "file/module ownership", "current revision", "owner edit/split",
+                     "no automatic new active root", "one PR and exact combined PM",
+                     "do not silently replace"):
+            self.assertIn(term, s)
+        self.assertIn("references/auto-batch.md", (ROOT/"SKILL.md").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main()
