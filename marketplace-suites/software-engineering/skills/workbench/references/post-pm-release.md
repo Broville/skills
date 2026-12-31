@@ -4,6 +4,8 @@ Two routine owner gates: **GitHub Issue Draft Approval** (exact proposed scope) 
 
 Use the verified v15 [release reducer](https://github.com/Broville/workbench/blob/4bce189fa4512e1f7d5ba44f986fb90b4d9c9848/core/release.mjs), [PM reducer](https://github.com/Broville/workbench/blob/4bce189fa4512e1f7d5ba44f986fb90b4d9c9848/core/pm-review.mjs) and [qualification fixtures](https://github.com/Broville/workbench/blob/4bce189fa4512e1f7d5ba44f986fb90b4d9c9848/tests/release-provenance.test.mjs). Older GH96 wording is superseded for new normal delivery; exact historic approvals remain immutable.
 
+For actual owner approval handoff across executor/wake, a rejected platform authorization or a stalled terminal root, follow [Exact Approval Handoff And Stalled Delivery Recovery](approval-handoff-recovery.md). Do not create new approval or repeat completed release.
+
 ## Procedure
 
 1. Before PM, verify designated PR/head, full candidate tree, required checks, actual terminal worker evidence, registered source identity, established branch/target and last-known-good rollback. Every new code-bearing GitHub showcase requires an exact typed `releasePlan`; never invent target or select source-only when an established Production exists. Shared fields: `policy, policyEvidenceUrl, candidateTree, candidateEvidenceUrl`. Choose the actual verified policy:
