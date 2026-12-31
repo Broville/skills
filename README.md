@@ -48,6 +48,22 @@ Broville/skills/
 | `productivity`| Productivity, docs, automation                       |
 | `monitoring`  | Observability, alerting, health checks               |
 
+## Agent-Assisted Game Production
+
+Choose these independent Game Development skills for repeatable production in
+any genre, platform and supported game runtime. Each includes a reusable
+template and original fictional pass/fail examples. The examples are offline
+decision and receipt checks, not actual gameplay or hardware qualification.
+
+| Task | Skill |
+|---|---|
+| Human creative direction, ownership, integration and evidence | [Game Production Direction](skills/software-dev/game-production-direction/SKILL.md) |
+| Bounded playable alternatives and first complete milestone | [Game Vertical Slice Prototyping](skills/software-dev/game-vertical-slice-prototyping/SKILL.md) |
+| Repeatable interaction timing, feedback and collision A/B | [Game Combat Feel Lab](skills/software-dev/game-combat-feel-lab/SKILL.md) |
+| Independent report-only cold-launch and progression testing | [Independent Game Playtesting](skills/software-dev/game-playtesting/SKILL.md) |
+| Reactive choices, persistent graph state and replay invariants | [Branching Narrative State](skills/software-dev/branching-narrative-state/SKILL.md) |
+| Representative art/audio choices, asset grounding and gameplay feedback | [Game Art And Audio Direction](skills/software-dev/game-art-audio-direction/SKILL.md) |
+
 ## 3D game-development toolchain
 
 Choose the smallest relevant skill in the `software-dev` category. These are independent original guidance packages, not a bundled engine, SDK installation, or a requirement to combine the tools. Use a project's native capabilities first when they meet the need.
@@ -141,7 +157,7 @@ skill and install just that one.
 | Domain suite | What's included |
 |---|---|
 | Security | OWASP, API security, threat modeling, scans, vulnerabilities and incident review |
-| Game Development | Voxel engines, assets, physics, rendering, animation and navigation |
+| Game Development | Production direction, prototyping, playtesting, narrative state, art/audio direction, voxel engines, physics and rendering |
 | Software Development | Architecture, APIs, code, debugging, review and testing |
 | DevOps | Deployment, CI, infrastructure, Git workflows and monitoring |
 | Design & Creative | UX, animation, interface quality, design systems, accessibility |
@@ -238,8 +254,8 @@ Workspace import has its own access and installation policies.
   Continue individual skill versioning per SOP (the individual manifest version
   follows `metadata.version`). Domain membership defaults by canonical category;
   use explicit overrides for a cross-category fit. Future UX-first and Field
-  Guide skills belong to Design & Creative; game tools, voxel engines and sprite
-  production belong to Game Development. Only existing canonical packages are
+  Guide skills belong to Design & Creative; game production, game tools, voxel
+  engines and sprite production belong to Game Development. Only existing canonical packages are
   listed. Work in the Git checkout, review and explicitly stage new
   canonical skill files and templates first. The builder rejects untracked
   (including ignored) inputs and sensitive filenames before reading them,

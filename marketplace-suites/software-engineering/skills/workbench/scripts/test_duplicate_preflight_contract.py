@@ -48,6 +48,28 @@ class DuplicatePreflightExamples(unittest.TestCase):
         self.assertEqual(decide(prior_attempt=True, approved=True), "lookup_only")
         self.assertEqual(decide(prior_attempt=True, reliable=False), "lookup_only")
 
+    def test_actual_two_stage_provisional_receipt_boundaries(self):
+        # Fictional report shape. Provider observation grants no permit; only a
+        # post-approval exact current source check can make reserve eligible.
+        coverage = dict(openIssuesComplete=True, relatedClosedExamined=True,
+                        openPRLinksChecked=True, workbenchQueueChecked=True)
+        def stage(current, observed, stage, outcome, coverage, *, approved_at=None, observed_at=50, now=60):
+            if current != observed or now - observed_at > 60 or not all(coverage.values()):
+                return ("duplicate_pending", False)
+            if stage == "draft":
+                return ({"distinct":"draft", "regression":"draft", "match":"duplicate_match"}.get(outcome, "duplicate_pending"), False)
+            if approved_at is None or observed_at < approved_at or outcome not in ("distinct","regression"):
+                return ("hold", False)
+            return ("eligible_for_native_reserve", False)
+        self.assertEqual(stage(2, 2, "draft", "distinct", coverage), ("draft", False))
+        self.assertEqual(stage(2, 2, "draft", "match", coverage), ("duplicate_match", False))
+        self.assertEqual(stage(2, 1, "draft", "distinct", coverage), ("duplicate_pending", False))
+        self.assertEqual(stage(2, 2, "draft", "distinct", coverage | {"openPRLinksChecked":False}), ("duplicate_pending",False))
+        self.assertEqual(stage(2, 2, "create", "distinct", coverage, approved_at=55), ("hold",False))
+        self.assertEqual(stage(2, 2, "create", "match", coverage, approved_at=40), ("hold",False))
+        self.assertEqual(stage(2, 2, "create", "distinct", coverage, approved_at=40), ("eligible_for_native_reserve",False))
+        self.assertEqual(stage(2, 2, "create", "distinct", coverage, approved_at=40, now=120), ("duplicate_pending",False))
+
     def test_entrypoint_and_each_intake_reference_preflight(self):
         text = (ROOT / "SKILL.md").read_text()
         self.assertGreaterEqual(text.count("references/duplicate-issue-preflight.md"), 2)
@@ -55,7 +77,7 @@ class DuplicatePreflightExamples(unittest.TestCase):
                       (ROOT / "references/issue-drafts.md").read_text())
         ref = (ROOT / "references/duplicate-issue-preflight.md").read_text()
         for term in ("every", "canonical URL", "all relevant pages", "title, body",
-                     "linked PR", "closed issues", "ordinary exact Issue Draft Approval",
+                     "linked PR", "closed issues", "ordinary exact Issue Draft Approval", "issue.duplicate_check", "duplicate_pending", "duplicate_match", "createPermit:false", "openIssuesComplete", "relatedClosedExamined",
                      "immediately before", "lookup-only", "never POST again"):
             self.assertIn(term, ref)
 
