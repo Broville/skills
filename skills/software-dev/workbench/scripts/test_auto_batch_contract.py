@@ -16,7 +16,7 @@ def decision(*, auto_batch, auto_implementation, auto_order, native_supported=Tr
         return "manual_group", auto_implementation
     eligible = all((native_supported, owner_priority, same_repo, approved,
                     materialized, current, own_work, distinct, compatible,
-                    safe_dependencies, preserves_order or auto_order))
+                    safe_dependencies, preserves_order))
     if auto_batch and eligible and not permission_sensitive_unrelated:
         return "propose_native_group", auto_implementation
     return "standalone", auto_implementation
@@ -28,13 +28,40 @@ def choose(**overrides):
     return decision(**fields)
 
 
+def proof_compatible(queue_ids, members, excluded, fresh_receipts, revision, current_revision):
+    if revision != current_revision or not 2 <= len(members) <= 5:
+        return False
+    ids = [x["id"] for x in members]
+    if len(set(ids)) != len(ids) or ids[0] not in queue_ids:
+        return False
+    start = queue_ids.index(ids[0])
+    if queue_ids[start:start+len(ids)] != ids or set(excluded) != set(queue_ids)-set(ids):
+        return False
+    if any(r not in fresh_receipts for r in ids):
+        return False
+    closure = {}
+    for n,m in enumerate(members):
+        if not set(m["depends"]) <= set(ids[:n]) or not m["paths"]:
+            return False
+        deps = set(m["depends"])
+        for d in m["depends"]:
+            deps |= closure[d]
+        closure[m["id"]] = deps
+        for b in members[:n]:
+            overlap=any(x==y or x.startswith(y+"/") or y.startswith(x+"/") for x in m["paths"] for y in b["paths"])
+            resource=bool(set(m["resources"]) & set(b["resources"]))
+            if (overlap or resource) and b["id"] not in deps:
+                return False
+    return True
+
+
 class AutoBatchExamples(unittest.TestCase):
     def test_three_toggles_independent(self):
         self.assertEqual(choose(), ("propose_native_group", True))
         self.assertEqual(choose(auto_batch=False, auto_order=True), ("standalone", True))
         self.assertEqual(choose(auto_implementation=False), ("propose_native_group", False))
         self.assertEqual(choose(auto_order=False, preserves_order=False), ("standalone", True))
-        self.assertEqual(choose(auto_order=True, preserves_order=False), ("propose_native_group", True))
+        self.assertEqual(choose(auto_order=True, preserves_order=False), ("standalone", True))
 
     def test_manual_and_active_preserved(self):
         self.assertEqual(choose(auto_batch=False, manual=True), ("manual_group", True))
@@ -52,12 +79,23 @@ class AutoBatchExamples(unittest.TestCase):
         self.assertEqual(choose(current=True)[0], "propose_native_group")
         self.assertEqual(choose(current=False)[0], "standalone")
 
+    def test_exact_contiguous_members_fresh_receipt_and_overlap_dependency(self):
+        members=[{"id":"a","paths":["src/world"],"resources":["device"],"depends":[]},
+                 {"id":"b","paths":["src/world/dialog"],"resources":["device"],"depends":["a"]}]
+        self.assertTrue(proof_compatible(["a","b","c"],members,["c"],{"a","b"},7,7))
+        self.assertFalse(proof_compatible(["a","c","b"],members,["c"],{"a","b"},7,7))
+        self.assertFalse(proof_compatible(["a","b","c"],members,[],{"a","b"},7,7))
+        self.assertFalse(proof_compatible(["a","b","c"],members,["c"],{"a"},7,7))
+        self.assertFalse(proof_compatible(["a","b","c"],members,["c"],{"a","b"},7,8))
+        members[1]["depends"]=[]
+        self.assertFalse(proof_compatible(["a","b","c"],members,["c"],{"a","b"},7,7))
+
     def test_guidance_covers_actual_workflow(self):
         s = (ROOT/"references/auto-batch.md").read_text()
         for term in ("Auto-Batch", "Auto-Implementation", "Auto-Order", "owner-approved",
                      "file/module ownership", "current revision", "owner edit/split",
                      "no automatic new active root", "one PR and exact combined PM",
-                     "do not silently replace"):
+                     "do not silently replace", "issue.auto_batch", "2–5 contiguous", "60-second", "executionPermit:false", "exclusive resource", "excluded"):
             self.assertIn(term, s)
         self.assertIn("references/auto-batch.md", (ROOT/"SKILL.md").read_text())
 
