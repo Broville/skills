@@ -23,6 +23,7 @@ REVIEWED_FIXTURES = (
     "test_native_update_contract.py",
     "test_owner_decisions_contract.py",
     "test_owner_facing_contract.py",
+    "test_parallel_wave_contract.py",
     "test_planned_batch_contract.py",
     "test_post_pm_release_contract.py",
     "test_reconciliation_contract.py",
