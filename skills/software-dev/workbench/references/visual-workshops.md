@@ -1,6 +1,6 @@
 # Private Visual Workshops
 
-Visual comparison and feedback remain supported in Workshops, distinct from project conversation and implementation approval. For actual project chat, link a same-project visual review using the supported [Project Workshop Chat](workshop-chat.md) reply and preserve its own feedback history.
+Visual comparison and feedback remain supported in Workshop, distinct from project conversation and implementation approval. For actual project chat, link a same-project visual review using the supported [Project Workshop Chat](workshop-chat.md) reply and preserve its own feedback history.
 
 1. For an authorized visual decision, render two to five distinct raster options at useful review size. Retain the original bytes and prepare appropriately optimized previews (prefer WebP where suitable; PNG for compatibility). Give each a concise distinct label and description; do not upload private work to public GitHub.
 2. Choose one stable unique workshop source ID. In the scoped connector, prepare attachment uploads bound to `{projectId, kind:"review", sourceId}`. Upload chunks, finish each file and seal the set against its manifest digest. Verify the exact sealed raster artifact IDs, dimensions and bytes; each option must reference a distinct verified original raster. Use the actual supported preview path, not a fabricated URL.
