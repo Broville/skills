@@ -22,7 +22,7 @@ class Suite:
         return f"broville-{self.legacy_category}" if self.legacy_category else f"broville-suite-{self.slug}"
 
 
-# Primary listing order is deliberate. Finance and Health reuse exact-match legacy bundles.
+# Primary listing order is deliberate. Every primary domain has a contained suite root.
 SUITES = (
     Suite("security", "Security", "OWASP, API and application security, threat modeling, security scanning, dependency and incident review.", version="1.0.1"),
     Suite("game-development", "Game Development", "Voxel engines, physics, world generation, navigation, animation, assets and visual polish."),
@@ -39,8 +39,8 @@ SUITES = (
     Suite("research", "Research", "Evidence-based investigations, public-source research, domain intelligence and retrieval.", version="1.0.1"),
     Suite("productivity", "Productivity", "Idea refinement, discovery conversations and personal workflow integration.", version="1.0.1"),
     Suite("hardware-monitoring", "Hardware & Monitoring", "Printer preparation and monitoring workflows. Local device tools require separate individual plugin setup."),
-    Suite("finance", "Finance", "Financial models and stock research.", legacy_category="finance"),
-    Suite("health", "Health", "Fitness and nutrition guidance.", legacy_category="health"),
+    Suite("finance", "Finance", "Financial models and stock research."),
+    Suite("health", "Health", "Fitness and nutrition guidance."),
 )
 
 DEFAULT_DOMAIN = {

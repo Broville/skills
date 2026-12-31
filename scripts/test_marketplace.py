@@ -74,7 +74,7 @@ def main() -> int:
                 parsed = parse_frontmatter(unpacked / "SKILL.md", Validation())
                 assert parsed is not None
                 assert manifest["license"] == parsed[0]["license"]
-            # Native compatibility packages use recursive discovery, including root SKILL.md.
+            # Static archive inventory includes root SKILL.md; this is not native runtime discovery.
             # Installation can rename a plugin root; skill identity comes from frontmatter.
             inventory = skill_inventory(unpacked)
             source_inventory = skill_inventory(source)
@@ -88,6 +88,13 @@ def main() -> int:
         domain_names = set()
         for suite in SUITES:
             installed = inventories[suite.plugin_name]
+            # Primary domain suites must have the explicit contained skill directory.
+            # Legacy category/individual selectors stay listed for compatibility, not
+            # as evidence that the host discovers their root-layout documents.
+            assert not suite.legacy_category, suite.slug
+            native = ROOT / SUITE_ROOT / suite.slug / ".codex-plugin/plugin.json"
+            manifest = json.loads(native.read_text())
+            assert manifest["skills"] == "./skills/" and "mcpServers" not in manifest
             expected = {member.name: member for member in grouping[suite.slug]}
             assert set(installed) == set(expected)
             assert domain_names.isdisjoint(installed)
@@ -100,6 +107,10 @@ def main() -> int:
         assert "owasp-security" in inventories["broville-suite-security"]
         assert "jolt-physics" in inventories["broville-suite-game-development"]
         assert "whisper" in inventories["broville-suite-audio-media"]
+        assert set(inventories["broville-suite-finance"]) == {"3-statement-model", "dcf-model", "stocks"}
+        assert set(inventories["broville-suite-health"]) == {"fitness-nutrition"}
+        assert set(inventories["broville-finance"]) == set(inventories["broville-suite-finance"])
+        assert set(inventories["broville-health"]) == set(inventories["broville-suite-health"])
 
         # Nested individual manifests are metadata inside bundles, with no new skill copies.
         for skill in ROOT.glob("skills/*/*/SKILL.md"):

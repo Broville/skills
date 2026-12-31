@@ -185,10 +185,10 @@
       "category": "Hardware & Monitoring"
     },
     {
-      "name": "broville-finance",
+      "name": "broville-suite-finance",
       "source": {
         "source": "local",
-        "path": "./skills/finance"
+        "path": "./marketplace-suites/finance"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -197,10 +197,10 @@
       "category": "Finance"
     },
     {
-      "name": "broville-health",
+      "name": "broville-suite-health",
       "source": {
         "source": "local",
-        "path": "./skills/health"
+        "path": "./marketplace-suites/health"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -725,6 +725,18 @@
       "category": "DevOps"
     },
     {
+      "name": "broville-finance",
+      "source": {
+        "source": "local",
+        "path": "./skills/finance"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Finance"
+    },
+    {
       "name": "broville-skill-3-statement-model",
       "source": {
         "source": "local",
@@ -759,6 +771,18 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Finance"
+    },
+    {
+      "name": "broville-health",
+      "source": {
+        "source": "local",
+        "path": "./skills/health"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Health"
     },
     {
       "name": "broville-skill-fitness-nutrition",

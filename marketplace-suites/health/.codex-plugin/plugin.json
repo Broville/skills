@@ -1,0 +1,26 @@
+{
+  "name": "broville-suite-health",
+  "version": "1.0.0",
+  "description": "Fitness and nutrition guidance.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "health",
+    "Health",
+    "domain-suite",
+    "category-bundle"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Health",
+    "shortDescription": "1 skills · domain suite",
+    "longDescription": "Fitness and nutrition guidance. Installs 1 workflows; read their prerequisites. Independent skill and legacy category plugins remain available; avoid overlapping installs. No bundled services or automatic dependency installation.",
+    "developerName": "Broville",
+    "category": "Health",
+    "capabilities": []
+  }
+}

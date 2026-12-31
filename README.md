@@ -158,8 +158,8 @@ skill and install just that one.
 | Finance | Financial models and stock research |
 | Health | Fitness and nutrition |
 
-New domain plugins use `broville-suite-<domain>`; Finance and Health reuse
-their exact-match category bundles. Existing legacy category and individual
+All primary domains use `broville-suite-<domain>`, including Finance and
+Health with contained generated suite roots. Existing legacy category and individual
 IDs remain unchanged (`broville-<category>` and
 `broville-skill-<skill-name>`), so refreshing the existing `broville-skills`
 marketplace preserves the prior install selectors and source paths.
@@ -208,7 +208,10 @@ Security suite with
 `codex plugin add broville-suite-security@broville-skills`, Game Development with
 `codex plugin add broville-suite-game-development@broville-skills`, or one skill with
 `codex plugin add broville-skill-owasp-security@broville-skills`. Existing legacy
-selectors such as `broville-software-dev@broville-skills` still work.
+selectors such as `broville-software-dev@broville-skills` remain available for
+compatibility. Installability and recursive file inventory do not establish
+actual runtime discovery; prefer the generated domain suites on hosts where
+root-layout compatibility packages are not discovered.
 Use these install commands only when ready to change the host's installed plugins.
 
 ### Bundle and individual overlap
@@ -223,7 +226,23 @@ names; they do not install another plugin automatically.
 The nested individual manifests are packaging metadata inside a bundle; they
 are not extra catalog installs when the bundle is selected. Actual discovery
 and behavior with overlapping enabled installs should be checked in a separate
-host smoke test before recommending that configuration.
+host smoke test before recommending that configuration. To verify the complete
+suite-only profile on an installed, supported Codex CLI, run the targeted local
+smoke test from a clean reviewed Git checkout (no model calls or provider tools):
+
+```bash
+python -B scripts/test_codex_suite_discovery.py --codex-cli "$(command -v codex)"
+```
+
+The smoke test stages the committed public-source tree in a disposable
+`CODEX_HOME`, installs only primary domain suites from that local marketplace,
+queries the official app-server `skills/list` method, and requires each canonical
+skill exactly once, with matching bytes and no suite discovery errors. Existing
+Linux package validation remains required; this optional native test is not a
+replacement. The compatibility report in issue #131 observed installed legacy
+category/individual packages with a root-layout manifest not discovered by Codex
+CLI 0.180.0-alpha.5.1; source selectors are retained, but use an actual host probe
+before relying on them. No real plugin configuration is modified.
 
 Workspace administrators use **Admin → Plugins → Add → Import marketplace**
 with the repository URL, an empty Path, and the desired branch/tag/commit.
