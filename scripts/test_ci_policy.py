@@ -32,6 +32,7 @@ REQUIRED_COMMANDS = (
     "python -B skills/software-dev/context-engineering/scripts/test_restart_receipt.py",
     "python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py",
     "node --test scripts/test_coding_examples.mjs",
+    "python -B scripts/run_game_production_fixtures.py",
     "python -B scripts/test_ci_policy.py",
 )
 
