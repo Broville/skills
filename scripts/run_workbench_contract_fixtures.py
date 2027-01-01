@@ -31,6 +31,7 @@ REVIEWED_FIXTURES = (
     "test_post_pm_release_contract.py",
     "test_reconciliation_contract.py",
     "test_retirement_contract.py",
+    "test_skill_startup_refresh_contract.py",
     "test_status_catalog_contract.py",
     "test_workshop_chat_contract.py",
 )
