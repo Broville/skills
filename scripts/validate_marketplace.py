@@ -140,7 +140,7 @@ def validate(repo_root: Path) -> tuple[int, int]:
         skills_root = contained_directory(root, manifest["skills"])
         if skills_root != root:
             raise ValueError(f"{name}: discovery must stay at the canonical plugin root")
-        # Codex compatibility manifests use recursive discovery, including a root SKILL.md.
+        # Static compatibility-package file inventory; this is not a host runtime discovery test.
         skills = sorted(skills_root.rglob("SKILL.md"))
         if not skills:
             raise ValueError(f"{name}: no discoverable skill packages")
@@ -180,7 +180,7 @@ def main() -> int:
         plugins, skills = validate(args.repo_root.resolve())
     except (OSError, ValueError, KeyError, TypeError) as exc:
         parser.exit(1, f"Marketplace validation failed: {exc}\n")
-    print(f"Validated {plugins} plugins: {len(SUITES)} primary domains (including two legacy matches), {len(CATEGORY_LABELS)} legacy category bundles total, and {skills} individual skills.")
+    print(f"Validated {plugins} plugins: {len(SUITES)} primary domains ({sum(not suite.legacy_category for suite in SUITES)} generated suites), {len(CATEGORY_LABELS)} legacy category bundles total, and {skills} individual skills.")
     return 0
 
 
