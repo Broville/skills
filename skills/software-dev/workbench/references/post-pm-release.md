@@ -6,6 +6,8 @@ Use the verified v15 [release reducer](https://github.com/Broville/workbench/blo
 
 For actual owner approval handoff across executor/wake, a rejected platform authorization or a stalled terminal root, follow [Exact Approval Handoff And Stalled Delivery Recovery](approval-handoff-recovery.md). Do not create new approval or repeat completed release.
 
+The agreed coordinated release flow is capability-gated by [Nine-Phase Delivery Workflow](nine-phase-workflow.md). Do not treat local Workbench state as an atomic provider queue across teams. Only after verified matching product/provider coordination acquire a per-target release claim, recheck main, release after verified delivery/Guide or safe reconciliation; release the slot before renewed PM Testing. If main diverges, SDD Light/TDD Light repairs only affected approved scope, requalify and recheck. Changed exact candidate returns to Phase 5/Gate 2; material scope expansion returns to Gate 1; no extra release approval. Existing supported single-team workflow and exact approvals remain intact while GH113 is pending.
+
 ## Procedure
 
 1. Before PM, verify designated PR/head, full candidate tree, required checks, actual terminal worker evidence, registered source identity, established branch/target and last-known-good rollback. Every new code-bearing GitHub showcase requires an exact typed `releasePlan`; never invent target or select source-only when an established Production exists. Shared fields: `policy, policyEvidenceUrl, candidateTree, candidateEvidenceUrl`. Choose the actual verified policy:

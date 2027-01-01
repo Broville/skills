@@ -64,6 +64,7 @@ jobs:
         run: |
           python -B scripts/test_workbench_contract_runner.py
           python -B scripts/run_workbench_contract_fixtures.py
+          python -B scripts/run_ux_learning_fixtures.py
 
       - name: Test deterministic gesture release policy
         run: node skills/creative/gestures/scripts/test-gesture-policy.mjs
