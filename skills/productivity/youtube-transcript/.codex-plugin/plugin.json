@@ -1,6 +1,6 @@
 {
   "name": "broville-skill-youtube-transcript",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Extract a YouTube video's transcript from a URL or video ID. Returns timestamped and plain-text formats. Model-agnostic.",
   "author": {
     "name": "Broville",

@@ -31,7 +31,7 @@ SUITES = (
     Suite("design", "Design & Creative", "UI and design systems, visual design, animation, accessibility and interface quality.", version="1.1.8"),
     Suite("desktop-mobile", "Desktop & Mobile", "Native app engineering, responsiveness, packaging, release and desktop testing.", version="1.0.1"),
     Suite("writing", "Writing & Documents", "Document production, technical communication, diagrams and architecture records.", version="1.0.1"),
-    Suite("audio-media", "Audio & Media", "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included.", version="1.0.1"),
+    Suite("audio-media", "Audio & Media", "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included.", version="1.0.2"),
     Suite("education", "Education & Homeschool", "Curriculum, lesson planning, teaching, assessment and homeschool records.", version="1.0.1"),
     Suite("bible-study", "Bible Study", "Scripture study, facilitation, Bible data and Bible-study applications."),
     Suite("data-analytics", "Data & Analytics", "Databases and computational notebooks.", version="1.0.1"),

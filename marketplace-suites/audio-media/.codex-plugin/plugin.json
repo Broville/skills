@@ -1,6 +1,6 @@
 {
   "name": "broville-suite-audio-media",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Audio transcription, video transcripts and media conversion. No DAW or music-production runtime included.",
   "author": {
     "name": "Broville",
