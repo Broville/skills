@@ -11,6 +11,7 @@ GENERATED = ROOT / "marketplace-suites/software-engineering/skills/workbench"
 # escape this check (or be inadvertently executed simply by adding a file).
 REVIEWED_FIXTURES = (
     "test_approval_handoff_recovery_contract.py",
+    "test_auto_batch_contract.py",
     "test_capture_notes_history_contract.py",
     "test_check_sites_bundle.py",
     "test_ci_monitoring_contract.py",
