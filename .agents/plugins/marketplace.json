@@ -1517,6 +1517,18 @@
       "category": "Security"
     },
     {
+      "name": "broville-skill-branching-narrative-state",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/branching-narrative-state"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
+    },
+    {
       "name": "broville-skill-cli-creator",
       "source": {
         "source": "local",
@@ -1695,6 +1707,66 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Design & Creative"
+    },
+    {
+      "name": "broville-skill-game-art-audio-direction",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-art-audio-direction"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
+    },
+    {
+      "name": "broville-skill-game-combat-feel-lab",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-combat-feel-lab"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
+    },
+    {
+      "name": "broville-skill-game-playtesting",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-playtesting"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
+    },
+    {
+      "name": "broville-skill-game-production-direction",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-production-direction"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
+    },
+    {
+      "name": "broville-skill-game-vertical-slice-prototyping",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/game-vertical-slice-prototyping"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Game Development"
     },
     {
       "name": "broville-skill-game-visual-polish",

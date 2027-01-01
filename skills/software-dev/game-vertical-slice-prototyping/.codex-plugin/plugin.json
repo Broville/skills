@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-game-vertical-slice-prototyping",
+  "version": "1.0.0",
+  "description": "Turn an approved game concept into a complete playable opening or first meaningful loop using bounded disposable prototypes and actual renderer/input qualification, before polishing.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "game-development",
+    "Game Development",
+    "game-vertical-slice-prototyping",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Game Vertical Slice",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Game Development: install only game-vertical-slice-prototyping. Turn an approved game concept into a complete playable opening or first meaningful loop using bounded disposable prototypes and actual renderer/input qualification, before polishing. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Game Development",
+    "capabilities": []
+  }
+}

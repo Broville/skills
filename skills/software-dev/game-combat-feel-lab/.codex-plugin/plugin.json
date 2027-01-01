@@ -1,0 +1,28 @@
+{
+  "name": "broville-skill-game-combat-feel-lab",
+  "version": "1.0.0",
+  "description": "Compare combat or equivalent core-interaction feel in an isolated repeatable arena with consistent input, timing, collision, feedback and performance evidence for human selection.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "game-development",
+    "Game Development",
+    "game-combat-feel-lab",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Game Combat Feel Lab",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Game Development: install only game-combat-feel-lab. Compare combat or equivalent core-interaction feel in an isolated repeatable arena with consistent input, timing, collision, feedback and performance evidence for human selection. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Game Development",
+    "capabilities": []
+  }
+}

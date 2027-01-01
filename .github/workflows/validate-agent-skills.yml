@@ -76,5 +76,7 @@ jobs:
       - name: Test corrected asynchronous coding examples
         run: node --test scripts/test_coding_examples.mjs
 
+      - name: Test reusable game production examples
+        run: python -B scripts/run_game_production_fixtures.py
       - name: Test Skills library CI qualification policy
         run: python -B scripts/test_ci_policy.py
