@@ -1,0 +1,17 @@
+{
+  "repository": "fictional-studio/sample-game",
+  "branch": "main",
+  "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "head": "ffffffffffffffffffffffffffffffffffffffff",
+  "start": "2027-01-01T00:00:00-06:00",
+  "end": "2027-01-01T23:59:00-06:00",
+  "ancestry": "verified-ancestor",
+  "coverage": "reviewed-complete",
+  "redaction_reviewed": true,
+  "changes": [
+    {"pr": 12, "commits": ["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"], "category": "Added", "summary": "Added a compact inventory view for smaller screens."},
+    {"pr": 12, "commits": ["cccccccccccccccccccccccccccccccccccccccc"], "category": "Added", "summary": "Added a compact inventory view for smaller screens."},
+    {"pr": 13, "commits": ["dddddddddddddddddddddddddddddddddddddddd"], "category": "Removed", "summary": "Removed the redundant inventory shortcut."},
+    {"pr": null, "commits": ["eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"], "category": "Fixed", "summary": "Fixed a menu that could lose its selection."}
+  ]
+}

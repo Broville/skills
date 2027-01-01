@@ -2393,6 +2393,18 @@
       "category": "Software Development"
     },
     {
+      "name": "broville-skill-workbench-patch-notes",
+      "source": {
+        "source": "local",
+        "path": "./skills/software-dev/workbench-patch-notes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Software Development"
+    },
+    {
       "name": "broville-skill-write-swift",
       "source": {
         "source": "local",
