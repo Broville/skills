@@ -33,6 +33,7 @@ REQUIRED_COMMANDS = (
     "python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py",
     "node --test scripts/test_coding_examples.mjs",
     "python -B scripts/run_game_production_fixtures.py",
+    "python -B skills/productivity/youtube-transcript/scripts/test_offline.py",
     "python -B scripts/test_ci_policy.py",
 )
 
@@ -159,6 +160,11 @@ class QualificationFixture(unittest.TestCase):
                 partial = deepcopy(self.receipt)
                 partial["successful_commands"].remove(command)
                 self.assertEqual(qualification_decision(self.current, partial), "unqualified_incomplete")
+
+    def test_missing_offline_transcript_suite_cannot_pass(self):
+        partial = deepcopy(self.receipt)
+        partial["successful_commands"].remove("python -B skills/productivity/youtube-transcript/scripts/test_offline.py")
+        self.assertEqual(qualification_decision(self.current, partial), "unqualified_incomplete")
 
     def test_pending_or_missing_commands_and_provider_context_cannot_pass(self):
         self.assertEqual(qualification_decision(self.current, dict(self.receipt, state="in_progress")),

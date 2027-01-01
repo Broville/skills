@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.1"
+  version: "2.0.2"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User shares a `youtube.com` or `youtu.be` URL and asks for a transcript, summary, captions, or quotes\",\"User pastes a raw 10–11 character YouTube video ID\",\"User asks \\\"what does this video say\\\" or \\\"summarize this YouTube video\\\"\",\"User provides a YouTube Shorts, embed, or mobile URL and wants its text\"]"
   inputs: "[{\"name\":\"url_or_video_id\",\"description\":\"A YouTube URL (watch, youtu.be, embed, Shorts, mobile) or raw 10–11 char video ID\",\"required\":true},{\"name\":\"languages\",\"description\":\"Comma-separated, priority-ordered ISO 639-1 language codes (default: en)\",\"required\":false},{\"name\":\"format\",\"description\":\"`json` (structured envelope), `text` (plain or timestamped), or `both` (default)\",\"required\":false},{\"name\":\"list\",\"description\":\"If true, list available transcripts for the video and exit (do not return content)\",\"required\":false}]"
@@ -191,6 +191,10 @@ After running any of the steps above, confirm:
       resolve to the same `video_id` for a known input.
 - [ ] An invalid input (`"not a url"`) exits 1 with
       `ERROR: INVALID_VIDEO_ID:` on stderr and no stdout.
+
+**Offline regression (no dependency installation or live service access):**
+
+From the skill directory, run `python -B scripts/test_offline.py`. This standard-library fixture exercises the real parser and CLI with fictional mocked API payloads and blocks socket connections. It runs in the sole Ubuntu validation job; the historical repository test commands delegate to the same suite. It does not qualify live YouTube availability.
 
 **Smoke test (run once after installing)**:
 
