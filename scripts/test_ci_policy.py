@@ -28,6 +28,7 @@ REQUIRED_COMMANDS = (
     "python -B skills/monitoring/bambu-p2s/scripts/test_plugin.py",
     "python -B scripts/test_workbench_contract_runner.py",
     "python -B scripts/run_workbench_contract_fixtures.py",
+    "python -B scripts/run_ux_learning_fixtures.py",
     "node skills/creative/gestures/scripts/test-gesture-policy.mjs",
     "python -B skills/software-dev/context-engineering/scripts/test_restart_receipt.py",
     "python -B skills/software-dev/performance-optimization/scripts/test_reference_integrity.py",
@@ -160,6 +161,11 @@ class QualificationFixture(unittest.TestCase):
                 partial = deepcopy(self.receipt)
                 partial["successful_commands"].remove(command)
                 self.assertEqual(qualification_decision(self.current, partial), "unqualified_incomplete")
+
+    def test_missing_ux_learning_fixture_cannot_pass(self):
+        partial = deepcopy(self.receipt)
+        partial["successful_commands"].remove("python -B scripts/run_ux_learning_fixtures.py")
+        self.assertEqual(qualification_decision(self.current, partial), "unqualified_incomplete")
 
     def test_missing_offline_transcript_suite_cannot_pass(self):
         partial = deepcopy(self.receipt)
