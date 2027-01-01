@@ -38,3 +38,4 @@ No nested service is activated by installing the suite. Install individual servi
 | [test-driven-development](skills/test-driven-development/SKILL.md) | `skills/software-dev/test-driven-development` | MIT |
 | [verification-before-completion](skills/verification-before-completion/SKILL.md) | `skills/software-dev/verification-before-completion` | MIT |
 | [workbench](skills/workbench/SKILL.md) | `skills/software-dev/workbench` | MIT |
+| [workbench-patch-notes](skills/workbench-patch-notes/SKILL.md) | `skills/software-dev/workbench-patch-notes` | MIT |

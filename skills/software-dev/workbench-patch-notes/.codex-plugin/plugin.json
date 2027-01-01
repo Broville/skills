@@ -1,0 +1,27 @@
+{
+  "name": "broville-skill-workbench-patch-notes",
+  "version": "1.0.0",
+  "description": "Draft concise, owner-facing Workbench patch notes from an exact authorized repository comparison. Use for daily collaborator updates, release-style summaries, additions, removals, fixes and verified delivery status without dumping commits or publishing anything.",
+  "author": {
+    "name": "Broville",
+    "url": "https://github.com/Broville"
+  },
+  "repository": "https://github.com/Broville/skills",
+  "license": "MIT",
+  "keywords": [
+    "software-dev",
+    "Software Development",
+    "software-engineering",
+    "workbench-patch-notes",
+    "individual-skill"
+  ],
+  "skills": "./",
+  "interface": {
+    "displayName": "Workbench Patch Notes",
+    "shortDescription": "Software Dev · single skill",
+    "longDescription": "Software Development: install only workbench-patch-notes. Draft concise, owner-facing Workbench patch notes from an exact authorized repository comparison. Use for daily collaborator updates, release-style summaries, additions, removals, fixes and verified delivery status without dumping commits or publishing anything. Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "developerName": "Broville",
+    "category": "Software Development",
+    "capabilities": []
+  }
+}
