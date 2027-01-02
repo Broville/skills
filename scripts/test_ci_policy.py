@@ -110,6 +110,43 @@ class LinuxWorkflowFixture(unittest.TestCase):
             self.assertNotIn("if", step)
 
 
+class ReusableTemplateRuntimeFixture(unittest.TestCase):
+    def test_templates_and_examples_use_verified_immutable_action_runtime_pins(self):
+        # Offline snapshot of the qualified release commits. Update only after
+        # checking exact upstream action metadata and composite descendants;
+        # keeping the fixture offline makes ordinary CI reproducible.
+        qualified = {
+            "actions/checkout": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "actions/setup-node": "8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
+            "actions/setup-python": "6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            "docker/login-action": "8aa5831fb8d48d8f76594c7ddde61ae58019f550",
+            "docker/metadata-action": "dc802804100637a589fabce1cb79ff13a1411302",
+            "docker/build-push-action": "c3c9e263c25d99ce0380d002d59b67737d91b0dc",
+            "codecov/codecov-action": "84b928902c8a96b3233d9019a0c1384c2a593d32",  # Node 24 descendants
+            "github/codeql-action/upload-sarif": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+            "github/codeql-action/init": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+            "github/codeql-action/analyze": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+            "aquasecurity/trivy-action": "ed142fd0673e97e23eac54620cfb913e5ce36c25",  # Node 24 descendants
+            "gitleaks/gitleaks-action": "e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e",
+            "bridgecrewio/checkov-action": "eefa087739fe265b796c25a602def48679ad1b8f",  # Docker, not JavaScript
+        }
+        actual = set()
+        for name in ("github-actions-templates", "ci-security-pipeline"):
+            package = ROOT / "skills/devops" / name
+            for path in [package / "SKILL.md", *sorted((package / "templates").glob("*.yml"))]:
+                text = path.read_text(encoding="utf-8")
+                if path.suffix == ".yml":
+                    # Catch syntactically broken workflows in the same fixture.
+                    yaml.safe_load(text)
+                for action, ref in re.findall(r"(?m)\buses:\s*([\w./-]+)@([^\s#]+)", text):
+                    with self.subTest(path=path.name, action=action):
+                        self.assertIn(action, qualified)
+                        self.assertRegex(ref, r"^[0-9a-f]{40}$")
+                        self.assertEqual(ref, qualified[action])
+                    actual.add(action)
+        self.assertEqual(actual, set(qualified))
+
+
 class QualificationFixture(unittest.TestCase):
     def setUp(self):
         self.current = {

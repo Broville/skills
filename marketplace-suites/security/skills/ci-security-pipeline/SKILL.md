@@ -5,7 +5,7 @@ license: "MIT"
 compatibility: "Open Agent Skills format for Codex, Claude Code, Gemini CLI, Cursor, OpenCode, GitHub Copilot, and compatible hosts. Runtime tools are listed in Prerequisites."
 metadata:
   author: "Broville"
-  version: "2.0.1"
+  version: "2.0.2"
   platforms: "[\"linux\",\"macos\"]"
   triggers: "[\"User asks to set up security scanning in a CI/CD pipeline\",\"User mentions DevSecOps, shift-left security, or security gates\",\"User wants pre-commit or pre-push hooks for secret detection\",\"User wants to integrate security scanning into GitHub Actions, GitLab CI, or Jenkins\"]"
   inputs: "[{\"name\":\"pipeline_platform\",\"description\":\"github-actions, gitlab-ci, jenkins, or circleci\",\"required\":true},{\"name\":\"scan_types\",\"description\":\"Subset of [sast, sca, secret, iac, dast] to include (default: all except dast)\",\"required\":false},{\"name\":\"enforcement_level\",\"description\":\"advisory (warn only) or blocking (fail PR)\",\"required\":false},{\"name\":\"repo_path\",\"description\":\"Path to the target repository\",\"required\":true},{\"name\":\"compliance_framework\",\"description\":\"Optional compliance target (cis, nist, pci-dss, hipaa)\",\"required\":false}]"
@@ -46,7 +46,7 @@ Design and emit a complete CI/CD security pipeline configuration that orchestrat
    - **Jenkins** → `Jenkinsfile.security` using `templates/jenkins-security.txt`
 5. For `enforcement_level=blocking`, fail the build on Critical/High findings; for `advisory`, emit annotations and use `continue-on-error: true`.
 6. For GitHub Actions, add a SARIF upload step using `the verified commit-pinned github/codeql-action/upload-sarif` (or a specific pinned SHA).
-7. Pin every third-party action, image, and plugin to a verified full-length commit SHA. Refuse to emit `@master` or `@main`.
+7. Pin every third-party action, image, and plugin to a verified full-length commit SHA. Refuse to emit `@master` or `@main`. Inspect exact released action metadata and nested composite actions/reusable workflows: JavaScript actions must declare `runs.using: node24`; Docker actions are not Node runtimes. Verify the minimum supported runner version for each release. Do not change a project’s application toolchain or force an action runtime to silence deprecation warnings.
 8. Write `security-scanning.md` from `templates/security-scanning.md`, filling in: which scans run where, severity gate thresholds, how to triage a finding, and the rotation policy for detected secrets.
 9. Add a weekly scheduled run for fresh vulnerability databases (`cron: '0 6 * * 1'`).
 10. Validate the generated workflow with a platform linter if available (e.g., `actionlint`).

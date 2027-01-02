@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "broville-suite-security",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "OWASP, API and application security, threat modeling, security scanning, dependency and incident review.",
   "author": {
     "name": "Broville",
