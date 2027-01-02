@@ -4,7 +4,7 @@ The PM is the Project Manager, partnered with a developer agent. These nine phas
 
 ## Phase 1 — Ideation
 
-Chat, Voice, Notes and Workshop are alternative, unordered entry points. Explore ideas in normal conversation, capture agreed decisions and preserve their provenance. Agreement such as “lock it in” is not authorization to draft or execute. When the PM clearly requests drafting, advance to Phase 2 without a repetitive confirmation; when intent remains unclear, stay in ideation. Use the actual [Workshop](workshop-chat.md) and [Notes](capture-notes-review-history.md) behavior supported on the selected instance.
+On verified [Workbench #123](https://github.com/Broville/workbench/issues/123)-compatible instances, explore ideas in normal chat or voice. Retain agreed decisions and immutable provenance without creating a draft or starting execution. Agreement such as “lock it in” is not authorization to draft or execute. When the PM explicitly requests drafting, advance to Phase 2 without a repetitive confirmation, or use the global Request Issue. If intent remains unclear, stay in ideation. Follow [Natural Intake And Agent Notes](capture-notes-review-history.md); standalone Workshop and owner Capture/Notes are retired. Use the independently verified older [legacy Workshop](workshop-chat.md) or pinned contract only where actually applicable.
 
 ## Phase 2 — Refine And Draft
 
@@ -44,11 +44,11 @@ Verify Delivery → Verify Data And Access → Update And Verify Release Field G
 
 ## Phase 8 — Close Issue
 
-Close → Verify Closure → Record Completion. Verify all exact delivered issue/batch members, actual provider closure and native issue status/Activity history; no merge-only or fake completion. Preserve approvals, terminal worker receipts, source provenance and any retirement as a distinct not-planned outcome.
+Close → Verify Closure → Record Completion. Verify all exact delivered issue/batch members, actual provider closure and native issue status/Activity history; no merge-only or fake completion. On matching #123-compatible instances, verify the actual completed closure archived only notes bound to that issue; batch notes archive only after every exact member is verified closed/completed. Preserve approvals, terminal worker receipts, source provenance and any retirement as a distinct not-planned outcome.
 
 ## Phase 9 — Cleanup And Continue
 
-Remove only verified owned merged temporary branches, unused worktrees and authorized disposable artifacts/caches. Preserve shared artifacts, evidence, unrelated local work, unmerged/open PRs, project data and release history. Move off your completed branch and sync current main without destructive reset; verify readiness, release only this team's exact active claim idempotently, select eligible next issue or batch using actual settings, or record Idle/accurate waiting state. Mark overall project Idle only if no active team and no eligible work; preserve blocked/Shelved status. A cleanup failure is an explicit recoverable issue, not an excuse to claim success or destroy shared data.
+Remove only verified owned merged temporary branches, unused worktrees and authorized disposable artifacts/caches. Preserve shared artifacts, evidence, unrelated local work, unmerged/open PRs, project data and release history. Reconcile actual scoped notes/archive state at closure; exclude archived and unbound legacy note bytes from routine context; exact authorized historical reads only when needed. Do not infer associations, delete source or note records, or load whole project history. Move off your completed branch and sync current main without destructive reset; verify readiness, release only this team's exact active claim idempotently, select eligible next issue or batch using actual settings, or record Idle/accurate waiting state. Mark overall project Idle only if no active team and no eligible work; preserve blocked/Shelved status. A cleanup failure is an explicit recoverable issue, not an excuse to claim success or destroy shared data.
 
 ## Capability And Test Contract
 

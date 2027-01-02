@@ -120,7 +120,7 @@ class ContractExamples(unittest.TestCase):
 
     def test_documented_contract_boundaries(self):
         doc=(Path(__file__).resolve().parents[1]/"references/rest-agent-access.md").read_text()
-        for phrase in ("exactly one instance-wide preset","No Expiration","Idempotency-Key","If-Match","workflow/reports","Retry-After","no future issue-scoped note lifecycle","never a human decision"):
+        for phrase in ("exactly one instance-wide preset","No Expiration","Idempotency-Key","If-Match","workflow/reports","Retry-After","exact active issue/batch", "current authenticated worker", "owner Capture are retired", "Older pinned deployments","never a human decision"):
             self.assertIn(phrase,doc)
 
 
