@@ -1,7 +1,7 @@
 {
   "name": "broville-skill-verification-before-completion",
-  "version": "2.0.1",
-  "description": "Mandatory verify-before-claiming-done gate — run verification commands and confirm output before making any success claims",
+  "version": "2.1.0",
+  "description": "Require exact verification evidence before claiming completion; select CI checks by demonstrated change risk without weakening required gates",
   "author": {
     "name": "Broville",
     "url": "https://github.com/Broville"
@@ -19,7 +19,7 @@
   "interface": {
     "displayName": "Verification Before Completion",
     "shortDescription": "Software Dev · single skill",
-    "longDescription": "Software Development: install only verification-before-completion. Mandatory verify-before-claiming-done gate — run verification commands and confirm output before making any success claims Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
+    "longDescription": "Software Development: install only verification-before-completion. Require exact verification evidence before claiming completion; select CI checks by demonstrated change risk without weakening required gates Read the skill's prerequisites before use. Choose this individual plugin or its domain/category suite to avoid overlapping copies.",
     "developerName": "Broville",
     "category": "Software Development",
     "capabilities": []
