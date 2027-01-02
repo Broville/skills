@@ -18,6 +18,7 @@ REVIEWED_FIXTURES = (
     "test_ci_routing_contract.py",
     "test_delivery_practice_contract.py",
     "test_duplicate_preflight_contract.py",
+    "test_emergency_recovery_contract.py",
     "test_evidence_only_contract.py",
     "test_github_connection_contract.py",
     "test_guide_adoption_contract.py",

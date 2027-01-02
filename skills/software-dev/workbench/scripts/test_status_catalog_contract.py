@@ -8,7 +8,8 @@ ISSUE = SHARED + ("Closed", "Canceled")
 PROJECT = SHARED + ("Idle", "Shelved")
 
 def selected(worker=None, checks=None, review=False, release=None, source_only=False,
-             restricted=False, closed=False, canceled=False):
+             restricted=False, closed=False, canceled=False,
+             receipt_pending=False, attributed=None):
     if closed:
         return "Closed"
     if canceled:
@@ -16,6 +17,8 @@ def selected(worker=None, checks=None, review=False, release=None, source_only=F
     if restricted:
         return "On Hold"
     if checks == "failed" or release == "blocked" or worker == "failed":
+        return "Blocked"
+    if receipt_pending:
         return "Blocked"
     if review:
         return "Needs Review"
@@ -27,6 +30,8 @@ def selected(worker=None, checks=None, review=False, release=None, source_only=F
         return "On Hold"
     if checks == "pending" or worker in ("expired", "succeeded"):
         return "Verifying"
+    if attributed == "blocked":
+        return "Blocked"
     return "Queued"
 
 class StatusExamples(unittest.TestCase):
@@ -52,6 +57,17 @@ class StatusExamples(unittest.TestCase):
         self.assertEqual(selected(worker="held"), "On Hold")
         self.assertEqual(selected(restricted=True), "On Hold")
         self.assertEqual(selected(canceled=True), "Canceled")
+
+    def test_receipt_wait_and_exact_count_membership(self):
+        self.assertEqual(selected(receipt_pending=True), "Blocked")
+        self.assertEqual(selected(attributed="blocked"), "Blocked")
+        self.assertEqual(selected(attributed="waiting"), "Queued")
+        # A projected planned or active group contributes one status unit.
+        items = [{"issueIds": ["a", "b"], "key": "queued"},
+                 {"issueIds": ["c"], "key": "working"}]
+        counts = {k: sum(row["key"] == k for row in items) for k in ("queued", "working")}
+        self.assertEqual(counts, {"queued": 1, "working": 1})
+        self.assertEqual([i for row in items if row["key"] == "queued" for i in row["issueIds"]], ["a", "b"])
 
     def test_guidance_links_all_eleven(self):
         self.assertIn("(references/status-catalog.md)", (ROOT/"SKILL.md").read_text())
