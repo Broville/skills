@@ -10,6 +10,10 @@ A concrete source-only example: [Skills PR121](https://github.com/Broville/skill
 
 Negative examples: a stale review or changed head/tree, different registered target or explicit owner restriction is not approved for another action. Preserve history and requalify genuine changed scope through the ordinary applicable gate. A valid Workbench PM coupled to an unsupported external authorization path is an actual blocker, not permission, and cannot be resolved by a fake approval. An already merged/verified release must never be executed again to obtain a new receipt.
 
+## Emergency Is Not A Recovery Shortcut
+
+Use [Bounded Emergency Recovery](emergency-recovery.md) only for exact separately owner-authorized emergency scope. A normal handoff, stale lease, denied provider action or an urgent report never waives either ordinary gate. Reconcile retained checkpoints and restore normal queue/approval authority after the verified bounded repair.
+
 ## Do Not Leave A Terminal Issue Silent
 
 At terminal success, provider event, approval, scheduled resume or useful bounded verification tick, read actual selected root/worker, current review and release/Guide/provider state. A terminal worker receipt is not active work, PM approval, delivery or closure. Resolve the first genuinely incomplete step: publish exact PM if all qualification passes, reconcile missing candidate or current release Guide, submit exact current-main/normal release evidence, or verify provider closure. Do not present stale Verifying as working. A legitimate pending required CI or Guide task belongs to the agent; do not create a fresh approval question. Preserve exact worker lineage and sealed evidence, never backdate a plan, claim a fake running lease or repeat a provider write. Notify the owner promptly once for a material blocker requiring their action; routine remediation proceeds without additional user intervention. Use a bounded event/poll cadence already authorized for the task; no claim an observer scheduler is installed unless actually verified.
