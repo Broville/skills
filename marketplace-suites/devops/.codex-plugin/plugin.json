@@ -1,6 +1,6 @@
 {
   "name": "broville-suite-devops",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Deployment, CI, infrastructure, Git workflows, observability and service operations.",
   "author": {
     "name": "Broville",
