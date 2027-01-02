@@ -1,4 +1,4 @@
-"""Illustrative offline contract checks, not product or provider execution."""
+"""Current verified GH123 and older pinned contract examples, not product/provider execution."""
 from copy import deepcopy
 from pathlib import Path
 import unittest
@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def owner_note_transition(note, action, revision, *, owner, linked=False,
                           text=None, confirm=False):
-    """Synthetic expected lifecycle; never accesses a real Workbench record."""
+    """Legacy-only synthetic lifecycle; never run these operations on GH123 instances."""
     old_revision = note.get("noteRevision", 0)
     status = note.get("noteStatus", "active")
     if not owner or revision != old_revision or status == "deleted":
@@ -32,6 +32,70 @@ def note_intake_matches(note, source_id, text, project):
     return (note["id"] == source_id and note.get("noteStatus", "active") != "deleted"
             and note["text"] == text and note["projectId"] in (None, project))
 
+
+
+def current_note_scope(scope, *, project, repository, linked, selected, worker,
+                       credential, historical=False, historical_authorized=False):
+    """Fictional current contract: exact scope and current worker, no project-only context."""
+    if not isinstance(scope, dict):
+        return False
+    if scope.get("kind") == "issue" and set(scope) == {"kind", "issueId", "externalId"}:
+        members = [{k: scope[k] for k in ("issueId", "externalId")}]
+    elif scope.get("kind") == "batch" and set(scope) == {"kind", "batchId", "members"}:
+        members = scope["members"]
+        if not isinstance(members, list) or not 2 <= len(members) <= 5:
+            return False
+    else:
+        return False
+    if any(set(m) != {"issueId", "externalId"} or not isinstance(m["externalId"], str)
+           or not m["externalId"].isdigit() or not m["externalId"].lstrip("0")
+           or m["issueId"] not in linked for m in members):
+        return False
+    issue_ids = [m["issueId"] for m in members]
+    if len(set(issue_ids)) != len(issue_ids) or len({m["externalId"] for m in members}) != len(members):
+        return False
+    issues = [linked[m["issueId"]] for m in members]
+    if any(i["project"] != project or i["repository"] != repository or
+           i["externalId"] != m["externalId"] or not i["approved"]
+           for i, m in zip(issues, members)):
+        return False
+    if historical:
+        return historical_authorized  # distinct caller authorization is a prerequisite
+    if not credential or not worker or worker["principal"] != credential or not worker["fresh"] or worker["phase"] != "running" or worker["root"] != selected["root"]:
+        return False
+    if any(i["state"] != "open" or i["retired"] for i in issues):
+        return False
+    if scope["kind"] == "issue":
+        return issue_ids[0] in selected["members"]
+    return scope["batchId"] == selected["batchId"] and issue_ids == selected["members"]
+
+
+def archive_closed_notes(notes, linked):
+    """Synthetic exact completion; retain original contents and once-only history."""
+    result = deepcopy(notes)
+    for n in result:
+        if n["status"] != "active":
+            continue
+        scope = n.get("scope")
+        if not scope:  # legacy unbound archive is separate migration, never guessed here
+            continue
+        members = ([{k: scope[k] for k in ("issueId", "externalId")}]
+                   if scope["kind"] == "issue" else scope["members"])
+        if all(m["issueId"] in linked and linked[m["issueId"]]["externalId"] == m["externalId"]
+               and linked[m["issueId"]]["state"] == "closed"
+               and linked[m["issueId"]]["providerState"] == "closed"
+               and linked[m["issueId"]]["stateReason"] == "completed" for m in members):
+            n["status"] = "archived"
+            n["revision"] += 1
+    return result
+
+
+def routine_notes(notes, scope, *, historical=False, historical_authorized=False):
+    """Exact scope only; archived/unbound history excluded from routine context."""
+    if not scope or historical and not historical_authorized:
+        return []
+    return [n["text"] for n in notes if n.get("scope") == scope
+            and (n["status"] == "active" or historical and n["status"] == "archived")]
 
 def review_destination(record, active_ids, *, origin="reviews"):
     """Illustrative expected detail, not an implementation of product routing."""
@@ -137,6 +201,80 @@ class NotesReviewHistoryContract(unittest.TestCase):
             with self.subTest(term=term):
                 self.assertIn(term.lower(),ref.lower())
         self.assertIn("references/capture-notes-review-history.md",(ROOT/"SKILL.md").read_text())
+
+
+class CurrentAgentNotesContract(unittest.TestCase):
+    def setUp(self):
+        self.a = dict(kind="issue", issueId="a", externalId="101")
+        self.b = dict(kind="issue", issueId="b", externalId="102")
+        self.batch = dict(kind="batch", batchId="batch-a", members=[
+            dict(issueId="a", externalId="101"), dict(issueId="b", externalId="102")])
+        self.linked = {k: dict(project="project", repository="555", externalId=v,
+                              approved=True, state="open", retired=False,
+                              providerState="open", stateReason=None)
+                       for k, v in (("a", "101"), ("b", "102"))}
+        self.selected = dict(root="a", batchId="batch-a", members=["a", "b"])
+        self.worker = dict(principal="agent", fresh=True, phase="running", root="a")
+
+    def valid(self, scope, **changes):
+        args = dict(project="project", repository="555", linked=self.linked,
+                    selected=self.selected, worker=self.worker, credential="agent")
+        args.update(changes)
+        return current_note_scope(scope, **args)
+
+    def test_exact_issue_and_ordered_batch_only_under_current_worker(self):
+        self.assertTrue(self.valid(self.a))
+        self.assertTrue(self.valid(self.b))
+        self.assertTrue(self.valid(self.batch))
+        for scope in (None, {"kind": "project"}, {**self.a, "externalId": "999"},
+                      {**self.batch, "members": list(reversed(self.batch["members"]))},
+                      {**self.batch, "members": [self.batch["members"][0]] * 2}):
+            self.assertFalse(self.valid(scope))
+        self.assertFalse(self.valid(self.a, project="other"))
+        self.assertFalse(self.valid(self.a, repository="other"))
+        self.assertFalse(self.valid(self.a, credential="other"))
+        self.assertFalse(self.valid(self.a, worker={**self.worker, "fresh": False}))
+        self.assertFalse(self.valid(self.a, worker={**self.worker, "phase": "paused"}))
+
+    def test_completed_issue_archives_once_batch_waits_for_every_member(self):
+        notes = [dict(scope=scope, status="active", text=text, revision=0,
+                      artifactIds=["original-evidence"]) for scope, text in
+                 ((self.a, "one"), (self.batch, "batch"), (None, "unbound"))]
+        self.linked["a"].update(state="closed", providerState="closed", stateReason="completed")
+        partial = archive_closed_notes(notes, self.linked)
+        self.assertEqual([n["status"] for n in partial], ["archived", "active", "active"])
+        self.linked["b"].update(state="closed", providerState="closed", stateReason="not_planned")
+        self.assertEqual(archive_closed_notes(partial, self.linked), partial)
+        self.linked["b"]["stateReason"] = "completed"
+        complete = archive_closed_notes(partial, self.linked)
+        self.assertEqual([n["status"] for n in complete], ["archived", "archived", "active"])
+        self.assertEqual([n["revision"] for n in complete], [1, 1, 0])
+        self.assertEqual(archive_closed_notes(complete, self.linked), complete)
+        self.assertEqual([n["text"] for n in complete], [n["text"] for n in notes])
+        self.assertEqual([n["artifactIds"] for n in complete], [n["artifactIds"] for n in notes])
+        self.assertEqual(routine_notes(complete, self.a), [])
+        self.assertEqual(routine_notes(complete, None), [])
+        self.assertEqual(routine_notes(complete, self.a, historical=True), [])
+        self.assertEqual(routine_notes(complete, self.a, historical=True, historical_authorized=True), ["one"])
+        self.assertFalse(self.valid(self.a))
+        self.assertFalse(self.valid(self.a, historical=True))
+        self.assertTrue(self.valid(self.a, historical=True, historical_authorized=True))
+
+    def test_current_guidance_and_legacy_routes_are_distinct(self):
+        entry = (ROOT/"SKILL.md").read_text()
+        ref = (ROOT/"references/capture-notes-review-history.md").read_text()
+        current, legacy = ref.split("## Older Verified Instances Only", 1)
+        for term in ("GH123", "Request Issue", "current authenticated running worker lease",
+                     'kind:"issue"', 'kind:"batch"', "history=1", "verified completed closure",
+                     "never delete records", "archive once", "immutable provenance", "noteScope"):
+            self.assertIn(term.lower(), current.lower())
+        self.assertIn("capture.edit", legacy)
+        self.assertNotIn("capture.edit", current)
+        self.assertIn("standalone Workshop and owner Capture/Notes are retired", entry)
+        self.assertNotIn("plus to Capture", entry)
+        self.assertIn("independently verified older", entry)
+        self.assertIn("one **Acceptance Criteria**", (ROOT/"references/issue-drafts.md").read_text())
+        self.assertIn("every exact member", (ROOT/"references/nine-phase-workflow.md").read_text())
 
 
 if __name__ == "__main__":
